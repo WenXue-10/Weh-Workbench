@@ -2381,3 +2381,15 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 .sl-undo button{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:8px;padding:5px 12px;font-size:12.5px;font-family:inherit;cursor:pointer}
 .sl-undo button:hover{background:rgba(255,255,255,.18)}
 @keyframes slUndoIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* ===== 知识库书架 · 在线直接读 ===== */
+.kb-shelf{ display:grid; grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); gap:10px; padding:0 14px 14px; }
+.kb-book{
+  display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;cursor:pointer;
+  padding:14px 10px;border-radius:14px;transition:.18s;
+  background:rgba(255,255,255,.62);border:1px solid rgba(255,203,224,.45);
+}
+.kb-book:hover{ transform:translateY(-2px);background:var(--pink-soft);border-color:var(--pink);box-shadow:var(--shadow-sm); }
+.kb-ico{ font-size:30px;line-height:1.2; }
+.kb-title{ font-size:13px;font-weight:700;color:var(--text);line-height:1.4;word-break:break-all; }
+.kb-open{ font-size:11px;color:var(--pink-deep); }

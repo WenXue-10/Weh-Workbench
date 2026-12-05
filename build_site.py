@@ -3,7 +3,7 @@
 从 Obsidian 知识库自动生成静态网站到 docs/（GitHub Pages 发布目录）。
 运行：python build_site.py
 """
-import os, re, json, shutil, datetime, sys
+import os, re, json, shutil, datetime, sys, zipfile
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 except Exception:
@@ -1103,11 +1103,47 @@ BG_HUE_OVERRIDE = {
 }
 
 # ---------- 组装 ----------
+# ---------- 知识库电子书：解包 EPUB 到静态目录供网页阅读 ----------
+def scan_books():
+    """扫描 03-Resources/书籍/*.epub，解包到 docs/books/<slug>/，返回书单。
+    EPUB 即 zip，解包后 META-INF/container.xml + OEBPS/* 天然是静态网页，
+    epub.js 的 directory 模式可直接 fetch，无需 JSZip 解包。"""
+    books = []
+    src_dir = os.path.join(BRAIN_ROOT, "03-Resources", "书籍")
+    out_dir = os.path.join(OUT, "books")
+    if not os.path.isdir(src_dir):
+        return books
+    epubs = sorted([f for f in os.listdir(src_dir) if f.lower().endswith(".epub")], key=_natkey)
+    for i, fn in enumerate(epubs, 1):
+        slug = "book%d" % i
+        dst = os.path.join(out_dir, slug)
+        os.makedirs(dst, exist_ok=True)
+        try:
+            with zipfile.ZipFile(os.path.join(src_dir, fn)) as z:
+                for info in z.infolist():
+                    name = info.filename.replace("\\", "/")
+                    parts = name.split("/")
+                    if name.startswith("/") or ".." in parts or info.is_dir():
+                        continue  # 防 zip slip
+                    target = os.path.join(dst, *parts)
+                    os.makedirs(os.path.dirname(target), exist_ok=True)
+                    with z.open(info) as srcf, open(target, "wb") as outf:
+                        shutil.copyfileobj(srcf, outf)
+        except Exception as e:
+            print("   [!] EPUB 解包失败:", fn, e)
+            continue
+        title = os.path.splitext(fn)[0]
+        books.append({"id": slug, "title": title, "dir": "books/%s/" % slug, "file": fn})
+        print("   📚 电子书:", title, "->", "books/%s/" % slug)
+    return books
+
+
 def build():
     # 先清空旧的生成目录，避免残留文件
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(FILES_DIR, exist_ok=True)
+    books = scan_books()
     # 图片素材
     img_out = os.path.join(OUT, "assets")
     os.makedirs(img_out, exist_ok=True)
@@ -1210,6 +1246,7 @@ def build():
         "wikiConceptsKb": wikiConceptsKb,
         "wikiResourcesKb": wikiResourcesKb,
         "dailySysKb": dailySysKb,
+        "books": books,
         "images": {"bg": bg, "av": av, "theme": theme, "bgMobile": bgm},
     "appIcons": app_icons,
     }
@@ -1220,7 +1257,11 @@ def build():
     vendor_js = ""
     vendor_dir = os.path.join(ASSETS, "vendor")
     if os.path.isdir(vendor_dir):
-        for fn in sorted(os.listdir(vendor_dir)):
+        # jszip 必须先于 epub.min.js 加载：epub.js 的 UMD 包装在加载时
+        # 读 window.JSZip，顺序反了会让 ePub 工厂拿到 undefined。
+        def _vendor_key(fn):
+            return (0 if fn.lower().startswith("jszip") else 1, fn)
+        for fn in sorted(os.listdir(vendor_dir), key=_vendor_key):
             if fn.endswith(".js"):
                 vendor_js += read(os.path.join(vendor_dir, fn))
 

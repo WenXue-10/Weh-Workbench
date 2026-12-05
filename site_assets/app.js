@@ -7900,7 +7900,24 @@ function bookPct(b){
   return Math.max(0, Math.min(100, parseInt(b.progress||0,10)));
 }
 
+/* 知识库书架：从 SITE_DATA.books 渲染，点书名直接在线阅读 */
+function renderKbShelf(){
+  var card=document.getElementById("kbBookCard"), shelf=document.getElementById("kbBookShelf");
+  if(!card||!shelf) return;
+  var books=(D && D.books)||[];
+  if(!books.length){ card.style.display="none"; return; }
+  card.style.display="";
+  shelf.innerHTML=books.map(function(b){
+    var dir=esc(b.dir||""), title=esc(b.title||"未命名");
+    return '<div class="kb-book" data-act="open-online-book" data-dir="'+dir+'" data-title="'+title+'">'
+      +'<div class="kb-ico">📖</div>'
+      +'<div class="kb-title">'+title+'</div>'
+      +'<div class="kb-open">点击阅读 ›</div>'
+      +'</div>';
+  }).join("");
+}
 function renderBooks(){
+  renderKbShelf();
   var bs = document.getElementById("libTopSearch");
   libSearchFilter = bs ? (bs.value||"") : "";
   var d = loadBooks();
@@ -8625,6 +8642,7 @@ document.addEventListener("click", function(e){
   else if(act==="topic-add") topicAddBook(el);
   else if(act==="hideBookEditor") hideBookEditor();
   else if(act==="openBook") openBook(+el.getAttribute("data-id")); else if(act==="open-local-book"){ openLocalBookPicker(); }
+  else if(act==="open-online-book"){ openOnlineBook(el.getAttribute("data-dir"), el.getAttribute("data-title")); }
   else if(act==="lib-cat"){ libCatFilter = el.getAttribute("data-cat"); renderBooks(); }
   else if(act==="read-opt") aiReadOption(el.getAttribute("data-opt"));
   else if(act==="read-regen") regenReadOption();
@@ -9410,6 +9428,35 @@ function openLocalBookPicker(){ var f=document.getElementById("readerFile"); if(
 function setReaderPct(p){ var e=document.getElementById("readerPct"); if(e) e.textContent=p+"%"; }
 function epubPrev(){ if(__readerRend) __readerRend.prev(); }
 function epubNext(){ if(__readerRend) __readerRend.next(); }
+/* 公共：把当前 __readerBook 渲染进阅读器（本地文件 / 在线解包目录共用） */
+function renderReaderBook(){
+  var mount=document.getElementById("readerMount");
+  if(!mount || !__readerBook) return;
+  if(typeof ePub!=="function"){ mount.innerHTML='<div style="padding:20px;color:#b00">阅读引擎未加载（epub.js 缺失）</div>'; return; }
+  try{
+    __readerRend=__readerBook.renderTo(mount,{width:"100%",height:"100%",spread:"none",flow:"paginated"});
+    __readerRend.display();
+    __readerRend.on("relocated",function(loc){ try{ setReaderPct(Math.round((loc.start.percentage||0)*100)); }catch(e){} });
+  }catch(e){ mount.innerHTML='<div style="padding:20px;color:#b00">EPUB 打开失败：'+((e&&e.message)||e)+'</div>'; }
+}
+/* 从知识库解包目录打开：epub.js 对无扩展名路径走 directory 模式，直接 fetch 静态文件 */
+function openOnlineBook(dir, title){
+  if(!dir){ toast("这本书没有在线书源"); return; }
+  var modal=document.getElementById("bookReader"), titleEl=document.getElementById("readerTitle");
+  var mount=document.getElementById("readerMount"), pdf=document.getElementById("readerPdf");
+  if(!modal||!mount||!pdf) return;
+  if(titleEl) titleEl.textContent="📖 "+(title||"在线电子书");
+  modal.style.display="flex";
+  mount.innerHTML=""; mount.style.display="block"; pdf.style.display="none"; pdf.src="";
+  if(__readerUrl){ try{URL.revokeObjectURL(__readerUrl);}catch(e){} __readerUrl=null; }
+  if(__readerRend){ try{__readerRend.destroy();}catch(e){} __readerRend=null; }
+  __readerBook=null;
+  if(typeof ePub!=="function"){ mount.innerHTML='<div style="padding:20px;color:#b00">阅读引擎未加载（epub.js 缺失）</div>'; return; }
+  try{
+    __readerBook=ePub(dir);
+    renderReaderBook();
+  }catch(e){ mount.innerHTML='<div style="padding:20px;color:#b00">EPUB 打开失败：'+((e&&e.message)||e)+'</div>'; }
+}
 function closeReader(){
   var modal=document.getElementById("bookReader"), mount=document.getElementById("readerMount"), pdf=document.getElementById("readerPdf");
   if(modal) modal.style.display="none";
@@ -9436,9 +9483,7 @@ function handleLocalBookFile(file){
     try{
       if(typeof ePub!=="function"){ mount.innerHTML='<div style="padding:20px;color:#b00">阅读引擎未加载（epub.js 缺失）</div>'; return; }
       __readerBook=ePub(file);
-      __readerRend=__readerBook.renderTo(mount,{width:"100%",height:"100%",spread:"none",flow:"paginated"});
-      __readerRend.display();
-      __readerRend.on("relocated",function(loc){ try{ setReaderPct(Math.round((loc.start.percentage||0)*100)); }catch(e){} });
+      renderReaderBook();
     }catch(e){ mount.innerHTML='<div style="padding:20px;color:#b00">EPUB 打开失败：'+((e&&e.message)||e)+'</div>'; }
   } else {
     mount.style.display="block";
