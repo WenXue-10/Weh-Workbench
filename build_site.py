@@ -1111,6 +1111,10 @@ def scan_books():
     books = []
     src_dir = os.path.join(BRAIN_ROOT, "03-Resources", "书籍")
     out_dir = os.path.join(OUT, "books")
+    # 知识库的 epub 被 .gitignore 排除入库，CI 拉到的仓库里没有书。
+    # 回退到站点源码内的 epub 副本（发布快照），保证线上书架也能生成。
+    if not os.path.isdir(src_dir) or not any(f.lower().endswith(".epub") for f in os.listdir(src_dir)):
+        src_dir = os.path.join(BASE, "site_assets", "books_src")
     if not os.path.isdir(src_dir):
         return books
     epubs = sorted([f for f in os.listdir(src_dir) if f.lower().endswith(".epub")], key=_natkey)
