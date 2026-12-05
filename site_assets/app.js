@@ -7900,6 +7900,39 @@ function bookPct(b){
   return Math.max(0, Math.min(100, parseInt(b.progress||0,10)));
 }
 
+/* 知识库在线书 ↔ 个人书架：自动登记 + 阅读进度回写 */
+var __readerKbBookId = null;
+function _kbEnsureShelfBook(dir, title){
+  var d = loadBooks();
+  var hit = d.books.find(function(b){ return (b.kbDir && b.kbDir===dir) || (b.title && b.title===title); });
+  if(!hit){
+    hit = { id: Date.now(), title: title||"在线电子书", author:"", category:"知识库", type:"书", status:"在读",
+            hours:0, partsRead:0, partsTotal:0, progress:0, startDate:todayStr(), endDate:"", expect:0, score:0,
+            note:"来自知识库书架", aiChars:null, aiPlot:null, aiPoints:null, deepThink:[], quotes:[], kbDir:dir };
+    d.books.push(hit);
+    saveBooks(d);
+    bumpLibStreak();
+  } else if(!hit.kbDir){
+    hit.kbDir = dir;
+    saveBooks(d);
+  }
+  currentBookId = hit.id;
+  renderBooks();
+  renderBookPicker();
+  return hit;
+}
+function _kbSaveProgress(p){
+  if(!__readerKbBookId) return;
+  var d = loadBooks();
+  var b = d.books.find(function(x){ return x.id===__readerKbBookId; });
+  if(!b) return;
+  p = Math.max(0, Math.min(100, Math.round(p||0)));
+  if(p <= (parseInt(b.progress||0,10)||0)) return;
+  b.progress = p;
+  if((b.status||"")!=="在读") b.status = "在读";
+  saveBooks(d);
+  renderBooks();
+}
 /* 知识库书架：从 SITE_DATA.books 渲染，点书名直接在线阅读 */
 function renderKbShelf(){
   var card=document.getElementById("kbBookCard"), shelf=document.getElementById("kbBookShelf");
@@ -7907,12 +7940,15 @@ function renderKbShelf(){
   var books=(D && D.books)||[];
   if(!books.length){ card.style.display="none"; return; }
   card.style.display="";
+  var d = loadBooks();
   shelf.innerHTML=books.map(function(b){
     var dir=esc(b.dir||""), title=esc(b.title||"未命名");
+    var hit = d.books.find(function(x){ return (x.kbDir && x.kbDir===(b.dir||"")) || x.title===(b.title||""); });
+    var pct = hit ? bookPct(hit) : 0;
     return '<div class="kb-book" data-act="open-online-book" data-dir="'+dir+'" data-title="'+title+'">'
       +'<div class="kb-ico">📖</div>'
       +'<div class="kb-title">'+title+'</div>'
-      +'<div class="kb-open">点击阅读 ›</div>'
+      +'<div class="kb-open">'+(pct>0 ? ("已读 "+pct+"%") : "点击阅读 ›")+'</div>'
       +'</div>';
   }).join("");
 }
@@ -8296,6 +8332,7 @@ function openBook(id){
   if(!b) return;
   currentBookId = id;
   renderBooks();
+  var ob = document.getElementById("bkOnlineBtn"); if(ob) ob.style.display = b.kbDir ? "" : "none";
   var det = document.getElementById("bookDetail");
   var dt = document.getElementById("bookDetailTitle");
   if(det) det.style.display = "block";
@@ -8643,6 +8680,10 @@ document.addEventListener("click", function(e){
   else if(act==="hideBookEditor") hideBookEditor();
   else if(act==="openBook") openBook(+el.getAttribute("data-id")); else if(act==="open-local-book"){ openLocalBookPicker(); }
   else if(act==="open-online-book"){ openOnlineBook(el.getAttribute("data-dir"), el.getAttribute("data-title")); }
+  else if(act==="open-kb-book"){
+    var dk=loadBooks(), bk=dk.books.find(function(x){return x.id===currentBookId;});
+    if(bk && bk.kbDir){ __readerKbBookId=bk.id; openOnlineBook(bk.kbDir,bk.title); } else toast("这本书没有在线书源");
+  }
   else if(act==="lib-cat"){ libCatFilter = el.getAttribute("data-cat"); renderBooks(); }
   else if(act==="read-opt") aiReadOption(el.getAttribute("data-opt"));
   else if(act==="read-regen") regenReadOption();
@@ -9424,7 +9465,7 @@ function delFreqCustom(name){
 
 /* ========== 本地电子书阅读器（不持久化，选文件即读）========== */
 var __readerBook=null, __readerRend=null, __readerUrl=null;
-function openLocalBookPicker(){ var f=document.getElementById("readerFile"); if(f) f.click(); }
+function openLocalBookPicker(){ __readerKbBookId=null; var f=document.getElementById("readerFile"); if(f) f.click(); }
 function setReaderPct(p){ var e=document.getElementById("readerPct"); if(e) e.textContent=p+"%"; }
 function epubPrev(){ if(__readerRend) __readerRend.prev(); }
 function epubNext(){ if(__readerRend) __readerRend.next(); }
@@ -9436,12 +9477,14 @@ function renderReaderBook(){
   try{
     __readerRend=__readerBook.renderTo(mount,{width:"100%",height:"100%",spread:"none",flow:"paginated"});
     __readerRend.display();
-    __readerRend.on("relocated",function(loc){ try{ setReaderPct(Math.round((loc.start.percentage||0)*100)); }catch(e){} });
+    __readerRend.on("relocated",function(loc){ try{ var p=Math.round((loc.start.percentage||0)*100); setReaderPct(p); _kbSaveProgress(p); }catch(e){} });
   }catch(e){ mount.innerHTML='<div style="padding:20px;color:#b00">EPUB 打开失败：'+((e&&e.message)||e)+'</div>'; }
 }
 /* 从知识库解包目录打开：epub.js 对无扩展名路径走 directory 模式，直接 fetch 静态文件 */
 function openOnlineBook(dir, title){
   if(!dir){ toast("这本书没有在线书源"); return; }
+  var shelfBook = _kbEnsureShelfBook(dir, title);
+  __readerKbBookId = shelfBook.id;
   var modal=document.getElementById("bookReader"), titleEl=document.getElementById("readerTitle");
   var mount=document.getElementById("readerMount"), pdf=document.getElementById("readerPdf");
   if(!modal||!mount||!pdf) return;
@@ -9468,6 +9511,7 @@ function closeReader(){
 }
 function handleLocalBookFile(file){
   if(!file) return;
+  __readerKbBookId=null;
   var name=file.name||"本地电子书", ext=(name.split(".").pop()||"").toLowerCase();
   var modal=document.getElementById("bookReader"), title=document.getElementById("readerTitle");
   var mount=document.getElementById("readerMount"), pdf=document.getElementById("readerPdf");
