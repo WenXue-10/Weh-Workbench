@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<package xmlns:opf="http://www.idpf.org/2007/opf" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.idpf.org/2007/opf" version="2.0" unique-identifier="id">
+  <metadata>
+    <dc:rights>Public domain in the USA.</dc:rights>
+    <dc:identifier opf:scheme="URI" id="id">http://www.gutenberg.org/3327</dc:identifier>
+    <dc:creator opf:file-as="Bulfinch, Thomas">Thomas Bulfinch</dc:creator>
+    <dc:title>Bulfinch's Mythology: The Age of Fable</dc:title>
+    <dc:language xsi:type="dcterms:RFC4646">en</dc:language>
+    <dc:subject>Mythology, Classical</dc:subject>
+    <dc:subject>Mythology</dc:subject>
+    <dc:subject>Folklore -- Europe</dc:subject>
+    <dc:date opf:event="publication">2002-07-01</dc:date>
+    <dc:date opf:event="conversion">2026-10-02T10:53:59.367623+00:00</dc:date>
+    <dc:source>https://www.gutenberg.org/files/3327/3327-8.txt</dc:source>
+    <meta name="cover" content="item1"/>
+  </metadata>
+  <manifest>
+    <!--Image: 524 x 786 size=58669 (was 1600 x 2400 scale=0.33) -->
+    <item href="1700504281107462822_3327-cover.png" id="item1" media-type="image/png"/>
+    <item href="pgepub.css" id="item2" media-type="text/css"/>
+    <item href="0.css" id="item3" media-type="text/css"/>
+    <!--Chunk: size=77380 Split on h3-->
+    <item href="1065808305858237647_3327-8-0.txt.html" id="pg-header" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=82211 Split on p-->
+    <item href="1065808305858237647_3327-8-1.txt.html" id="id00157" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=82479 Split on p-->
+    <item href="1065808305858237647_3327-8-2.txt.html" id="id00266" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=82214 Split on p-->
+    <item href="1065808305858237647_3327-8-3.txt.html" id="id00368" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=83961 Split on p-->
+    <item href="1065808305858237647_3327-8-4.txt.html" id="id00486" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=83262 Split on p-->
+    <item href="1065808305858237647_3327-8-5.txt.html" id="id00615" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=82061 Split on p-->
+    <item href="1065808305858237647_3327-8-6.txt.html" id="id00742" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=82059 Split on p-->
+    <item href="1065808305858237647_3327-8-7.txt.html" id="id00876" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=82544 Split on p-->
+    <item href="1065808305858237647_3327-8-8.txt.html" id="id00994" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=82057 Split on p-->
+    <item href="1065808305858237647_3327-8-9.txt.html" id="id01108" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=82721 Split on p-->
+    <item href="1065808305858237647_3327-8-10.txt.html" id="id01216" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=77469 Split on h3-->
+    <item href="1065808305858237647_3327-8-11.txt.html" id="id01371" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=82537 Split on p-->
+    <item href="1065808305858237647_3327-8-12.txt.html" id="id01492" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=38302-->
+    <item href="1065808305858237647_3327-8-13.txt.html" id="id01604" media-type="application/xhtml+xml"/>
+    <item href="toc.ncx" id="ncx" media-type="application/x-dtbncx+xml"/>
+    <item href="wrap0000.html" id="coverpage-wrapper" media-type="application/xhtml+xml"/>
+  </manifest>
+  <spine toc="ncx">
+    <itemref idref="coverpage-wrapper" linear="yes"/>
+    <itemref idref="pg-header" linear="yes"/>
+    <itemref idref="id00157" linear="yes"/>
+    <itemref idref="id00266" linear="yes"/>
+    <itemref idref="id00368" linear="yes"/>
+    <itemref idref="id00486" linear="yes"/>
+    <itemref idref="id00615" linear="yes"/>
+    <itemref idref="id00742" linear="yes"/>
+    <itemref idref="id00876" linear="yes"/>
+    <itemref idref="id00994" linear="yes"/>
+    <itemref idref="id01108" linear="yes"/>
+    <itemref idref="id01216" linear="yes"/>
+    <itemref idref="id01371" linear="yes"/>
+    <itemref idref="id01492" linear="yes"/>
+    <itemref idref="id01604" linear="yes"/>
+  </spine>
+  <guide>
+    <reference type="toc" title="CONTENTS" href="1065808305858237647_3327-8-0.txt.html#id00003"/>
+    <reference type="cover" title="Cover" href="wrap0000.html"/>
+  </guide>
+</package>

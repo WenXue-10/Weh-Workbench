@@ -1,0 +1,994 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="en">
+  <head>
+    <meta name="dtb:uid" content="http://www.gutenberg.org/3327"/>
+    <meta name="dtb:depth" content="3"/>
+    <meta name="dtb:generator" content="Ebookmaker 0.14.6 by Project Gutenberg"/>
+    <meta name="dtb:totalPageCount" content="0"/>
+    <meta name="dtb:maxPageNumber" content="0"/>
+  </head>
+  <docTitle>
+    <text>Bulfinch's Mythology: The Age of Fable</text>
+  </docTitle>
+  <navMap>
+    <navPoint id="np-1" playOrder="1">
+      <navLabel>
+        <text>BULFINCH'S MYTHOLOGY THE AGE OF FABLE</text>
+      </navLabel>
+      <content src="1065808305858237647_3327-8-0.txt.html#id00001"/>
+    </navPoint>
+    <navPoint id="np-2" playOrder="2">
+      <navLabel>
+        <text>CONTENTS</text>
+      </navLabel>
+      <content src="1065808305858237647_3327-8-0.txt.html#id00003"/>
+      <navPoint id="np-3" playOrder="3">
+        <navLabel>
+          <text>Chapter I</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-0.txt.html#id00053"/>
+      </navPoint>
+      <navPoint id="np-4" playOrder="4">
+        <navLabel>
+          <text>CHAPTER II</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-0.txt.html#id00134"/>
+      </navPoint>
+      <navPoint id="np-5" playOrder="5">
+        <navLabel>
+          <text>PYTHON</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-1.txt.html#id00157"/>
+        <navPoint id="np-6" playOrder="6">
+          <navLabel>
+            <text>APOLLO AND DAPHNE</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-1.txt.html#id00161"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-7" playOrder="7">
+        <navLabel>
+          <text>PYRAMUS AND THISBE</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-1.txt.html#id00173"/>
+        <navPoint id="np-8" playOrder="8">
+          <navLabel>
+            <text>CEPHALUS AND PROCRIS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-1.txt.html#id00188"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-9" playOrder="9">
+        <navLabel>
+          <text>Chapter III</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-1.txt.html#id00196"/>
+        <navPoint id="np-10" playOrder="10">
+          <navLabel>
+            <text>CALLISTO</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-1.txt.html#id00206"/>
+        </navPoint>
+        <navPoint id="np-11" playOrder="11">
+          <navLabel>
+            <text>DIANA AND ACTAEON</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-1.txt.html#id00218"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-12" playOrder="12">
+        <navLabel>
+          <text>LATONA AND THE RUSTICS</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-1.txt.html#id00228"/>
+      </navPoint>
+      <navPoint id="np-13" playOrder="13">
+        <navLabel>
+          <text>PHAETON</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-1.txt.html#id00235"/>
+      </navPoint>
+      <navPoint id="np-14" playOrder="14">
+        <navLabel>
+          <text>Chapter IV</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-1.txt.html#id00255"/>
+        <navPoint id="np-15" playOrder="15">
+          <navLabel>
+            <text>BAUCIS AND PHILEMON</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-1.txt.html#id00265"/>
+        </navPoint>
+        <navPoint id="np-16" playOrder="16">
+          <navLabel>
+            <text>PROSERPINE</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-2.txt.html#id00271"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-17" playOrder="17">
+        <navLabel>
+          <text>GLAUCUS AND SCYLLA</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-2.txt.html#id00290"/>
+      </navPoint>
+      <navPoint id="np-18" playOrder="18">
+        <navLabel>
+          <text>Chapter V</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-2.txt.html#id00297"/>
+      </navPoint>
+      <navPoint id="np-19" playOrder="19">
+        <navLabel>
+          <text>DRYOPE</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-2.txt.html#id00308"/>
+        <navPoint id="np-20" playOrder="20">
+          <navLabel>
+            <text>VENUS AND ADONIS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-2.txt.html#id00314"/>
+        </navPoint>
+        <navPoint id="np-21" playOrder="21">
+          <navLabel>
+            <text>APOLLO AND HYACINTHUS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-2.txt.html#id00322"/>
+        </navPoint>
+        <navPoint id="np-22" playOrder="22">
+          <navLabel>
+            <text>CEYX AND HALCYONE: OR, THE HALCYON BIRDS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-2.txt.html#id00328"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-23" playOrder="23">
+        <navLabel>
+          <text>Chapter VI</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-2.txt.html#id00348"/>
+        <navPoint id="np-24" playOrder="24">
+          <navLabel>
+            <text>CUPID AND PSYCHE</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-2.txt.html#id00363"/>
+        </navPoint>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-25" playOrder="25">
+      <navLabel>
+        <text>Chapter VII</text>
+      </navLabel>
+      <content src="1065808305858237647_3327-8-3.txt.html#id00409"/>
+      <navPoint id="np-26" playOrder="26">
+        <navLabel>
+          <text>THE MYRMIDONS</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-3.txt.html#id00420"/>
+      </navPoint>
+      <navPoint id="np-27" playOrder="27">
+        <navLabel>
+          <text>Chapter VIII</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-3.txt.html#id00426"/>
+        <navPoint id="np-28" playOrder="28">
+          <navLabel>
+            <text>ECHO AND NARCISSUS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-3.txt.html#id00431"/>
+        </navPoint>
+        <navPoint id="np-29" playOrder="29">
+          <navLabel>
+            <text>CLYTIE</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-3.txt.html#id00446"/>
+        </navPoint>
+        <navPoint id="np-30" playOrder="30">
+          <navLabel>
+            <text>HERO AND LEANDER</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-3.txt.html#id00455"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-31" playOrder="31">
+        <navLabel>
+          <text>Chapter IX</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-3.txt.html#id00478"/>
+        <navPoint id="np-32" playOrder="32">
+          <navLabel>
+            <text>UPON A LADY'S EMBROIDERY</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-4.txt.html#id00490"/>
+        </navPoint>
+        <navPoint id="np-33" playOrder="33">
+          <navLabel>
+            <text>NIOBE</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-4.txt.html#id00497"/>
+        </navPoint>
+        <navPoint id="np-34" playOrder="34">
+          <navLabel>
+            <text>THE GRAEAE AND GORGONS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-4.txt.html#id00511"/>
+        </navPoint>
+        <navPoint id="np-35" playOrder="35">
+          <navLabel>
+            <text>PERSEUS AND MEDUSA</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-4.txt.html#id00513"/>
+        </navPoint>
+        <navPoint id="np-36" playOrder="36">
+          <navLabel>
+            <text>PERSEUS AND ATLAS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-4.txt.html#id00517"/>
+        </navPoint>
+        <navPoint id="np-37" playOrder="37">
+          <navLabel>
+            <text>THE WEDDING FEAST</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-4.txt.html#id00526"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-38" playOrder="38">
+        <navLabel>
+          <text>Chapter X</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-4.txt.html#id00543"/>
+        <navPoint id="np-39" playOrder="39">
+          <navLabel>
+            <text>THE SPHINX</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-4.txt.html#id00547"/>
+        </navPoint>
+        <navPoint id="np-40" playOrder="40">
+          <navLabel>
+            <text>PEGASUS AND THE CHIMAERA</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-4.txt.html#id00552"/>
+        </navPoint>
+        <navPoint id="np-41" playOrder="41">
+          <navLabel>
+            <text>THE CENTAURS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-4.txt.html#id00564"/>
+        </navPoint>
+        <navPoint id="np-42" playOrder="42">
+          <navLabel>
+            <text>THE PYGMIES</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-4.txt.html#id00568"/>
+        </navPoint>
+        <navPoint id="np-43" playOrder="43">
+          <navLabel>
+            <text>THE GRIFFIN, OR GRYPHON</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-4.txt.html#id00573"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-44" playOrder="44">
+        <navLabel>
+          <text>Chapter XI</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-4.txt.html#id00577"/>
+        <navPoint id="np-45" playOrder="45">
+          <navLabel>
+            <text>MEDEA AND AESON</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-4.txt.html#id00595"/>
+        </navPoint>
+        <navPoint id="np-46" playOrder="46">
+          <navLabel>
+            <text>THE CALYDONIAN HUNT. MELEAGER AND ATALANTA</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-4.txt.html#id00608"/>
+        </navPoint>
+        <navPoint id="np-47" playOrder="47">
+          <navLabel>
+            <text>ATALANTA</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-5.txt.html#id00617"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-48" playOrder="48">
+        <navLabel>
+          <text>Chapter XII</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-5.txt.html#id00626"/>
+        <navPoint id="np-49" playOrder="49">
+          <navLabel>
+            <text>HEBE AND GANYMEDE</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-5.txt.html#id00648"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-50" playOrder="50">
+        <navLabel>
+          <text>Chapter XIII</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-5.txt.html#id00655"/>
+        <navPoint id="np-51" playOrder="51">
+          <navLabel>
+            <text>OLYMPIC AND OTHER GAMES</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-5.txt.html#id00673"/>
+        </navPoint>
+        <navPoint id="np-52" playOrder="52">
+          <navLabel>
+            <text>DAEDALUS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-5.txt.html#id00676"/>
+        </navPoint>
+        <navPoint id="np-53" playOrder="53">
+          <navLabel>
+            <text>CASTOR AND POLLUX</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-5.txt.html#id00682"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-54" playOrder="54">
+        <navLabel>
+          <text>Chapter XIV</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-5.txt.html#id00696"/>
+        <navPoint id="np-55" playOrder="55">
+          <navLabel>
+            <text>ARIADNE</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-5.txt.html#id00714"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-56" playOrder="56">
+        <navLabel>
+          <text>Chapter XV</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-5.txt.html#id00719"/>
+        <navPoint id="np-57" playOrder="57">
+          <navLabel>
+            <text>ERISICHTHON</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-5.txt.html#id00736"/>
+        </navPoint>
+        <navPoint id="np-58" playOrder="58">
+          <navLabel>
+            <text>RHOECUS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-5.txt.html#id00741"/>
+        </navPoint>
+        <navPoint id="np-59" playOrder="59">
+          <navLabel>
+            <text>THE WATER DEITIES</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00745"/>
+        </navPoint>
+        <navPoint id="np-60" playOrder="60">
+          <navLabel>
+            <text>NEPTUNE</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00747"/>
+        </navPoint>
+        <navPoint id="np-61" playOrder="61">
+          <navLabel>
+            <text>AMPHITRITE</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00749"/>
+        </navPoint>
+        <navPoint id="np-62" playOrder="62">
+          <navLabel>
+            <text>NEREUS AND DORIS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00751"/>
+        </navPoint>
+        <navPoint id="np-63" playOrder="63">
+          <navLabel>
+            <text>TRITON AND PROTEUS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00753"/>
+        </navPoint>
+        <navPoint id="np-64" playOrder="64">
+          <navLabel>
+            <text>THETIS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00755"/>
+        </navPoint>
+        <navPoint id="np-65" playOrder="65">
+          <navLabel>
+            <text>LEUCOTHEA AND PALAEMON</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00757"/>
+        </navPoint>
+        <navPoint id="np-66" playOrder="66">
+          <navLabel>
+            <text>THE CAMENAE</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00763"/>
+        </navPoint>
+        <navPoint id="np-67" playOrder="67">
+          <navLabel>
+            <text>THE WINDS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00769"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-68" playOrder="68">
+        <navLabel>
+          <text>Chapter XVI</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-6.txt.html#id00777"/>
+        <navPoint id="np-69" playOrder="69">
+          <navLabel>
+            <text>ADMETUS AND ALCESTIS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00786"/>
+        </navPoint>
+        <navPoint id="np-70" playOrder="70">
+          <navLabel>
+            <text>ANTIGONE</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00796"/>
+        </navPoint>
+        <navPoint id="np-71" playOrder="71">
+          <navLabel>
+            <text>PENELOPE</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00807"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-72" playOrder="72">
+        <navLabel>
+          <text>Chapter XVII</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-6.txt.html#id00810"/>
+        <navPoint id="np-73" playOrder="73">
+          <navLabel>
+            <text>ARISTAEUS, THE BEE-KEEPER</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00820"/>
+        </navPoint>
+        <navPoint id="np-74" playOrder="74">
+          <navLabel>
+            <text>AMPHION</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00829"/>
+        </navPoint>
+        <navPoint id="np-75" playOrder="75">
+          <navLabel>
+            <text>LINUS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00835"/>
+        </navPoint>
+        <navPoint id="np-76" playOrder="76">
+          <navLabel>
+            <text>THAMYRIS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00837"/>
+        </navPoint>
+        <navPoint id="np-77" playOrder="77">
+          <navLabel>
+            <text>MARSYAS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00839"/>
+        </navPoint>
+        <navPoint id="np-78" playOrder="78">
+          <navLabel>
+            <text>MELAMPUS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00841"/>
+        </navPoint>
+        <navPoint id="np-79" playOrder="79">
+          <navLabel>
+            <text>MUSAEUS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00843"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-80" playOrder="80">
+        <navLabel>
+          <text>Chapter XVIII</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-6.txt.html#id00846"/>
+        <navPoint id="np-81" playOrder="81">
+          <navLabel>
+            <text>ARION</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00849"/>
+        </navPoint>
+        <navPoint id="np-82" playOrder="82">
+          <navLabel>
+            <text>IBYCUS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00859"/>
+        </navPoint>
+        <navPoint id="np-83" playOrder="83">
+          <navLabel>
+            <text>SIMONIDES</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-6.txt.html#id00872"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-84" playOrder="84">
+        <navLabel>
+          <text>Chapter XIX</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-7.txt.html#id00880"/>
+        <navPoint id="np-85" playOrder="85">
+          <navLabel>
+            <text>ORION</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-7.txt.html#id00891"/>
+        </navPoint>
+        <navPoint id="np-86" playOrder="86">
+          <navLabel>
+            <text>AURORA AND TITHONUS.</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-7.txt.html#id00903"/>
+        </navPoint>
+        <navPoint id="np-87" playOrder="87">
+          <navLabel>
+            <text>ACIS AND GALATEA</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-7.txt.html#id00911"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-88" playOrder="88">
+        <navLabel>
+          <text>Chapter XX</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-7.txt.html#id00917"/>
+        <navPoint id="np-89" playOrder="89">
+          <navLabel>
+            <text>THE ILIAD</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-7.txt.html#id00932"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-90" playOrder="90">
+        <navLabel>
+          <text>Chapter XXI</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-7.txt.html#id00961"/>
+        <navPoint id="np-91" playOrder="91">
+          <navLabel>
+            <text>MENELAUS AND HELEN</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-7.txt.html#id00987"/>
+        </navPoint>
+        <navPoint id="np-92" playOrder="92">
+          <navLabel>
+            <text>AGAMEMNON, ORESTES, AND ELECTRA</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-8.txt.html#id00998"/>
+        </navPoint>
+        <navPoint id="np-93" playOrder="93">
+          <navLabel>
+            <text>TROY</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-8.txt.html#id01009"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-94" playOrder="94">
+        <navLabel>
+          <text>Chapter XXII</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-8.txt.html#id01012"/>
+        <navPoint id="np-95" playOrder="95">
+          <navLabel>
+            <text>THE LAESTRYGONIANS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-8.txt.html#id01021"/>
+        </navPoint>
+        <navPoint id="np-96" playOrder="96">
+          <navLabel>
+            <text>SCYLLA AND CHARYBDIS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-8.txt.html#id01028"/>
+        </navPoint>
+        <navPoint id="np-97" playOrder="97">
+          <navLabel>
+            <text>CALYPSO</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-8.txt.html#id01037"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-98" playOrder="98">
+        <navLabel>
+          <text>Chapter XXIII</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-8.txt.html#id01043"/>
+        <navPoint id="np-99" playOrder="99">
+          <navLabel>
+            <text>FATE OF THE SUITORS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-8.txt.html#id01067"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-100" playOrder="100">
+        <navLabel>
+          <text>Chapter XXIV</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-8.txt.html#id01082"/>
+        <navPoint id="np-101" playOrder="101">
+          <navLabel>
+            <text>DIDO</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-8.txt.html#id01097"/>
+        </navPoint>
+        <navPoint id="np-102" playOrder="102">
+          <navLabel>
+            <text>PALINURUS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-8.txt.html#id01106"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-103" playOrder="103">
+        <navLabel>
+          <text>Chapter XXV</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-9.txt.html#id01112"/>
+        <navPoint id="np-104" playOrder="104">
+          <navLabel>
+            <text>ELYSIUM</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-9.txt.html#id01124"/>
+        </navPoint>
+        <navPoint id="np-105" playOrder="105">
+          <navLabel>
+            <text>THE SIBYL</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-9.txt.html#id01132"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-106" playOrder="106">
+        <navLabel>
+          <text>Chapter XXVI</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-9.txt.html#id01140"/>
+        <navPoint id="np-107" playOrder="107">
+          <navLabel>
+            <text>OPENING THE GATES OF JANUS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-9.txt.html#id01146"/>
+        </navPoint>
+        <navPoint id="np-108" playOrder="108">
+          <navLabel>
+            <text>CAMILLA</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-9.txt.html#id01149"/>
+        </navPoint>
+        <navPoint id="np-109" playOrder="109">
+          <navLabel>
+            <text>EVANDER</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-9.txt.html#id01153"/>
+        </navPoint>
+        <navPoint id="np-110" playOrder="110">
+          <navLabel>
+            <text>NISUS AND EURYALUS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-9.txt.html#id01161"/>
+        </navPoint>
+        <navPoint id="np-111" playOrder="111">
+          <navLabel>
+            <text>MEZENTIUS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-9.txt.html#id01167"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-112" playOrder="112">
+        <navLabel>
+          <text>Chapter XXVII</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-9.txt.html#id01174"/>
+        <navPoint id="np-113" playOrder="113">
+          <navLabel>
+            <text>SYBARIS AND CROTONA</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-9.txt.html#id01193"/>
+        </navPoint>
+        <navPoint id="np-114" playOrder="114">
+          <navLabel>
+            <text>EGYPTIAN DEITIES</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-9.txt.html#id01199"/>
+        </navPoint>
+        <navPoint id="np-115" playOrder="115">
+          <navLabel>
+            <text>MYTH OF OSIRIS AND ISIS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01233"/>
+        </navPoint>
+        <navPoint id="np-116" playOrder="116">
+          <navLabel>
+            <text>ORACLES</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01242"/>
+        </navPoint>
+        <navPoint id="np-117" playOrder="117">
+          <navLabel>
+            <text>ORACLE OF TROPHONIUS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01247"/>
+        </navPoint>
+        <navPoint id="np-118" playOrder="118">
+          <navLabel>
+            <text>ORACLE OF AESCULAPIUS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01251"/>
+        </navPoint>
+        <navPoint id="np-119" playOrder="119">
+          <navLabel>
+            <text>ORACLE OF APIS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01254"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-120" playOrder="120">
+        <navLabel>
+          <text>Chapter XXVIII</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-10.txt.html#id01265"/>
+        <navPoint id="np-121" playOrder="121">
+          <navLabel>
+            <text>STATUES OF THE GODS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01276"/>
+        </navPoint>
+        <navPoint id="np-122" playOrder="122">
+          <navLabel>
+            <text>THE OLYMPIAN JUPITER</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01278"/>
+        </navPoint>
+        <navPoint id="np-123" playOrder="123">
+          <navLabel>
+            <text>THE MINERVA OF THE PARTHENON</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01286"/>
+        </navPoint>
+        <navPoint id="np-124" playOrder="124">
+          <navLabel>
+            <text>THE VENUS DE' MEDICI</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01289"/>
+        </navPoint>
+        <navPoint id="np-125" playOrder="125">
+          <navLabel>
+            <text>THE APOLLO BELVEDERE</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01297"/>
+        </navPoint>
+        <navPoint id="np-126" playOrder="126">
+          <navLabel>
+            <text>THE DIANA A LA BICHE</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01299"/>
+        </navPoint>
+        <navPoint id="np-127" playOrder="127">
+          <navLabel>
+            <text>THE VENUS OF MELOS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01301"/>
+        </navPoint>
+        <navPoint id="np-128" playOrder="128">
+          <navLabel>
+            <text>THE POETS OF MYTHOLOGY</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01304"/>
+        </navPoint>
+        <navPoint id="np-129" playOrder="129">
+          <navLabel>
+            <text>VIRGIL</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01314"/>
+        </navPoint>
+        <navPoint id="np-130" playOrder="130">
+          <navLabel>
+            <text>OVID</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01320"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-131" playOrder="131">
+        <navLabel>
+          <text>Chapter XXIX</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-10.txt.html#id01326"/>
+        <navPoint id="np-132" playOrder="132">
+          <navLabel>
+            <text>THE PHOENIX</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01329"/>
+        </navPoint>
+        <navPoint id="np-133" playOrder="133">
+          <navLabel>
+            <text>THE COCKATRICE, OR BASILISK</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01337"/>
+        </navPoint>
+        <navPoint id="np-134" playOrder="134">
+          <navLabel>
+            <text>THE UNICORN</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01349"/>
+        </navPoint>
+        <navPoint id="np-135" playOrder="135">
+          <navLabel>
+            <text>THE SALAMANDER</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-10.txt.html#id01354"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-136" playOrder="136">
+        <navLabel>
+          <text>Chapter XXX</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-10.txt.html#id01361"/>
+        <navPoint id="np-137" playOrder="137">
+          <navLabel>
+            <text>HINDU MYTHOLOGY</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-11.txt.html#id01379"/>
+        </navPoint>
+        <navPoint id="np-138" playOrder="138">
+          <navLabel>
+            <text>VISHNU</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-11.txt.html#id01387"/>
+        </navPoint>
+        <navPoint id="np-139" playOrder="139">
+          <navLabel>
+            <text>SIVA</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-11.txt.html#id01392"/>
+        </navPoint>
+        <navPoint id="np-140" playOrder="140">
+          <navLabel>
+            <text>JUGGERNAUT</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-11.txt.html#id01395"/>
+        </navPoint>
+        <navPoint id="np-141" playOrder="141">
+          <navLabel>
+            <text>CASTES</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-11.txt.html#id01397"/>
+        </navPoint>
+        <navPoint id="np-142" playOrder="142">
+          <navLabel>
+            <text>BUDDHA</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-11.txt.html#id01405"/>
+        </navPoint>
+        <navPoint id="np-143" playOrder="143">
+          <navLabel>
+            <text>THE GRAND LAMA</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-11.txt.html#id01418"/>
+        </navPoint>
+        <navPoint id="np-144" playOrder="144">
+          <navLabel>
+            <text>PRESTER JOHN</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-11.txt.html#id01421"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-145" playOrder="145">
+        <navLabel>
+          <text>Chapter XXXI</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-11.txt.html#id01424"/>
+        <navPoint id="np-146" playOrder="146">
+          <navLabel>
+            <text>OF THE JOYS OF VALHALLA</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-11.txt.html#id01433"/>
+        </navPoint>
+        <navPoint id="np-147" playOrder="147">
+          <navLabel>
+            <text>THE VALKYRIOR</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-11.txt.html#id01435"/>
+        </navPoint>
+        <navPoint id="np-148" playOrder="148">
+          <navLabel>
+            <text>THOR</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-11.txt.html#id01441"/>
+        </navPoint>
+        <navPoint id="np-149" playOrder="149">
+          <navLabel>
+            <text>OF LOKI AND HIS PROGENY</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-11.txt.html#id01453"/>
+        </navPoint>
+        <navPoint id="np-150" playOrder="150">
+          <navLabel>
+            <text>HOW THOR PAID THE MOUNTAIN GIANT HIS WAGES</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-11.txt.html#id01456"/>
+        </navPoint>
+        <navPoint id="np-151" playOrder="151">
+          <navLabel>
+            <text>THE RECOVERY OF THE HAMMER</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-11.txt.html#id01460"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-152" playOrder="152">
+        <navLabel>
+          <text>Chapter XXXII</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-11.txt.html#id01466"/>
+      </navPoint>
+      <navPoint id="np-153" playOrder="153">
+        <navLabel>
+          <text>Chapter XXXIII</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-12.txt.html#id01492"/>
+        <navPoint id="np-154" playOrder="154">
+          <navLabel>
+            <text>THE FUNERAL OF BALDUR</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-12.txt.html#id01510"/>
+        </navPoint>
+        <navPoint id="np-155" playOrder="155">
+          <navLabel>
+            <text>THE ELVES</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-12.txt.html#id01513"/>
+        </navPoint>
+        <navPoint id="np-156" playOrder="156">
+          <navLabel>
+            <text>RAGNABOK, THE TWILIGHT OF THE GODS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-12.txt.html#id01516"/>
+        </navPoint>
+        <navPoint id="np-157" playOrder="157">
+          <navLabel>
+            <text>RUNIC LETTERS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-12.txt.html#id01520"/>
+        </navPoint>
+        <navPoint id="np-158" playOrder="158">
+          <navLabel>
+            <text>THE SKALDS</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-12.txt.html#id01525"/>
+        </navPoint>
+        <navPoint id="np-159" playOrder="159">
+          <navLabel>
+            <text>ICELAND</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-12.txt.html#id01527"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-160" playOrder="160">
+        <navLabel>
+          <text>Chapter XXXIV</text>
+        </navLabel>
+        <content src="1065808305858237647_3327-8-12.txt.html#id01530"/>
+        <navPoint id="np-161" playOrder="161">
+          <navLabel>
+            <text>IONA</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-12.txt.html#id01549"/>
+        </navPoint>
+        <navPoint id="np-162" playOrder="162">
+          <navLabel>
+            <text>SKETCH OF THE HISTORY OF GREEK SCULPTURE</text>
+          </navLabel>
+          <content src="1065808305858237647_3327-8-12.txt.html#id01562"/>
+        </navPoint>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-163" playOrder="163">
+      <navLabel>
+        <text>THE FULL PROJECT GUTENBERG™ LICENSE</text>
+      </navLabel>
+      <content src="1065808305858237647_3327-8-13.txt.html#pg-footer-heading"/>
+    </navPoint>
+  </navMap>
+</ncx>
