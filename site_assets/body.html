@@ -1023,17 +1023,26 @@
       <!-- 本地电子书阅读器（不持久化，选文件即读） -->
       <div id="bookReader" class="reader-modal" style="display:none">
         <div class="reader-bar">
-          <span id="readerTitle" class="reader-title"></span>
+          <div class="reader-brand">
+            <span class="reader-book-icon">📖</span>
+            <span id="readerTitle" class="reader-title"></span>
+          </div>
           <div class="reader-ctrls">
-            <button id="readerTocBtn" class="reader-btn" title="章节目录">📑 目录</button>
-            <button id="readerPrev" class="reader-btn">‹ 上一页</button>
-            <input id="readerSeek" class="reader-seek" type="range" min="0" max="100" value="0" step="1" title="拖动跳转">
-            <span id="readerPct" class="reader-pct">0%</span>
-            <button id="readerNext" class="reader-btn">下一页 ›</button>
-            <button id="readerFontDown" class="reader-btn" title="缩小字号">A−</button>
-            <button id="readerFontUp" class="reader-btn" title="放大字号">A＋</button>
-            <button id="readerThemeBtn" class="reader-btn" title="切换主题">🌗 护眼</button>
-            <button id="readerClose" class="reader-btn close">✕ 关闭</button>
+            <div class="reader-group">
+              <button id="readerTocBtn" class="reader-btn" title="章节目录">📑 目录</button>
+            </div>
+            <div class="reader-group reader-nav">
+              <button id="readerPrev" class="reader-btn" title="上一页">‹ 上一页</button>
+              <input id="readerSeek" class="reader-seek" type="range" min="0" max="100" value="0" step="1" title="拖动跳转">
+              <span id="readerPct" class="reader-pct">0%</span>
+              <button id="readerNext" class="reader-btn" title="下一页">下一页 ›</button>
+            </div>
+            <div class="reader-group reader-view">
+              <button id="readerFontDown" class="reader-btn" title="缩小字号">A−</button>
+              <button id="readerFontUp" class="reader-btn" title="放大字号">A＋</button>
+              <button id="readerThemeBtn" class="reader-btn" title="切换主题">🌗 护眼</button>
+              <button id="readerClose" class="reader-btn close" title="关闭阅读器">✕</button>
+            </div>
           </div>
         </div>
         <div id="readerToc" class="reader-toc" style="display:none"><div class="rt-head">📑 章节目录 <button id="readerTocClose" class="reader-btn">✕</button></div><div id="readerTocList" class="rt-list"></div></div>
