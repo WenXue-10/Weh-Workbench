@@ -2125,17 +2125,25 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 .stat-card .lab{color:var(--text)}
 
 /* ========== 本地电子书阅读器 ========== */
-.reader-modal{ position:fixed; inset:0; z-index:9999; display:none; flex-direction:column; background:#faf7fb; }
-.reader-bar{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 16px; background:linear-gradient(135deg,#ffffff,#fdeef6); border-bottom:1px solid rgba(0,0,0,.06); box-shadow:0 2px 10px rgba(0,0,0,.05); }
-.reader-title{ font-weight:800; font-size:15px; color:#5b3a4d; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.reader-ctrls{ display:flex; align-items:center; gap:8px; flex-shrink:0; }
-.reader-btn{ border:1px solid rgba(0,0,0,.08); background:#fff; color:#6b4a5e; border-radius:20px; padding:6px 14px; font-size:13px; cursor:pointer; }
-.reader-btn:hover{ background:#ffe3ee; }
-.reader-btn.close{ background:linear-gradient(135deg,#e0558a,#9d7be0); color:#fff; border:none; }
-.reader-pct{ font-size:12px; color:var(--muted); min-width:38px; text-align:center; }
+.reader-modal{ position:fixed; inset:0; z-index:9999; display:none; flex-direction:column; background:var(--bg,#faf7fb); }
+.reader-bar{ display:flex; align-items:center; gap:14px; padding:11px 20px; background:var(--topbar-bg,rgba(255,247,250,.74)); backdrop-filter:blur(var(--blur-radius)) saturate(1.3); -webkit-backdrop-filter:blur(var(--blur-radius)) saturate(1.3); border-bottom:1px solid var(--line); box-shadow:0 4px 18px rgba(224,122,166,.10); flex-shrink:0; }
+.reader-brand{ display:flex; align-items:center; gap:9px; min-width:0; flex:0 1 auto; max-width:min(280px,30vw); }
+.reader-book-icon{ width:30px; height:30px; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; border-radius:10px; background:linear-gradient(135deg,var(--pink-soft),var(--lav-soft)); box-shadow:inset 0 0 0 1px var(--line); font-size:15px; }
+.reader-title{ font-weight:700; font-size:14px; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+.reader-ctrls{ display:flex; align-items:center; justify-content:flex-end; gap:8px; flex:1 1 auto; min-width:0; }
+.reader-group{ display:flex; align-items:center; gap:5px; padding:3px 7px; border-radius:14px; background:rgba(255,255,255,.55); border:1px solid var(--line); }
+.reader-btn{ flex:0 0 auto; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; height:30px; padding:0 11px; border:1px solid transparent; border-radius:10px; background:rgba(255,255,255,.72); color:var(--text); font-size:12.5px; font-weight:600; line-height:1; cursor:pointer; transition:background .18s,color .18s,transform .18s,box-shadow .18s; }
+.reader-btn:hover{ background:var(--pink-soft); color:var(--pink-deep); transform:translateY(-1px); }
+.reader-btn:active{ transform:translateY(0); }
+.reader-btn.close{ width:30px; padding:0; border-radius:50%; background:linear-gradient(135deg,var(--pink-deep),var(--purple)); color:#fff; box-shadow:0 3px 10px var(--grad-shadow); }
+.reader-btn.close:hover{ background:linear-gradient(135deg,var(--pink-deep),var(--purple)); color:#fff; filter:brightness(1.06); }
+.reader-pct{ flex:0 0 auto; font-size:12px; font-weight:700; color:var(--pink-deep); min-width:36px; text-align:center; font-variant-numeric:tabular-nums; }
+.reader-seek{ flex:0 0 auto; width:clamp(80px,12vw,150px); accent-color:var(--pink-deep); cursor:pointer; vertical-align:middle; }
 .reader-body{ flex:1; overflow:hidden; position:relative; background:#fff; }
 .reader-mount{ width:100%; height:100%; overflow:auto; }
 .reader-pdf{ width:100%; height:100%; border:none; }
+@media(max-width:960px){ .reader-brand{ max-width:150px; } .reader-bar{ gap:8px; padding:9px 12px; } .reader-group{ padding:2px 5px; gap:3px; } .reader-btn{ padding:0 8px; font-size:12px; } .reader-seek{ width:80px; } }
+@media(max-width:720px){ .reader-brand{ display:none; } .reader-group{ background:transparent; border-color:transparent; padding:0; } .reader-seek{ width:64px; } }
 
 
 /* ===== 💗 身心小记 ===== */
@@ -2405,8 +2413,7 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 .kb-open{ font-size:11px;color:var(--pink-deep); }
 
 /* ===== 阅读器：进度条 / 目录 / 主题字号 ===== */
-.reader-seek{ width:120px; accent-color:var(--pink,#c0559a); cursor:pointer; vertical-align:middle; }
-.reader-toc{ position:absolute; top:52px; left:12px; width:min(360px,86vw); max-height:70%; overflow:auto; z-index:20;
+.reader-toc{ position:absolute; top:62px; left:12px; width:min(360px,86vw); max-height:70%; overflow:auto; z-index:20;
   background:rgba(255,255,255,.97); border:1px solid rgba(255,203,224,.6); border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,.18); }
 .rt-head{ display:flex; align-items:center; justify-content:space-between; padding:10px 12px; font-weight:700; font-size:14px;
   border-bottom:1px solid rgba(0,0,0,.06); position:sticky; top:0; background:inherit; }
@@ -3441,17 +3448,26 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
       <!-- 本地电子书阅读器（不持久化，选文件即读） -->
       <div id="bookReader" class="reader-modal" style="display:none">
         <div class="reader-bar">
-          <span id="readerTitle" class="reader-title"></span>
+          <div class="reader-brand">
+            <span class="reader-book-icon">📖</span>
+            <span id="readerTitle" class="reader-title"></span>
+          </div>
           <div class="reader-ctrls">
-            <button id="readerTocBtn" class="reader-btn" title="章节目录">📑 目录</button>
-            <button id="readerPrev" class="reader-btn">‹ 上一页</button>
-            <input id="readerSeek" class="reader-seek" type="range" min="0" max="100" value="0" step="1" title="拖动跳转">
-            <span id="readerPct" class="reader-pct">0%</span>
-            <button id="readerNext" class="reader-btn">下一页 ›</button>
-            <button id="readerFontDown" class="reader-btn" title="缩小字号">A−</button>
-            <button id="readerFontUp" class="reader-btn" title="放大字号">A＋</button>
-            <button id="readerThemeBtn" class="reader-btn" title="切换主题">🌗 护眼</button>
-            <button id="readerClose" class="reader-btn close">✕ 关闭</button>
+            <div class="reader-group">
+              <button id="readerTocBtn" class="reader-btn" title="章节目录">📑 目录</button>
+            </div>
+            <div class="reader-group reader-nav">
+              <button id="readerPrev" class="reader-btn" title="上一页">‹ 上一页</button>
+              <input id="readerSeek" class="reader-seek" type="range" min="0" max="100" value="0" step="1" title="拖动跳转">
+              <span id="readerPct" class="reader-pct">0%</span>
+              <button id="readerNext" class="reader-btn" title="下一页">下一页 ›</button>
+            </div>
+            <div class="reader-group reader-view">
+              <button id="readerFontDown" class="reader-btn" title="缩小字号">A−</button>
+              <button id="readerFontUp" class="reader-btn" title="放大字号">A＋</button>
+              <button id="readerThemeBtn" class="reader-btn" title="切换主题">🌗 护眼</button>
+              <button id="readerClose" class="reader-btn close" title="关闭阅读器">✕</button>
+            </div>
           </div>
         </div>
         <div id="readerToc" class="reader-toc" style="display:none"><div class="rt-head">📑 章节目录 <button id="readerTocClose" class="reader-btn">✕</button></div><div id="readerTocList" class="rt-list"></div></div>
@@ -7482,7 +7498,7 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 
 <script>
 window.SITE_DATA = {
- "updated": "2026-12-06 19:21",
+ "updated": "2026-12-06 20:55",
  "stats": {
   "jobs": 61,
   "rec": 0,
