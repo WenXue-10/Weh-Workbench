@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<package xmlns:opf="http://www.idpf.org/2007/opf" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.idpf.org/2007/opf" version="2.0" unique-identifier="id">
+  <metadata>
+    <dc:rights>Public domain in the USA.</dc:rights>
+    <dc:identifier opf:scheme="URI" id="id">http://www.gutenberg.org/348</dc:identifier>
+    <dc:creator opf:file-as="Hesiod">Hesiod</dc:creator>
+    <dc:contributor opf:role="trl" opf:file-as="Evelyn-White, Hugh G. (Hugh Gerard)">Hugh G. Evelyn-White</dc:contributor>
+    <dc:title>Hesiod, the Homeric Hymns, and Homerica</dc:title>
+    <dc:language xsi:type="dcterms:RFC4646">en</dc:language>
+    <dc:subject>Epic poetry, Greek</dc:subject>
+    <dc:subject>Epic poetry, Greek -- Translations into English</dc:subject>
+    <dc:subject>Hesiod -- Translations into English</dc:subject>
+    <dc:subject>Gods, Greek -- Poetry</dc:subject>
+    <dc:subject>Hymns, Greek (Classical) -- Translations into English</dc:subject>
+    <dc:date opf:event="publication">2008-07-05</dc:date>
+    <dc:date opf:event="conversion">2026-10-01T09:07:41.889123+00:00</dc:date>
+    <dc:source>https://www.gutenberg.org/files/348/348-h/348-h.htm</dc:source>
+    <meta name="cover" content="id-8556876132023155805"/>
+  </metadata>
+  <manifest>
+    <!--Image: 500 x 700 size=57348 q=85-->
+    <item href="1214390567097878194_cover.jpg" id="id-8556876132023155805" media-type="image/jpeg"/>
+    <item href="pgepub.css" id="item1" media-type="text/css"/>
+    <item href="0.css" id="item2" media-type="text/css"/>
+    <!--Chunk: size=16765 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-0.htm.html" id="pg-header" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=719 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-1.htm.html" id="item3" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=2090 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-2.htm.html" id="item4" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=57937 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-3.htm.html" id="item5" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=12974 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-4.htm.html" id="item6" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=61268 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-5.htm.html" id="item7" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=732 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-6.htm.html" id="item8" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=81935 Split on p-->
+    <item href="8929942986632863780_348-h-7.htm.html" id="item9" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=57987-->
+    <item href="8929942986632863780_348-h-8.htm.html" id="item10" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=27711 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-9.htm.html" id="item11" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1452 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-10.htm.html" id="item12" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=7428 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-11.htm.html" id="item13" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=3731 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-12.htm.html" id="item14" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=2941 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-13.htm.html" id="item15" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=3863 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-14.htm.html" id="item16" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1930 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-15.htm.html" id="item17" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=31868 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-16.htm.html" id="item18" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=31080 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-17.htm.html" id="item19" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=35272 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-18.htm.html" id="item20" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=17266 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-19.htm.html" id="item21" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1320 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-20.htm.html" id="item22" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=3747 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-21.htm.html" id="item23" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1172 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-22.htm.html" id="item24" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=720 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-23.htm.html" id="item25" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=504 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-24.htm.html" id="item26" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=485 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-25.htm.html" id="item27" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=465 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-26.htm.html" id="item28" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=360 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-27.htm.html" id="item29" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=547 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-28.htm.html" id="item30" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=724 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-29.htm.html" id="item31" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=454 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-30.htm.html" id="item32" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=487 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-31.htm.html" id="item33" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1035 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-32.htm.html" id="item34" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=3105 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-33.htm.html" id="item35" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=628 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-34.htm.html" id="item36" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=503 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-35.htm.html" id="item37" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=589 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-36.htm.html" id="item38" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=464 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-37.htm.html" id="item39" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=442 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-38.htm.html" id="item40" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=562 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-39.htm.html" id="item41" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=995 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-40.htm.html" id="item42" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1355 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-41.htm.html" id="item43" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1112 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-42.htm.html" id="item44" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1152 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-43.htm.html" id="item45" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1305 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-44.htm.html" id="item46" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1458 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-45.htm.html" id="item47" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1397 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-46.htm.html" id="item48" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1186 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-47.htm.html" id="item49" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=7960 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-48.htm.html" id="item50" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=2095 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-49.htm.html" id="item51" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=779 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-50.htm.html" id="item52" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=2743 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-51.htm.html" id="item53" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1739 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-52.htm.html" id="item54" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=12480 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-53.htm.html" id="item55" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=2163 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-54.htm.html" id="item56" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=8297 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-55.htm.html" id="item57" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=3923 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-56.htm.html" id="item58" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=3284 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-57.htm.html" id="item59" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1712 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-58.htm.html" id="item60" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=563 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-59.htm.html" id="item61" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1941 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-60.htm.html" id="item62" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=378 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-61.htm.html" id="item63" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1767 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-62.htm.html" id="item64" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=953 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-63.htm.html" id="item65" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=18251 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-64.htm.html" id="item66" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=21658 Split on div.chapter-->
+    <item href="8929942986632863780_348-h-65.htm.html" id="item67" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=88601 Split on div-->
+    <item href="8929942986632863780_348-h-66.htm.html" id="item68" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=19752-->
+    <item href="8929942986632863780_348-h-67.htm.html" id="item69" media-type="application/xhtml+xml"/>
+    <item href="toc.ncx" id="ncx" media-type="application/x-dtbncx+xml"/>
+    <item href="wrap0000.html" id="coverpage-wrapper" media-type="application/xhtml+xml"/>
+  </manifest>
+  <spine toc="ncx">
+    <itemref idref="coverpage-wrapper" linear="yes"/>
+    <itemref idref="pg-header" linear="yes"/>
+    <itemref idref="item3" linear="yes"/>
+    <itemref idref="item4" linear="yes"/>
+    <itemref idref="item5" linear="yes"/>
+    <itemref idref="item6" linear="yes"/>
+    <itemref idref="item7" linear="yes"/>
+    <itemref idref="item8" linear="yes"/>
+    <itemref idref="item9" linear="yes"/>
+    <itemref idref="item10" linear="yes"/>
+    <itemref idref="item11" linear="yes"/>
+    <itemref idref="item12" linear="yes"/>
+    <itemref idref="item13" linear="yes"/>
+    <itemref idref="item14" linear="yes"/>
+    <itemref idref="item15" linear="yes"/>
+    <itemref idref="item16" linear="yes"/>
+    <itemref idref="item17" linear="yes"/>
+    <itemref idref="item18" linear="yes"/>
+    <itemref idref="item19" linear="yes"/>
+    <itemref idref="item20" linear="yes"/>
+    <itemref idref="item21" linear="yes"/>
+    <itemref idref="item22" linear="yes"/>
+    <itemref idref="item23" linear="yes"/>
+    <itemref idref="item24" linear="yes"/>
+    <itemref idref="item25" linear="yes"/>
+    <itemref idref="item26" linear="yes"/>
+    <itemref idref="item27" linear="yes"/>
+    <itemref idref="item28" linear="yes"/>
+    <itemref idref="item29" linear="yes"/>
+    <itemref idref="item30" linear="yes"/>
+    <itemref idref="item31" linear="yes"/>
+    <itemref idref="item32" linear="yes"/>
+    <itemref idref="item33" linear="yes"/>
+    <itemref idref="item34" linear="yes"/>
+    <itemref idref="item35" linear="yes"/>
+    <itemref idref="item36" linear="yes"/>
+    <itemref idref="item37" linear="yes"/>
+    <itemref idref="item38" linear="yes"/>
+    <itemref idref="item39" linear="yes"/>
+    <itemref idref="item40" linear="yes"/>
+    <itemref idref="item41" linear="yes"/>
+    <itemref idref="item42" linear="yes"/>
+    <itemref idref="item43" linear="yes"/>
+    <itemref idref="item44" linear="yes"/>
+    <itemref idref="item45" linear="yes"/>
+    <itemref idref="item46" linear="yes"/>
+    <itemref idref="item47" linear="yes"/>
+    <itemref idref="item48" linear="yes"/>
+    <itemref idref="item49" linear="yes"/>
+    <itemref idref="item50" linear="yes"/>
+    <itemref idref="item51" linear="yes"/>
+    <itemref idref="item52" linear="yes"/>
+    <itemref idref="item53" linear="yes"/>
+    <itemref idref="item54" linear="yes"/>
+    <itemref idref="item55" linear="yes"/>
+    <itemref idref="item56" linear="yes"/>
+    <itemref idref="item57" linear="yes"/>
+    <itemref idref="item58" linear="yes"/>
+    <itemref idref="item59" linear="yes"/>
+    <itemref idref="item60" linear="yes"/>
+    <itemref idref="item61" linear="yes"/>
+    <itemref idref="item62" linear="yes"/>
+    <itemref idref="item63" linear="yes"/>
+    <itemref idref="item64" linear="yes"/>
+    <itemref idref="item65" linear="yes"/>
+    <itemref idref="item66" linear="yes"/>
+    <itemref idref="item67" linear="yes"/>
+    <itemref idref="item68" linear="yes"/>
+    <itemref idref="item69" linear="yes"/>
+  </spine>
+  <guide>
+    <reference type="toc" title="Contents" href="8929942986632863780_348-h-0.htm.html#pgepubid00001"/>
+    <reference type="cover" title="Cover" href="wrap0000.html"/>
+  </guide>
+</package>

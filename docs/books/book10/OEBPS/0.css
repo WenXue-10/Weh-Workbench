@@ -1,0 +1,100 @@
+p {
+    margin-top: 0.75em;
+    text-align: justify;
+    margin-bottom: 0.75em
+    }
+h1, h2, h3, h4, h5, h6 {
+    text-align: center;
+    clear: both
+    }
+body {
+    margin-left: 15%;
+    margin-right: 15%
+    }
+h1 {
+    margin-top: 4em
+    }
+h2 {
+    margin-top: 2em
+    }
+.h2a {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 1.5em
+    }
+.rmn {
+    text-align: right
+    }
+.pagenum {
+    text-align: right;
+    font-weight: normal;
+    font-size: small;
+    color: #808080
+    }
+.fnref {
+    vertical-align: 0.25em;
+    font-size: 0.8em;
+    text-decoration: none
+    }
+.footnote {
+    margin-left: 2em;
+    margin-right: 2em;
+    font-size: small
+    }
+.sidenote {
+    border: solid 1px;
+    padding-right: 0.5em;
+    padding-left: 0.5em;
+    margin-left: 0.5em
+    }
+.nowrap {
+    margin-left: 2em
+    }
+.figure {
+    margin-top: 2em;
+    text-align: center
+    }
+.caption {
+    text-align: center
+    }
+.titlecenter {
+    text-align: center
+    }
+.captionright {
+    text-align: right
+    }
+.volumeend {
+    text-align: center;
+    font-size: large;
+    margin-top: 2em;
+    margin-bottom: 2em
+    }
+.printer {
+    text-align: center
+    }
+.author {
+    text-align: center;
+    font-size: large
+    }
+.titlesmaller {
+    font-size: smaller
+    }
+.trnote {
+    margin: 3em auto 3em auto;
+    border: 1px solid;
+    padding: 1em 2em 1em 2em;
+    background-color: #cff;
+    width: 30em
+    }
+ins.hemistich {
+    text-decoration: none
+    }
+.smcap {
+    font-variant: small-caps
+    }
+.allsmcap {
+    font-size: smaller
+    }
+.fraktur {
+    font-style: italic
+    }

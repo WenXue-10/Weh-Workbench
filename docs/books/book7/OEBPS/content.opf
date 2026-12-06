@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<package xmlns:opf="http://www.idpf.org/2007/opf" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.idpf.org/2007/opf" version="2.0" unique-identifier="id">
+  <metadata>
+    <dc:rights>Public domain in the USA.</dc:rights>
+    <dc:identifier opf:scheme="URI" id="id">http://www.gutenberg.org/31</dc:identifier>
+    <dc:creator opf:file-as="Sophocles">Sophocles</dc:creator>
+    <dc:contributor opf:role="trl" opf:file-as="Storr, Francis">Francis Storr</dc:contributor>
+    <dc:title>Plays of Sophocles: Oedipus the King; Oedipus at Colonus; Antigone</dc:title>
+    <dc:language xsi:type="dcterms:RFC4646">en</dc:language>
+    <dc:subject>Tragedies (Drama)</dc:subject>
+    <dc:subject>Antigone (Mythological character) -- Drama</dc:subject>
+    <dc:subject>Oedipus (Greek mythological figure) -- Drama</dc:subject>
+    <dc:subject>Greek drama (Tragedy) -- Translations into English</dc:subject>
+    <dc:date opf:event="publication">2006-03-08</dc:date>
+    <dc:date opf:event="conversion">2026-10-01T07:40:40.241835+00:00</dc:date>
+    <dc:source>https://www.gutenberg.org/files/31/31-h/31-h.htm</dc:source>
+    <meta name="cover" content="id-2317516565244925988"/>
+  </metadata>
+  <manifest>
+    <!--Image: 993 x 1584 size=243999 q=60-->
+    <item href="5423702472138326135_cover.jpg" id="id-2317516565244925988" media-type="image/jpeg"/>
+    <item href="pgepub.css" id="item1" media-type="text/css"/>
+    <item href="0.css" id="item2" media-type="text/css"/>
+    <!--Chunk: size=2888 Split on div.chapter-->
+    <item href="6940311536073456574_31-h-0.htm.html" id="pg-header" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=2223 Split on div.chapter-->
+    <item href="6940311536073456574_31-h-1.htm.html" id="item3" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=93014 Split on div.chapter-->
+    <item href="6940311536073456574_31-h-2.htm.html" id="item4" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=984 Split on div.chapter-->
+    <item href="6940311536073456574_31-h-3.htm.html" id="item5" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=3125 Split on div.chapter-->
+    <item href="6940311536073456574_31-h-4.htm.html" id="item6" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=82015 Split on p-->
+    <item href="6940311536073456574_31-h-5.htm.html" id="item7" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=70469-->
+    <item href="6940311536073456574_31-h-6.htm.html" id="item8" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=1831 Split on div.chapter-->
+    <item href="6940311536073456574_31-h-7.htm.html" id="item9" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=74142 Split on div-->
+    <item href="6940311536073456574_31-h-8.htm.html" id="item10" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=20143-->
+    <item href="6940311536073456574_31-h-9.htm.html" id="item11" media-type="application/xhtml+xml"/>
+    <item href="toc.ncx" id="ncx" media-type="application/x-dtbncx+xml"/>
+    <item href="wrap0000.html" id="coverpage-wrapper" media-type="application/xhtml+xml"/>
+  </manifest>
+  <spine toc="ncx">
+    <itemref idref="coverpage-wrapper" linear="yes"/>
+    <itemref idref="pg-header" linear="yes"/>
+    <itemref idref="item3" linear="yes"/>
+    <itemref idref="item4" linear="yes"/>
+    <itemref idref="item5" linear="yes"/>
+    <itemref idref="item6" linear="yes"/>
+    <itemref idref="item7" linear="yes"/>
+    <itemref idref="item8" linear="yes"/>
+    <itemref idref="item9" linear="yes"/>
+    <itemref idref="item10" linear="yes"/>
+    <itemref idref="item11" linear="yes"/>
+  </spine>
+  <guide>
+    <reference type="toc" title="Contents" href="6940311536073456574_31-h-0.htm.html#pgepubid00001"/>
+    <reference type="cover" title="Cover" href="wrap0000.html"/>
+  </guide>
+</package>

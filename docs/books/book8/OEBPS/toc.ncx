@@ -1,0 +1,597 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="en">
+  <head>
+    <meta name="dtb:uid" content="http://www.gutenberg.org/35171"/>
+    <meta name="dtb:depth" content="4"/>
+    <meta name="dtb:generator" content="Ebookmaker 0.14.6 by Project Gutenberg"/>
+    <meta name="dtb:totalPageCount" content="0"/>
+    <meta name="dtb:maxPageNumber" content="0"/>
+  </head>
+  <docTitle>
+    <text>The Trojan Women of Euripides</text>
+  </docTitle>
+  <navMap>
+    <navPoint id="np-1" playOrder="1">
+      <navLabel>
+        <text>THE TROJAN WOMEN</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00001"/>
+      <navPoint id="np-2" playOrder="3">
+        <navLabel>
+          <text>THE ATHENIAN DRAMA</text>
+        </navLabel>
+        <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00003"/>
+        <navPoint id="np-3" playOrder="5">
+          <navLabel>
+            <text>THE</text>
+          </navLabel>
+          <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00005"/>
+        </navPoint>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-4" playOrder="6">
+      <navLabel>
+        <text>TROJAN WOMEN</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00006"/>
+      <navPoint id="np-5" playOrder="7">
+        <navLabel>
+          <text>OF</text>
+        </navLabel>
+        <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00007"/>
+      </navPoint>
+      <navPoint id="np-6" playOrder="8">
+        <navLabel>
+          <text>EURIPIDES</text>
+        </navLabel>
+        <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00008"/>
+        <navPoint id="np-7" playOrder="9">
+          <navLabel>
+            <text>GILBERT MURRAY, M.A., LL.D.</text>
+          </navLabel>
+          <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00009"/>
+          <navPoint id="np-8" playOrder="10">
+            <navLabel>
+              <text>LONDON GEORGE ALLEN, 156, CHARING CROSS ROAD 1905</text>
+            </navLabel>
+            <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00010"/>
+          </navPoint>
+        </navPoint>
+        <navPoint id="np-9" playOrder="13">
+          <navLabel>
+            <text>INTRODUCTORY NOTE</text>
+          </navLabel>
+          <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00013"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-10" playOrder="17">
+        <navLabel>
+          <text>THE TROJAN WOMEN</text>
+        </navLabel>
+        <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00017"/>
+        <navPoint id="np-11" playOrder="19">
+          <navLabel>
+            <text>CHARACTERS IN THE PLAY</text>
+          </navLabel>
+          <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00019"/>
+        </navPoint>
+      </navPoint>
+      <navPoint id="np-12" playOrder="21">
+        <navLabel>
+          <text>THE TROJAN WOMEN</text>
+        </navLabel>
+        <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00021"/>
+      </navPoint>
+      <navPoint id="np-13" playOrder="81">
+        <navLabel>
+          <text>NOTES ON THE TROJAN WOMEN</text>
+        </navLabel>
+        <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00081"/>
+      </navPoint>
+      <navPoint id="np-14" playOrder="96">
+        <navLabel>
+          <text>THE FULL PROJECT GUTENBERG™ LICENSE</text>
+        </navLabel>
+        <content src="7776170368421755674_35171-h-4.htm.html#pg-footer-heading"/>
+      </navPoint>
+    </navPoint>
+  </navMap>
+  <pageList id="pages" class="pagelist">
+    <navLabel>
+      <text>Pages</text>
+    </navLabel>
+    <pageTarget id="pt-1" value="1" type="normal" playOrder="2">
+      <navLabel>
+        <text>[Pg 2]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00002"/>
+    </pageTarget>
+    <pageTarget id="pt-2" value="2" type="normal" playOrder="4">
+      <navLabel>
+        <text>[Pg 3]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00004"/>
+    </pageTarget>
+    <pageTarget id="pt-3" value="3" type="normal" playOrder="11">
+      <navLabel>
+        <text>[Pg 4]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00011"/>
+    </pageTarget>
+    <pageTarget id="pt-4" value="4" type="normal" playOrder="12">
+      <navLabel>
+        <text>[Pg 5]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00012"/>
+    </pageTarget>
+    <pageTarget id="pt-5" value="5" type="normal" playOrder="14">
+      <navLabel>
+        <text>[Pg 6]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00014"/>
+    </pageTarget>
+    <pageTarget id="pt-6" value="6" type="normal" playOrder="15">
+      <navLabel>
+        <text>[Pg 7]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00015"/>
+    </pageTarget>
+    <pageTarget id="pt-7" value="7" type="normal" playOrder="16">
+      <navLabel>
+        <text>[Pg 9]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00016"/>
+    </pageTarget>
+    <pageTarget id="pt-8" value="8" type="normal" playOrder="18">
+      <navLabel>
+        <text>[Pg 10]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00018"/>
+    </pageTarget>
+    <pageTarget id="pt-9" value="9" type="normal" playOrder="20">
+      <navLabel>
+        <text>[Pg 11]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00020"/>
+    </pageTarget>
+    <pageTarget id="pt-10" value="10" type="normal" playOrder="22">
+      <navLabel>
+        <text>[Pg 12]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00022"/>
+    </pageTarget>
+    <pageTarget id="pt-11" value="11" type="normal" playOrder="23">
+      <navLabel>
+        <text>[Pg 14]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00023"/>
+    </pageTarget>
+    <pageTarget id="pt-12" value="12" type="normal" playOrder="24">
+      <navLabel>
+        <text>[Pg 15]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00024"/>
+    </pageTarget>
+    <pageTarget id="pt-13" value="13" type="normal" playOrder="25">
+      <navLabel>
+        <text>[Pg 16]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00025"/>
+    </pageTarget>
+    <pageTarget id="pt-14" value="14" type="normal" playOrder="26">
+      <navLabel>
+        <text>[Pg 17]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00026"/>
+    </pageTarget>
+    <pageTarget id="pt-15" value="15" type="normal" playOrder="27">
+      <navLabel>
+        <text>[Pg 18]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00027"/>
+    </pageTarget>
+    <pageTarget id="pt-16" value="16" type="normal" playOrder="28">
+      <navLabel>
+        <text>[Pg 19]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00028"/>
+    </pageTarget>
+    <pageTarget id="pt-17" value="17" type="normal" playOrder="29">
+      <navLabel>
+        <text>[Pg 20]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00029"/>
+    </pageTarget>
+    <pageTarget id="pt-18" value="18" type="normal" playOrder="30">
+      <navLabel>
+        <text>[Pg 21]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-0.htm.html#pgepubid00030"/>
+    </pageTarget>
+    <pageTarget id="pt-19" value="19" type="normal" playOrder="31">
+      <navLabel>
+        <text>[Pg 24]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00031"/>
+    </pageTarget>
+    <pageTarget id="pt-20" value="20" type="normal" playOrder="32">
+      <navLabel>
+        <text>[Pg 25]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00032"/>
+    </pageTarget>
+    <pageTarget id="pt-21" value="21" type="normal" playOrder="33">
+      <navLabel>
+        <text>[Pg 26]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00033"/>
+    </pageTarget>
+    <pageTarget id="pt-22" value="22" type="normal" playOrder="34">
+      <navLabel>
+        <text>[Pg 27]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00034"/>
+    </pageTarget>
+    <pageTarget id="pt-23" value="23" type="normal" playOrder="35">
+      <navLabel>
+        <text>[Pg 28]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00035"/>
+    </pageTarget>
+    <pageTarget id="pt-24" value="24" type="normal" playOrder="36">
+      <navLabel>
+        <text>[Pg 29]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00036"/>
+    </pageTarget>
+    <pageTarget id="pt-25" value="25" type="normal" playOrder="37">
+      <navLabel>
+        <text>[Pg 30]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00037"/>
+    </pageTarget>
+    <pageTarget id="pt-26" value="26" type="normal" playOrder="38">
+      <navLabel>
+        <text>[Pg 31]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00038"/>
+    </pageTarget>
+    <pageTarget id="pt-27" value="27" type="normal" playOrder="39">
+      <navLabel>
+        <text>[Pg 33]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00039"/>
+    </pageTarget>
+    <pageTarget id="pt-28" value="28" type="normal" playOrder="40">
+      <navLabel>
+        <text>[Pg 34]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00040"/>
+    </pageTarget>
+    <pageTarget id="pt-29" value="29" type="normal" playOrder="41">
+      <navLabel>
+        <text>[Pg 35]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00041"/>
+    </pageTarget>
+    <pageTarget id="pt-30" value="30" type="normal" playOrder="42">
+      <navLabel>
+        <text>[Pg 36]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00042"/>
+    </pageTarget>
+    <pageTarget id="pt-31" value="31" type="normal" playOrder="43">
+      <navLabel>
+        <text>[Pg 37]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00043"/>
+    </pageTarget>
+    <pageTarget id="pt-32" value="32" type="normal" playOrder="44">
+      <navLabel>
+        <text>[Pg 38]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00044"/>
+    </pageTarget>
+    <pageTarget id="pt-33" value="33" type="normal" playOrder="45">
+      <navLabel>
+        <text>[Pg 39]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00045"/>
+    </pageTarget>
+    <pageTarget id="pt-34" value="34" type="normal" playOrder="46">
+      <navLabel>
+        <text>[Pg 42]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00046"/>
+    </pageTarget>
+    <pageTarget id="pt-35" value="35" type="normal" playOrder="47">
+      <navLabel>
+        <text>[Pg 43]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00047"/>
+    </pageTarget>
+    <pageTarget id="pt-36" value="36" type="normal" playOrder="48">
+      <navLabel>
+        <text>[Pg 44]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-1.htm.html#pgepubid00048"/>
+    </pageTarget>
+    <pageTarget id="pt-37" value="37" type="normal" playOrder="49">
+      <navLabel>
+        <text>[Pg 46]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00049"/>
+    </pageTarget>
+    <pageTarget id="pt-38" value="38" type="normal" playOrder="50">
+      <navLabel>
+        <text>[Pg 47]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00050"/>
+    </pageTarget>
+    <pageTarget id="pt-39" value="39" type="normal" playOrder="51">
+      <navLabel>
+        <text>[Pg 48]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00051"/>
+    </pageTarget>
+    <pageTarget id="pt-40" value="40" type="normal" playOrder="52">
+      <navLabel>
+        <text>[Pg 49]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00052"/>
+    </pageTarget>
+    <pageTarget id="pt-41" value="41" type="normal" playOrder="53">
+      <navLabel>
+        <text>[Pg 51]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00053"/>
+    </pageTarget>
+    <pageTarget id="pt-42" value="42" type="normal" playOrder="54">
+      <navLabel>
+        <text>[Pg 52]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00054"/>
+    </pageTarget>
+    <pageTarget id="pt-43" value="43" type="normal" playOrder="55">
+      <navLabel>
+        <text>[Pg 53]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00055"/>
+    </pageTarget>
+    <pageTarget id="pt-44" value="44" type="normal" playOrder="56">
+      <navLabel>
+        <text>[Pg 54]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00056"/>
+    </pageTarget>
+    <pageTarget id="pt-45" value="45" type="normal" playOrder="57">
+      <navLabel>
+        <text>[Pg 55]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00057"/>
+    </pageTarget>
+    <pageTarget id="pt-46" value="46" type="normal" playOrder="58">
+      <navLabel>
+        <text>[Pg 56]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00058"/>
+    </pageTarget>
+    <pageTarget id="pt-47" value="47" type="normal" playOrder="59">
+      <navLabel>
+        <text>[Pg 57]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00059"/>
+    </pageTarget>
+    <pageTarget id="pt-48" value="48" type="normal" playOrder="60">
+      <navLabel>
+        <text>[Pg 58]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00060"/>
+    </pageTarget>
+    <pageTarget id="pt-49" value="49" type="normal" playOrder="61">
+      <navLabel>
+        <text>[Pg 59]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00061"/>
+    </pageTarget>
+    <pageTarget id="pt-50" value="50" type="normal" playOrder="62">
+      <navLabel>
+        <text>[Pg 60]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00062"/>
+    </pageTarget>
+    <pageTarget id="pt-51" value="51" type="normal" playOrder="63">
+      <navLabel>
+        <text>[Pg 62]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00063"/>
+    </pageTarget>
+    <pageTarget id="pt-52" value="52" type="normal" playOrder="64">
+      <navLabel>
+        <text>[Pg 63]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00064"/>
+    </pageTarget>
+    <pageTarget id="pt-53" value="53" type="normal" playOrder="65">
+      <navLabel>
+        <text>[Pg 64]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00065"/>
+    </pageTarget>
+    <pageTarget id="pt-54" value="54" type="normal" playOrder="66">
+      <navLabel>
+        <text>[Pg 65]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00066"/>
+    </pageTarget>
+    <pageTarget id="pt-55" value="55" type="normal" playOrder="67">
+      <navLabel>
+        <text>[Pg 66]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00067"/>
+    </pageTarget>
+    <pageTarget id="pt-56" value="56" type="normal" playOrder="68">
+      <navLabel>
+        <text>[Pg 67]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-2.htm.html#pgepubid00068"/>
+    </pageTarget>
+    <pageTarget id="pt-57" value="57" type="normal" playOrder="69">
+      <navLabel>
+        <text>[Pg 68]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00069"/>
+    </pageTarget>
+    <pageTarget id="pt-58" value="58" type="normal" playOrder="70">
+      <navLabel>
+        <text>[Pg 70]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00070"/>
+    </pageTarget>
+    <pageTarget id="pt-59" value="59" type="normal" playOrder="71">
+      <navLabel>
+        <text>[Pg 71]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00071"/>
+    </pageTarget>
+    <pageTarget id="pt-60" value="60" type="normal" playOrder="72">
+      <navLabel>
+        <text>[Pg 72]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00072"/>
+    </pageTarget>
+    <pageTarget id="pt-61" value="61" type="normal" playOrder="73">
+      <navLabel>
+        <text>[Pg 73]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00073"/>
+    </pageTarget>
+    <pageTarget id="pt-62" value="62" type="normal" playOrder="74">
+      <navLabel>
+        <text>[Pg 74]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00074"/>
+    </pageTarget>
+    <pageTarget id="pt-63" value="63" type="normal" playOrder="75">
+      <navLabel>
+        <text>[Pg 75]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00075"/>
+    </pageTarget>
+    <pageTarget id="pt-64" value="64" type="normal" playOrder="76">
+      <navLabel>
+        <text>[Pg 76]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00076"/>
+    </pageTarget>
+    <pageTarget id="pt-65" value="65" type="normal" playOrder="77">
+      <navLabel>
+        <text>[Pg 77]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00077"/>
+    </pageTarget>
+    <pageTarget id="pt-66" value="66" type="normal" playOrder="78">
+      <navLabel>
+        <text>[Pg 78]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00078"/>
+    </pageTarget>
+    <pageTarget id="pt-67" value="67" type="normal" playOrder="79">
+      <navLabel>
+        <text>[Pg 79]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00079"/>
+    </pageTarget>
+    <pageTarget id="pt-68" value="68" type="normal" playOrder="80">
+      <navLabel>
+        <text>[Pg 81]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00080"/>
+    </pageTarget>
+    <pageTarget id="pt-69" value="69" type="normal" playOrder="82">
+      <navLabel>
+        <text>[Pg 82]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00082"/>
+    </pageTarget>
+    <pageTarget id="pt-70" value="70" type="normal" playOrder="83">
+      <navLabel>
+        <text>[Pg 83]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00083"/>
+    </pageTarget>
+    <pageTarget id="pt-71" value="71" type="normal" playOrder="84">
+      <navLabel>
+        <text>[Pg 84]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00084"/>
+    </pageTarget>
+    <pageTarget id="pt-72" value="72" type="normal" playOrder="85">
+      <navLabel>
+        <text>[Pg 85]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00085"/>
+    </pageTarget>
+    <pageTarget id="pt-73" value="73" type="normal" playOrder="86">
+      <navLabel>
+        <text>[Pg 86]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00086"/>
+    </pageTarget>
+    <pageTarget id="pt-74" value="74" type="normal" playOrder="87">
+      <navLabel>
+        <text>[Pg 87]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00087"/>
+    </pageTarget>
+    <pageTarget id="pt-75" value="75" type="normal" playOrder="88">
+      <navLabel>
+        <text>[Pg 88]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00088"/>
+    </pageTarget>
+    <pageTarget id="pt-76" value="76" type="normal" playOrder="89">
+      <navLabel>
+        <text>[Pg 89]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00089"/>
+    </pageTarget>
+    <pageTarget id="pt-77" value="77" type="normal" playOrder="90">
+      <navLabel>
+        <text>[Pg 90]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-3.htm.html#pgepubid00090"/>
+    </pageTarget>
+    <pageTarget id="pt-78" value="78" type="normal" playOrder="91">
+      <navLabel>
+        <text>[Pg 91]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-4.htm.html#pgepubid00091"/>
+    </pageTarget>
+    <pageTarget id="pt-79" value="79" type="normal" playOrder="92">
+      <navLabel>
+        <text>[Pg 92]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-4.htm.html#pgepubid00092"/>
+    </pageTarget>
+    <pageTarget id="pt-80" value="80" type="normal" playOrder="93">
+      <navLabel>
+        <text>[Pg 93]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-4.htm.html#pgepubid00093"/>
+    </pageTarget>
+    <pageTarget id="pt-81" value="81" type="normal" playOrder="94">
+      <navLabel>
+        <text>[Pg 94]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-4.htm.html#pgepubid00094"/>
+    </pageTarget>
+    <pageTarget id="pt-82" value="82" type="normal" playOrder="95">
+      <navLabel>
+        <text>[Pg 95]</text>
+      </navLabel>
+      <content src="7776170368421755674_35171-h-4.htm.html#pgepubid00095"/>
+    </pageTarget>
+  </pageList>
+</ncx>

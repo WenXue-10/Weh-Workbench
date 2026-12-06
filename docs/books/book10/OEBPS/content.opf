@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<package xmlns:opf="http://www.idpf.org/2007/opf" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.idpf.org/2007/opf" version="2.0" unique-identifier="id">
+  <metadata>
+    <dc:rights>Public domain in the USA.</dc:rights>
+    <dc:identifier opf:scheme="URI" id="id">http://www.gutenberg.org/28621</dc:identifier>
+    <dc:creator opf:file-as="Ovid">Ovid</dc:creator>
+    <dc:contributor opf:role="trl" opf:file-as="Howard, J. J.">J. J. Howard</dc:contributor>
+    <dc:title>The Metamorphoses of Publius Ovidus Naso in English blank verse Vols. I &amp; II</dc:title>
+    <dc:language xsi:type="dcterms:RFC4646">en</dc:language>
+    <dc:subject>Classical literature</dc:subject>
+    <dc:subject>Latin poetry -- Translations into English</dc:subject>
+    <dc:subject>Fables, Latin -- Translations into English</dc:subject>
+    <dc:subject>Metamorphosis -- Mythology -- Poetry</dc:subject>
+    <dc:subject>Mythology, Classical -- Poetry</dc:subject>
+    <dc:date opf:event="publication">2009-04-27</dc:date>
+    <dc:date opf:event="conversion">2026-11-12T08:35:27.051584+00:00</dc:date>
+    <dc:source>https://www.gutenberg.org/files/28621/28621-h/28621-h.htm</dc:source>
+    <meta name="cover" content="item1"/>
+  </metadata>
+  <manifest>
+    <!--Image: 261 x 334 size=24060 -->
+    <item href="4660602325119736901_front.jpg" id="img_images_front.jpg" media-type="image/jpeg"/>
+    <!--Image: 577 x 546 size=84053 -->
+    <item href="4660602325119736901_vol1.jpg" id="img_images_vol1.jpg" media-type="image/jpeg"/>
+    <!--Image: 1600 x 2400 size=88101 -->
+    <item href="182384417336619339_28621-cover.png" id="item1" media-type="image/png"/>
+    <item href="pgepub.css" id="item2" media-type="text/css"/>
+    <item href="0.css" id="item3" media-type="text/css"/>
+    <!--Chunk: size=82086 Split on p-->
+    <item href="6290705915688359564_28621-h-0.htm.html" id="pg-header" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=84427 Split on p-->
+    <item href="6290705915688359564_28621-h-1.htm.html" id="item4" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=75789 Split on h2-->
+    <item href="6290705915688359564_28621-h-2.htm.html" id="item5" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=82191 Split on p-->
+    <item href="6290705915688359564_28621-h-3.htm.html" id="item6" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=86501 Split on p-->
+    <item href="6290705915688359564_28621-h-4.htm.html" id="item7" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=88102 Split on p-->
+    <item href="6290705915688359564_28621-h-5.htm.html" id="item8" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=82374 Split on p-->
+    <item href="6290705915688359564_28621-h-6.htm.html" id="item9" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=75217 Split on h2-->
+    <item href="6290705915688359564_28621-h-7.htm.html" id="item10" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=84229 Split on p-->
+    <item href="6290705915688359564_28621-h-8.htm.html" id="item11" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=82773 Split on p-->
+    <item href="6290705915688359564_28621-h-9.htm.html" id="item12" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=78698 Split on div-->
+    <item href="6290705915688359564_28621-h-10.htm.html" id="item13" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=19793-->
+    <item href="6290705915688359564_28621-h-11.htm.html" id="item14" media-type="application/xhtml+xml"/>
+    <item href="toc.ncx" id="ncx" media-type="application/x-dtbncx+xml"/>
+    <item href="wrap0000.html" id="coverpage-wrapper" media-type="application/xhtml+xml"/>
+  </manifest>
+  <spine toc="ncx">
+    <itemref idref="coverpage-wrapper" linear="yes"/>
+    <itemref idref="pg-header" linear="yes"/>
+    <itemref idref="item4" linear="yes"/>
+    <itemref idref="item5" linear="yes"/>
+    <itemref idref="item6" linear="yes"/>
+    <itemref idref="item7" linear="yes"/>
+    <itemref idref="item8" linear="yes"/>
+    <itemref idref="item9" linear="yes"/>
+    <itemref idref="item10" linear="yes"/>
+    <itemref idref="item11" linear="yes"/>
+    <itemref idref="item12" linear="yes"/>
+    <itemref idref="item13" linear="yes"/>
+    <itemref idref="item14" linear="yes"/>
+  </spine>
+  <guide>
+    <reference type="toc" title="Table of Contents" href="6290705915688359564_28621-h-0.htm.html#pgepubid00002"/>
+    <reference type="cover" title="Cover" href="wrap0000.html"/>
+  </guide>
+</package>
