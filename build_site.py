@@ -1105,11 +1105,11 @@ BG_HUE_OVERRIDE = {
 # ---------- 组装 ----------
 # ---------- 知识库电子书：解包 EPUB 到静态目录供网页阅读 ----------
 def scan_books():
-    """扫描 03-Resources/书籍/*.epub，解包到 docs/books/<slug>/，返回书单。
+    """扫描 03-Resources/08-书籍/*.epub，解包到 docs/books/<slug>/，返回书单。
     EPUB 即 zip，解包后 META-INF/container.xml + OEBPS/* 天然是静态网页，
     epub.js 的 directory 模式可直接 fetch，无需 JSZip 解包。"""
     books = []
-    src_dir = os.path.join(BRAIN_ROOT, "03-Resources", "书籍")
+    src_dir = os.path.join(BRAIN_ROOT, "03-Resources", "08-书籍")
     out_dir = os.path.join(OUT, "books")
     # 知识库的 epub 被 .gitignore 排除入库，CI 拉到的仓库里没有书。
     # 回退到站点源码内的 epub 副本（发布快照），保证线上书架也能生成。
