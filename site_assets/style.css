@@ -2393,3 +2393,13 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 .kb-ico{ font-size:30px;line-height:1.2; }
 .kb-title{ font-size:13px;font-weight:700;color:var(--text);line-height:1.4;word-break:break-all; }
 .kb-open{ font-size:11px;color:var(--pink-deep); }
+
+/* ===== 阅读器：进度条 / 目录 / 主题字号 ===== */
+.reader-seek{ width:120px; accent-color:var(--pink,#c0559a); cursor:pointer; vertical-align:middle; }
+.reader-toc{ position:absolute; top:52px; left:12px; width:min(360px,86vw); max-height:70%; overflow:auto; z-index:20;
+  background:rgba(255,255,255,.97); border:1px solid rgba(255,203,224,.6); border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,.18); }
+.rt-head{ display:flex; align-items:center; justify-content:space-between; padding:10px 12px; font-weight:700; font-size:14px;
+  border-bottom:1px solid rgba(0,0,0,.06); position:sticky; top:0; background:inherit; }
+.rt-list{ padding:6px 0; }
+.rt-item{ padding:8px 12px; font-size:13px; cursor:pointer; line-height:1.4; }
+.rt-item:hover{ background:var(--pink-soft,#fce4f0); color:var(--pink-deep,#a33b78); }

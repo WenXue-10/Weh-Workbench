@@ -9465,8 +9465,49 @@ function delFreqCustom(name){
 
 /* ========== 本地电子书阅读器（不持久化，选文件即读）========== */
 var __readerBook=null, __readerRend=null, __readerUrl=null;
+/* 阅读偏好（仅本机，不进云同步）：字号 px / 主题 light|sepia|dark */
+var READER_PREFS_KEY="weh_reader_prefs_v1";
+var _readerPrefs={font:18, theme:"light"};
+try{ var _rp=JSON.parse(localStorage.getItem(READER_PREFS_KEY)); if(_rp) _readerPrefs={font:_rp.font||18, theme:_rp.theme||"light"}; }catch(e){}
+var _readerSeeking=false;
 function openLocalBookPicker(){ __readerKbBookId=null; var f=document.getElementById("readerFile"); if(f) f.click(); }
-function setReaderPct(p){ var e=document.getElementById("readerPct"); if(e) e.textContent=p+"%"; }
+function setReaderPct(p){
+  var e=document.getElementById("readerPct"); if(e) e.textContent=p+"%";
+  var s=document.getElementById("readerSeek");
+  if(s && !_readerSeeking){ s.value=Math.max(0,Math.min(100,p)); }
+}
+function _readerSavePrefs(){ try{ localStorage.setItem(READER_PREFS_KEY, JSON.stringify(_readerPrefs)); }catch(e){} }
+function _readerApplyTheme(){
+  if(!__readerRend || !__readerRend.themes) return;
+  var th=_readerPrefs.theme;
+  var cfg = th==="dark"  ? {bg:"#1a1a1a",fg:"#ddd",sel:"🌙 夜间"}
+          : th==="sepia" ? {bg:"#f5ecd9",fg:"#3b2f1e",sel:"🌗 护眼"}
+          :                {bg:"#ffffff",fg:"#222222",sel:"☀️ 明亮"};
+  try{
+    __readerRend.themes.override("background-color",cfg.bg);
+    __readerRend.themes.override("color",cfg.fg);
+    __readerRend.themes.fontSize(_readerPrefs.font+"px");
+    var b=document.getElementById("readerThemeBtn"); if(b) b.textContent=cfg.sel;
+  }catch(e){}
+}
+function _readerBuildToc(){
+  var box=document.getElementById("readerTocList");
+  if(!box) return;
+  box.innerHTML="";
+  var toc = (__readerBook && __readerBook.navigation && __readerBook.navigation.toc) || [];
+  if(!toc.length){ box.innerHTML='<div style="padding:14px;color:var(--muted);font-size:13px">这本书没有目录</div>'; return; }
+  function walk(items, depth){
+    items.forEach(function(it){
+      var d=document.createElement("div");
+      d.className="rt-item"; d.style.paddingLeft=(12+depth*16)+"px";
+      d.textContent=(depth?"└ ":"")+(it.label||"章节");
+      d.addEventListener("click",function(){ if(__readerRend){ try{ __readerRend.display(it.href); }catch(e){} } document.getElementById("readerToc").style.display="none"; });
+      box.appendChild(d);
+      if(it.subitems && it.subitems.length) walk(it.subitems, depth+1);
+    });
+  }
+  walk(toc,0);
+}
 function epubPrev(){ if(__readerRend) __readerRend.prev(); }
 function epubNext(){ if(__readerRend) __readerRend.next(); }
 /* 公共：把当前 __readerBook 渲染进阅读器（本地文件 / 在线解包目录共用） */
@@ -9476,15 +9517,42 @@ function renderReaderBook(){
   if(typeof ePub!=="function"){ mount.innerHTML='<div style="padding:20px;color:#b00">阅读引擎未加载（epub.js 缺失）</div>'; return; }
   try{
     __readerRend=__readerBook.renderTo(mount,{width:"100%",height:"100%",spread:"none",flow:"paginated"});
-    __readerRend.display();
-    __readerRend.on("relocated",function(loc){ try{ var p=Math.round((loc.start.percentage||0)*100); setReaderPct(p); _kbSaveProgress(p); }catch(e){} });
+    __readerRend.on("relocated",function(loc){
+      try{
+        var p=Math.round((loc.start.percentage||0)*100);
+        var stored=0;
+        if(__readerKbBookId){ var _bk=loadBooks().books.find(function(x){return x.id===__readerKbBookId;}); stored=_bk?(parseInt(_bk.progress||0,10)||0):0; }
+        setReaderPct(Math.max(p,stored)); _kbSaveProgress(p);
+        if(__readerKbBookId && loc.start.cfi) _kbSaveCfi(loc.start.cfi);
+      }catch(e){}
+    });
+    var d=__readerRend.display();
+    var restore = function(){
+      _readerApplyTheme();
+      _readerBuildToc();
+      // 生成 locations 以支持进度条按百分比跳转（600 字一个分段）
+      try{ if(__readerBook.locations && !__readerBook.locations.length()) __readerBook.locations.generate(600); }catch(e){}
+      if(__readerKbBookId){
+        var dd=loadBooks().books.find(function(x){return x.id===__readerKbBookId;});
+        if(dd && dd.kbCfi){ try{ __readerRend.display(dd.kbCfi); }catch(e){} }
+      }
+    };
+    if(d && typeof d.then==="function") d.then(restore).catch(restore); else restore();
   }catch(e){ mount.innerHTML='<div style="padding:20px;color:#b00">EPUB 打开失败：'+((e&&e.message)||e)+'</div>'; }
+}
+/* 保存精确阅读位置（CFI），与百分比分开存，避免目录章节 0% 丢位置 */
+function _kbSaveCfi(cfi){
+  if(!__readerKbBookId || !cfi) return;
+  var d=loadBooks(), b=d.books.find(function(x){return x.id===__readerKbBookId;});
+  if(!b || b.kbCfi===cfi) return;
+  b.kbCfi=cfi; saveBooks(d);
 }
 /* 从知识库解包目录打开：epub.js 对无扩展名路径走 directory 模式，直接 fetch 静态文件 */
 function openOnlineBook(dir, title){
   if(!dir){ toast("这本书没有在线书源"); return; }
   var shelfBook = _kbEnsureShelfBook(dir, title);
   __readerKbBookId = shelfBook.id;
+  setReaderPct(parseInt(shelfBook.progress||0,10)||0);
   var modal=document.getElementById("bookReader"), titleEl=document.getElementById("readerTitle");
   var mount=document.getElementById("readerMount"), pdf=document.getElementById("readerPdf");
   if(!modal||!mount||!pdf) return;
@@ -9502,6 +9570,7 @@ function openOnlineBook(dir, title){
 }
 function closeReader(){
   var modal=document.getElementById("bookReader"), mount=document.getElementById("readerMount"), pdf=document.getElementById("readerPdf");
+  var toc=document.getElementById("readerToc"); if(toc) toc.style.display="none";
   if(modal) modal.style.display="none";
   if(mount) mount.innerHTML="";
   if(pdf){ pdf.src=""; pdf.style.display="none"; }
@@ -9540,6 +9609,36 @@ function handleLocalBookFile(file){
   var c=document.getElementById("readerClose"); if(c) c.addEventListener("click",closeReader);
   var pv=document.getElementById("readerPrev"); if(pv) pv.addEventListener("click",epubPrev);
   var nx=document.getElementById("readerNext"); if(nx) nx.addEventListener("click",epubNext);
+  var fd=document.getElementById("readerFontDown"); if(fd) fd.addEventListener("click",function(){
+    _readerPrefs.font=Math.max(12,_readerPrefs.font-2); _readerSavePrefs(); _readerApplyTheme();
+  });
+  var fu=document.getElementById("readerFontUp"); if(fu) fu.addEventListener("click",function(){
+    _readerPrefs.font=Math.min(32,_readerPrefs.font+2); _readerSavePrefs(); _readerApplyTheme();
+  });
+  var tb=document.getElementById("readerThemeBtn"); if(tb) tb.addEventListener("click",function(){
+    var order=["light","sepia","dark"], i=order.indexOf(_readerPrefs.theme);
+    _readerPrefs.theme=order[(i+1)%order.length]; _readerSavePrefs(); _readerApplyTheme();
+  });
+  var tgb=document.getElementById("readerTocBtn"); if(tgb) tgb.addEventListener("click",function(){
+    var p=document.getElementById("readerToc"); if(!p) return;
+    if(p.style.display==="none"){ _readerBuildToc(); p.style.display="block"; } else p.style.display="none";
+  });
+  var tgc=document.getElementById("readerTocClose"); if(tgc) tgc.addEventListener("click",function(){
+    var p=document.getElementById("readerToc"); if(p) p.style.display="none";
+  });
+  var sk=document.getElementById("readerSeek"); if(sk){
+    sk.addEventListener("mousedown",function(){ _readerSeeking=true; });
+    sk.addEventListener("touchstart",function(){ _readerSeeking=true; },{passive:true});
+    sk.addEventListener("change",function(){
+      _readerSeeking=false;
+      if(!__readerRend || !__readerBook) return;
+      var pct=parseFloat(this.value)/100;
+      try{
+        if(__readerBook.locations && __readerBook.locations.length()) __readerRend.display(pct);
+        else toast("目录加载中，稍后再试");
+      }catch(e){}
+    });
+  }
 })();
 
 

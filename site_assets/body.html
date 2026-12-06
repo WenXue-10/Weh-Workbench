@@ -978,7 +978,7 @@
         </div>
 
         <div class="card" id="kbBookCard" style="margin-top:14px;display:none">
-          <div class="card-head" data-en="KB SHELF"><span class="ch-title">📚 知识库书架 · 在线直接读</span> <small style="color:var(--muted)">来自 03-Resources/书籍 · 点开就读，无需选文件</small></div>
+          <div class="card-head" data-en="KB SHELF"><span class="ch-title">📚 知识库书架 · 在线直接读</span> <small style="color:var(--muted)">来自 03-Resources/08-书籍 · 点开就读，无需选文件</small></div>
           <div id="kbBookShelf" class="kb-shelf"></div>
         </div>
 
@@ -1025,12 +1025,18 @@
         <div class="reader-bar">
           <span id="readerTitle" class="reader-title"></span>
           <div class="reader-ctrls">
+            <button id="readerTocBtn" class="reader-btn" title="章节目录">📑 目录</button>
             <button id="readerPrev" class="reader-btn">‹ 上一页</button>
+            <input id="readerSeek" class="reader-seek" type="range" min="0" max="100" value="0" step="1" title="拖动跳转">
             <span id="readerPct" class="reader-pct">0%</span>
             <button id="readerNext" class="reader-btn">下一页 ›</button>
+            <button id="readerFontDown" class="reader-btn" title="缩小字号">A−</button>
+            <button id="readerFontUp" class="reader-btn" title="放大字号">A＋</button>
+            <button id="readerThemeBtn" class="reader-btn" title="切换主题">🌗 护眼</button>
             <button id="readerClose" class="reader-btn close">✕ 关闭</button>
           </div>
         </div>
+        <div id="readerToc" class="reader-toc" style="display:none"><div class="rt-head">📑 章节目录 <button id="readerTocClose" class="reader-btn">✕</button></div><div id="readerTocList" class="rt-list"></div></div>
         <div class="reader-body">
           <div id="readerMount" class="reader-mount"></div>
           <iframe id="readerPdf" class="reader-pdf" style="display:none"></iframe>
