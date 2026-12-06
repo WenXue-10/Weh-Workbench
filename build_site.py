@@ -1105,25 +1105,39 @@ BG_HUE_OVERRIDE = {
 # ---------- 组装 ----------
 # ---------- 知识库电子书：解包 EPUB 到静态目录供网页阅读 ----------
 def scan_books():
-    """扫描 03-Resources/08-书籍/*.epub，解包到 docs/books/<slug>/，返回书单。
+    """扫描 03-Resources/08-书籍 下所有 epub（含子目录），解包到 docs/books/<slug>/，返回书单。
     EPUB 即 zip，解包后 META-INF/container.xml + OEBPS/* 天然是静态网页，
     epub.js 的 directory 模式可直接 fetch，无需 JSZip 解包。"""
     books = []
-    src_dir = os.path.join(BRAIN_ROOT, "03-Resources", "08-书籍")
     out_dir = os.path.join(OUT, "books")
-    # 知识库的 epub 被 .gitignore 排除入库，CI 拉到的仓库里没有书。
-    # 回退到站点源码内的 epub 副本（发布快照），保证线上书架也能生成。
-    if not os.path.isdir(src_dir) or not any(f.lower().endswith(".epub") for f in os.listdir(src_dir)):
-        src_dir = os.path.join(BASE, "site_assets", "books_src")
-    if not os.path.isdir(src_dir):
-        return books
-    epubs = sorted([f for f in os.listdir(src_dir) if f.lower().endswith(".epub")], key=_natkey)
-    for i, fn in enumerate(epubs, 1):
+    # 知识库根目录的 epub 被 .gitignore 排除入库，CI 拉不到；子目录里的 epub 已入库。
+    # 站点源码 books_src 里的快照先入列：本地与 CI 的 slug 一致，已保存的阅读进度不串书。
+    candidates = []
+    snapshot_dir = os.path.join(BASE, "site_assets", "books_src")
+    brain_root = os.path.join(BRAIN_ROOT, "03-Resources", "08-书籍")
+    for src_dir in (snapshot_dir, brain_root):
+        if not os.path.isdir(src_dir):
+            continue
+        for dp, dn, fn in os.walk(src_dir):
+            dn.sort()
+            for f in sorted(fn, key=_natkey):
+                if f.lower().endswith(".epub"):
+                    candidates.append((f, os.path.join(dp, f)))
+    # 同名书去重（快照优先），book1 始终是快照那本，后续按自然序追加 → slug 稳定
+    seen = set()
+    epubs = []
+    for fn, path in candidates:
+        key = os.path.splitext(fn)[0]
+        if key in seen:
+            continue
+        seen.add(key)
+        epubs.append((fn, path))
+    for i, (fn, path) in enumerate(epubs, 1):
         slug = "book%d" % i
         dst = os.path.join(out_dir, slug)
         os.makedirs(dst, exist_ok=True)
         try:
-            with zipfile.ZipFile(os.path.join(src_dir, fn)) as z:
+            with zipfile.ZipFile(path) as z:
                 for info in z.infolist():
                     name = info.filename.replace("\\", "/")
                     parts = name.split("/")
