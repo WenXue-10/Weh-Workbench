@@ -3,9 +3,6 @@ var D = window.SITE_DATA || {};
 var JOBS = D.jobs || [], COMPS = D.companies || [], TL = D.timeline || [];
 var RESUMES = D.resumes || {general:[], custom:[]}, KBS = D.kb || [], BCKBS = D.baichuanKb || [], CET6KBS = D.cet6Kb || [], SOPKBS = D.sopKb || [], WIKI_AREAS = D.wikiAreasKb || [], WIKI_CONCEPTS = D.wikiConceptsKb || [], WIKI_RESOURCES = D.wikiResourcesKb || [], DAILY_SYS = D.dailySysKb || [];
 var IMGS = D.images || {bg:{}, av:{}};
-/* 快捷操作中转站（Cloudflare Worker），接入后由助手填写 */
-var BRIDGE = { url: "https://1473705102-gh71l7a70a.ap-shanghai.tencentscf.com", key: "XNTbRx7spQJHDGWfKjchz8iSL2OIwoFY" };
-var STATUS_LABEL = {ready:"📮 待投递", sent:"✉️ 已投递", interview:"📞 面试中", dead:"❌ 已挂", backup:"🗂️ 备选", done:"✅ 已背调"};
 
 /* ---------- 工具 ---------- */
 function scoreClass(s){ if(s==="—"||s===""||s==null) return "gray"; s=parseFloat(s); if(isNaN(s)) return "gray"; if(s>=80) return "green"; if(s>=70) return "blue"; if(s>=60) return "amber"; return "red"; }
@@ -374,7 +371,7 @@ function fileLinks(j){
   return out || '<span style="color:var(--muted)">暂无关联文件</span>';
 }
 function openJob(key){
-  var j = (typeof key === "number") ? (getMergedJobs()[key] || JOBS[key]) : jobByIdKey(key);
+  var j = jobByIdKey(key);
   if(!j){ toast("岗位数据未找到，请刷新页面"); return; }
   var kAttr = jobAttr(j);
   var rows = (j.detail||[]).map(function(d){ return "<tr><td>"+esc(d[0])+"</td><td>"+esc(d[2])+" / "+esc(d[1])+"</td></tr>"; }).join("");
@@ -399,47 +396,12 @@ function openJob(key){
     + '<div class="m-sec">🧩 关联资料</div><div class="m-links">'+fileLinks(j)
     + (j.link?'<a href="'+j.link+'" target="_blank">🔗 投递/原始链接</a>':'')
     + '</div>'
-    + '<div class="m-sec">⚡ 快捷操作</div>'
-    + '<div class="m-links" style="margin-bottom:4px">'
-    + '<a onclick="quickAction(\''+kAttr+'\',\'ready\')">📮 待投递</a>'
-    + '<a onclick="quickAction(\''+kAttr+'\',\'sent\')">✉️ 已投递</a>'
-    + '<a onclick="quickAction(\''+kAttr+'\',\'interview\')">📞 面试中</a>'
-    + '<a onclick="quickAction(\''+kAttr+'\',\'dead\')">❌ 已挂</a>'
-    + '</div>'
-    + '<p style="font-size:11.5px;color:var(--muted)">点一下即可更新知识库状态，自动同步到电脑和网站</p>'
+    + '<div class="m-sec">岗位状态</div>'
+    + '<p style="font-size:12.5px;color:var(--muted)">状态以知识库为准，请在 Obsidian 或求职对话中更新</p>'
     + (j.note?'<div class="m-sec">📝 备注</div><p style="font-size:13px;color:var(--muted)">'+esc(j.note)+'</p>':''));
 }
-function quickAction(key, status){
-  var j = (typeof key === "number") ? JOBS[key] : jobByIdKey(key);
-  if(!j){ toast("岗位数据未找到，请刷新页面"); return; }
-  if(!j.file){ toast("这个岗位暂不支持快捷操作"); return; }
-  var label = STATUS_LABEL[status] || "";
-  function okUpdate(){
-    toast("✅ 已更新为「" + label + "」，自动同步中～");
-    j.statusTxt = label;
-    j.status = status;
-    renderJobs();
-  }
-  function fallback(){
-    var editUrl = "https://github.com/WenXue-10/SCM-Career-Dashboard/edit/main/" + encodeURIComponent(j.file);
-    var msg = "更新岗位状态：" + j.company + "-" + j.pos + " → " + label;
-    try { if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(msg); } } catch(e){}
-    setModal('<h2>⚡ 快捷更新「' + label + '」</h2>'
-      + '<p style="font-size:13.5px;color:var(--muted);margin-top:8px">中转站当前不可达（国内网络限制）。给你两个手动办法（都很快）：</p>'
-      + '<div class="m-links" style="margin-top:12px"><a href="' + editUrl + '" target="_blank">✏️ 用 GitHub 直接改状态</a></div>'
-      + '<p style="font-size:12.5px;color:var(--muted);margin-top:12px">已复制一句话：<b>' + esc(msg) + '</b>。也可以到电脑上的 Codex 里粘贴这句话，我 1 分钟帮你改好。</p>');
-  }
-  if(!BRIDGE.url || !BRIDGE.key){ fallback(); return; }
-  fetch(BRIDGE.url, {
-    method: "POST",
-    headers: {"Content-Type":"application/json"},
-    body: JSON.stringify({ key: BRIDGE.key, file: j.file, status: status })
-  }).then(function(r){ return r.json(); }).then(function(res){
-    if(res.ok){ okUpdate(); } else { toast("❌ 更新失败：" + (res.error || "未知错误")); }
-  }).catch(function(){ fallback(); });
-}
 function openJobNote(key, which){
-  var j = (typeof key === "number") ? JOBS[key] : jobByIdKey(key);
+  var j = jobByIdKey(key);
   if(!j){ toast("岗位数据未找到，请刷新页面"); return; }
   var h = (which==="report") ? (j.report?j.report.html:"") : (j.jd?j.jd.html:"");
   var t = (which==="report") ? "背调报告" : "JD 原文";
@@ -2903,12 +2865,11 @@ function loadJobs(){
   try{ var d = JSON.parse(localStorage.getItem(JOB_KEY)); return d && d.jobs ? d : {jobs:[], logs:[]}; }catch(e){ return {jobs:[], logs:[]}; }
 }
 function saveJobs(data){ markLocalChange(); localStorage.setItem(JOB_KEY, JSON.stringify(data)); }
-var JOB_OVERRIDE_KEY = "weh_job_overrides_v1";
-function loadJobOverrides(){
-  try{ return JSON.parse(localStorage.getItem(JOB_OVERRIDE_KEY)) || {}; }catch(e){ return {}; }
+function jobKey(j){
+  // 评分笔记路径是知识库岗位的唯一标识（实测 79 条全唯一）；公司+岗位会撞名导致详情串台
+  if(j && j.file) return "file:" + j.file;
+  return "kb:" + (j.company||"") + "||" + (j.pos||j.position||"") + "||" + (j.city||"") + "||" + (j.score===undefined?"":j.score);
 }
-function saveJobOverrides(o){ markLocalChange(); localStorage.setItem(JOB_OVERRIDE_KEY, JSON.stringify(o)); }
-function jobKey(j){ return (j.company||"") + "||" + (j.pos||j.position||""); }
 // 岗位唯一键：合并数组用 _key 定位，彻底避免"列表/弹窗/附件各用不同数组"导致的索引错位
 function jobAttr(j){ return encodeURIComponent(j._key || jobKey(j) || ("local_" + j.id)); }
 function jobByIdKey(k){
@@ -2922,16 +2883,13 @@ function jobByIdKey(k){
 }
 var KB_STATUS_MAP = {ready:"pending", sent:"applied", interview:"interview", offer:"offer", dead:"rejected", backup:"backup", done:"done", warn:"warn", new:"new", expired:"expired", closed:"closed", abandoned:"abandoned", redline:"redline", invalid:"invalid"};
 function getMergedJobs(){
-  var overrides = loadJobOverrides();
   var local = loadJobs();
   var merged = [];
-  // 知识库岗位
+  // 知识库岗位：状态只读，永不叠加网页覆盖层
   (JOBS||[]).forEach(function(j){
     var k = jobKey(j);
     var kbStatus = KB_STATUS_MAP[j.status] || j.status || "pending";
-    var status = overrides[k] || kbStatus;
-    var statusTxt = overrides[k] ? (JOB_STATUS_TEXT[overrides[k]] || j.statusTxt) : j.statusTxt;
-    merged.push(Object.assign({}, j, {status: status, statusTxt: statusTxt, _source: "kb", _key: k}));
+    merged.push(Object.assign({}, j, {status: kbStatus, _source: "kb", _key: k}));
   });
   // 本地手动添加的岗位
   (local.jobs||[]).forEach(function(j){
@@ -2963,29 +2921,6 @@ function addJob(){
   renderCareerOverview();
   toast("已添加岗位");
 }
-function updateJobStatus(id, status){
-  var data = loadJobs();
-  var job = data.jobs.find(function(j){ return j.id===id; });
-  if(job){ job.status = status; saveJobs(data); renderJobs(); renderCareerOverview(); }
-}
-function updateJobStatusByKey(key, status){
-  var j = (typeof key === "number") ? getMergedJobs()[key] : jobByIdKey(key);
-  if(!j){ toast("岗位数据未找到，请刷新页面"); return; }
-  if(j._source === "kb"){
-    var overrides = loadJobOverrides();
-    overrides[j._key] = status;
-    saveJobOverrides(overrides);
-  } else {
-    var data = loadJobs();
-    var job = data.jobs.find(function(x){ return x.id===j.id; });
-    if(job){ job.status = status; saveJobs(data); }
-  }
-  renderJobs();
-  renderCareerOverview();
-  toast("状态已更新");
-}
-// 兼容老调用
-function updateJobStatusByIdx(idx, status){ updateJobStatusByKey(idx, status); }
 function deleteJob(id){
   showConfirm("确定删除这个岗位？").then(function(ok){
     if(!ok) return;
@@ -3013,16 +2948,27 @@ function filterJobs(status){
 }
 function parseDeadline(d){
   if(!d || d === "未披露" || d === "未确定") return null;
-  // 尝试解析 YYYY-MM-DD 或 YYYY/MM/DD 或 MM-DD
-  var m = d.match(/(\d{4})[-/年](\d{1,2})[-/月](\d{1,2})/);
-  if(m){
-    return new Date(parseInt(m[1]), parseInt(m[2])-1, parseInt(m[3]));
+  var s = String(d);
+  var full = "(\\d{4})[-/年](\\d{1,2})[-/月](\\d{1,2})";
+  var mk = function(y,m,day){ return new Date(parseInt(y,10), parseInt(m,10)-1, parseInt(day,10)); };
+  // 1) 文本以日期开头：正文首句即结论
+  var m = s.match(new RegExp("^\\s*" + full));
+  if(m) return mk(m[1], m[2], m[3]);
+  // 2) 明确写「截止 / 结束时间 / deadline」时取其后日期，跳过巡检日/发布日等旁证
+  m = s.match(new RegExp("(?:截止|结束时间|网申结束|投递结束|deadline)[^0-9]{0,16}" + full, "i"));
+  if(m) return mk(m[m.length-3], m[m.length-2], m[m.length-1]);
+  // 3) 明确未标注日期就别拿正文里的其他日期冒充截止日
+  if(/未标注|未披露|未公示|未明确|未获/.test(s)) return null;
+  // 4) 兜底取第一个日期，跳过紧跟「巡检/发布/截图/登记/开放」的日期
+  var re = new RegExp(full, "g"), all = [], one;
+  while((one = re.exec(s))) all.push(one);
+  for(var i=0;i<all.length;i++){
+    var tail = s.slice(all[i].index + all[i][0].length, all[i].index + all[i][0].length + 8);
+    if(/巡检|发布|截图|登记|开放|更新/.test(tail)) continue;
+    return mk(all[i][1], all[i][2], all[i][3]);
   }
-  m = d.match(/(\d{1,2})[-/月](\d{1,2})/);
-  if(m){
-    var now = new Date();
-    return new Date(now.getFullYear(), parseInt(m[1])-1, parseInt(m[2]));
-  }
+  var md = s.match(/(\d{1,2})[-/月](\d{1,2})/);
+  if(md) return new Date(new Date().getFullYear(), parseInt(md[1],10)-1, parseInt(md[2],10));
   return null;
 }
 function renderJobs(){
@@ -3098,9 +3044,7 @@ function renderJobs(){
         +'</div>'
       +'</div>'
       +'<div class="job-item-actions" onclick="event.stopPropagation()">'
-        +'<select onchange="updateJobStatusByKey(\''+kAttr+'\', this.value)" style="font-size:11px;padding:3px 6px;border-radius:6px;border:1px solid var(--line)">'
-          +Object.keys(JOB_STATUS_TEXT).map(function(k){ return '<option value="'+k+'"'+(k===j.status?' selected':'')+'>'+JOB_STATUS_TEXT[k]+'</option>'; }).join('')
-        +'</select>'
+        +'<span style="font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid var(--line);color:'+color+'">'+(j.statusTxt || JOB_STATUS_TEXT[j.status] || j.status)+'</span>'
         +linkBtn
         +delBtn
       +'</div>'
@@ -4790,8 +4734,6 @@ function collectAllData(){
     }catch(e){}
   }
   data.settings = loadSettings();
-  /* 岗位状态覆盖层（独立键，不属于 DATA_KEYS 模块）一并打包，否则跨设备不同步 */
-  data.jobOverrides = loadJobOverrides();
   data.syncTime = Date.now();
   return data;
 }
@@ -4801,8 +4743,6 @@ function writeAllData(data){
     if(data[key] !== undefined){ localStorage.setItem(DATA_KEYS[key], JSON.stringify(data[key])); }
   }
   if(data.settings){ localStorage.setItem(SETTINGS_KEY, JSON.stringify(data.settings)); }
-  /* 岗位状态覆盖层：必须直写，不能用 saveJobOverrides（它会 markLocalChange，同步写回不算本地改动） */
-  if(data.jobOverrides){ localStorage.setItem(JOB_OVERRIDE_KEY, JSON.stringify(data.jobOverrides)); }
 }
 
 /* ---------- 合并工具：按记录 id 求并集 + 基准清单判定删除 ---------- */
@@ -4971,7 +4911,6 @@ function mergeAllData(remote, localWins){
     out[key] = _mergeModule(lm, rm, SYNC_LIST_FIELDS[key], SYNC_FORCE_LOCAL[key], localWins, base ? base[key] : null, SYNC_MAP_FIELDS[key]);
   }
   out.settings = _mergeSettings(local.settings, remote ? remote.settings : null, localWins);
-  out.jobOverrides = _mergeMap(local.jobOverrides, remote ? remote.jobOverrides : null, localWins);
   return out;
 }
 /* 同步结果文案：新增/删除条数都报出来，不再静默 */
@@ -5162,7 +5101,6 @@ function exportAllData(){
     }catch(e){}
   }
   data.settings = loadSettings();
-  data.jobOverrides = loadJobOverrides();
   data.exportTime = new Date().toISOString();
   var blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
   var url = URL.createObjectURL(blob);
@@ -5192,9 +5130,6 @@ function importAllData(event){
         }
         if(data.settings){
           localStorage.setItem(SETTINGS_KEY, JSON.stringify(data.settings));
-        }
-        if(data.jobOverrides){
-          localStorage.setItem(JOB_OVERRIDE_KEY, JSON.stringify(data.jobOverrides));
         }
         clearSyncBase(); // 整份导入属「整段替换」，不作为删除判定依据，避免同步时误删另一台设备的数据
         markLocalChange();
@@ -5235,7 +5170,6 @@ function resetAllData(){
         localStorage.removeItem(DATA_KEYS[key]);
       }
       localStorage.removeItem(SETTINGS_KEY);
-      localStorage.removeItem(JOB_OVERRIDE_KEY);
       localStorage.removeItem(DECISION_LIVE_KEY);
       localStorage.removeItem(SELFLOG_KEY);
       clearSyncBase(); // 重置全部属「整段清掉」，不作为删除判定依据，避免同步时误删另一台设备的数据
@@ -6154,7 +6088,6 @@ function initCareerSubTabs(){
 });
   });
   // 渲染各子模块内容
-  renderCareerJobs();
   renderCareerResumes();
   renderCareerKbCategory();
 }
@@ -6182,25 +6115,6 @@ function careerListItem(icon, title, sub, badge, onclick){
     + '</div>'
     + (badge ? '<div class="career-list-badge">'+esc(badge)+'</div>' : '')
     + '</div>';
-}
-
-function renderCareerJobs(){
-  var listEl = document.getElementById('careerJobsList');
-  var countEl = document.getElementById('careerJobsCount');
-  if(!listEl) return;
-  var mergedJobs = getMergedJobs();
-  if(!mergedJobs.length){
-    listEl.innerHTML = '<div class="career-list-empty">🐾 还没有搜集岗位，去知识库添加吧～</div>';
-    if(countEl) countEl.textContent = '';
-    return;
-  }
-  if(countEl) countEl.textContent = mergedJobs.length + ' 个';
-  var html = mergedJobs.map(function(j){
-    var badge = (typeof j.score === "number" ? j.score : '—') + '分';
-    var sub = '📍 ' + (j.city||'') + ' · 💰 ' + (j.salary||'') + ' · ' + (j.statusTxt||'');
-    return careerListItem('🐾', j.company + ' · ' + j.pos, sub, badge, 'openJob(\''+jobAttr(j)+'\')');
-  }).join('');
-  listEl.innerHTML = html;
 }
 
 function renderCareerResumes(){
@@ -7726,6 +7640,281 @@ function searchCet6Materials(){
 }
 
 
+/* ===== 🃏 回炉抽卡（灵犀智库第 6 个子 tab） =====
+   数据源：docs/pool.json（构建时扫描六大主题桶的原始笔记节选）
+   状态：localStorage · weh_draw_v1（网页不回写知识库）
+   机制：分层无放回 + 周期内主题不重复 + 桶空重洗 + 跨周期允许重逢 */
+var DRAW_KEY = "weh_draw_v1";
+var DRAW_POOL = null;          // {buckets:[{bucket,icon,notes:[{id,title,path,excerpt,len}]}]}
+var DRAW_CUR = null;           // 当前抽中的 {bucket,icon,note}
+var DRAW_BADGES = [
+  {id:"first", em:"🌱", name:"第一炉", desc:"抽下第一张卡"},
+  {id:"cycle", em:"🔄", name:"一轮圆满", desc:"完成一个 6 主题周期"},
+  {id:"streak7", em:"🔥", name:"七日不断", desc:"连续 7 天抽卡"},
+  {id:"digested10", em:"✅", name:"消化十题", desc:"标记 10 张卡已消化"},
+  {id:"allbuckets", em:"🌈", name:"六桶齐全", desc:"六个主题都抽过"},
+  {id:"total50", em:"🏆", name:"回炉大师", desc:"累计抽卡 50 张"}
+];
+var DRAW_TITLES = ["见习回炉师","回炉学徒","回炉工匠","回炉讲师","回炉大师","回炉宗师"];
+
+function drawLoad(){
+  try{
+    var d = JSON.parse(localStorage.getItem(DRAW_KEY));
+    if(d && typeof d === "object") return d;
+  }catch(e){}
+  return {used:{}, cycle:1, cyclePicks:[], total:0, digested:0, days:[], badges:[], history:[], cards:{}};
+}
+function drawSave(d){ markLocalChange(); localStorage.setItem(DRAW_KEY, JSON.stringify(d)); }
+function drawToday(){ return todayStr(); }
+
+function drawInit(){
+  // 统计卡入口
+  var pc = document.getElementById("drawPoolCount");
+  if(pc) pc.textContent = "…";
+  fetch("pool.json").then(function(r){
+    if(!r.ok) throw new Error("pool.json " + r.status);
+    return r.json();
+  }).then(function(j){
+    DRAW_POOL = j;
+    drawRenderAll();
+  }).catch(function(){
+    var tip = document.getElementById("drawTip");
+    if(tip) tip.textContent = "抽卡池加载失败：请用本地服务打开站点（不要直接双击 index.html）";
+  });
+}
+
+function drawRenderAll(){
+  if(!DRAW_POOL) return;
+  var d = drawLoad();
+  var all = 0;
+  (DRAW_POOL.buckets||[]).forEach(function(b){ all += (b.notes||[]).length; });
+  var pc = document.getElementById("drawPoolCount"); if(pc) pc.textContent = all;
+  var pc2 = document.getElementById("drawPoolCount2"); if(pc2) pc2.textContent = all;
+  // 成长
+  var xp = d.total*5 + d.digested*15 + (d.days||[]).length*2;
+  var lv = Math.min(DRAW_TITLES.length, Math.floor(xp/100)+1);
+  var le = document.getElementById("drawLevel"); if(le) le.textContent = "Lv." + lv;
+  var ti = document.getElementById("drawTitle"); if(ti) ti.textContent = DRAW_TITLES[lv-1];
+  var xf = document.getElementById("drawXpFill"); if(xf) xf.style.width = (xp%100) + "%";
+  var xt = document.getElementById("drawXpTxt"); if(xt) xt.textContent = (xp%100) + "/100 XP";
+  var st = document.getElementById("drawStreak"); if(st) st.textContent = drawStreak(d);
+  var tt = document.getElementById("drawTotal"); if(tt) tt.textContent = d.total;
+  var cy = document.getElementById("drawCycleNum"); if(cy) cy.textContent = (d.cyclePicks||[]).length + "/6";
+  var dg = document.getElementById("drawDigested"); if(dg) dg.textContent = d.digested;
+  var bd = document.getElementById("drawBadges"); if(bd) bd.textContent = (d.badges||[]).length;
+  drawRenderBuckets();
+  drawRenderAlbum();
+  drawRenderBadges();
+}
+
+function drawStreak(d){
+  var days = (d.days||[]).slice().sort();
+  if(!days.length) return 0;
+  var one = 24*3600*1000;
+  var last = new Date(days[days.length-1]+"T00:00:00").getTime();
+  var today = new Date(drawToday()+"T00:00:00").getTime();
+  if(today - last > one) return 0;   // 昨天没抽，断签
+  var n = 1;
+  for(var i=days.length-2;i>=0;i--){
+    var cur = new Date(days[i]+"T00:00:00").getTime();
+    if(last - cur === one){ n++; last = cur; } else break;
+  }
+  return n;
+}
+
+function drawRenderBuckets(){
+  var box = document.getElementById("drawBuckets"); if(!box || !DRAW_POOL) return;
+  var d = drawLoad();
+  box.innerHTML = (DRAW_POOL.buckets||[]).map(function(b, i){
+    var usedN = (b.notes||[]).filter(function(n){ return d.used && d.used[n.id]; }).length;
+    var total = (b.notes||[]).length;
+    var left = Math.max(0, total - usedN);
+    return '<div class="draw-bucket" onclick="drawPick(' + i + ')">'
+      + '<div class="db-ico">' + (b.icon||"🃏") + '</div>'
+      + '<div class="db-name">' + esc(b.bucket) + '</div>'
+      + '<div class="db-count">本周期剩 <b>' + left + '</b> / ' + total + '</div>'
+      + '<div class="db-bar"><i style="width:' + (total ? Math.round(usedN/total*100) : 0) + '%"></i></div>'
+      + '</div>';
+  }).join("");
+}
+
+function drawPick(bi){
+  if(!DRAW_POOL) return;
+  var b = DRAW_POOL.buckets[bi]; if(!b || !(b.notes||[]).length) return;
+  var d = drawLoad();
+  d.used = d.used || {};
+  var avail = b.notes.filter(function(n){ return !d.used[n.id]; });
+  var reshuffled = false;
+  if(!avail.length){                       // 桶空：本周期重新洗牌，允许重逢
+    b.notes.forEach(function(n){ delete d.used[n.id]; });
+    avail = b.notes.slice();
+    reshuffled = true;
+  }
+  var note = avail[Math.floor(Math.random()*avail.length)];
+  d.used[note.id] = true;
+  d.total = (d.total||0)+1;
+  d.cyclePicks = d.cyclePicks || [];
+  d.cyclePicks.push(note.id);
+  if(d.cyclePicks.length >= 6){ d.cycle = (d.cycle||1)+1; d.cyclePicks = []; }
+  var today = drawToday();
+  d.days = d.days || [];
+  if(d.days.indexOf(today) < 0) d.days.push(today);
+  d.history = d.history || [];
+  if(!d.cards) d.cards = {};
+  if(!d.cards[note.id]) d.cards[note.id] = {bucket:b.bucket, at:today};
+  d.history.unshift({id:note.id, title:note.title, bucket:b.bucket, at:today, digested:!!(d.cards[note.id].digested)});
+  // 徽章
+  var gained = [];
+  function grant(id){ if((d.badges||[]).indexOf(id)<0){ d.badges=d.badges||[]; d.badges.push(id); gained.push(id); } }
+  if(d.total>=1) grant("first");
+  if((d.cycle||1)>=2) grant("cycle");
+  if(drawStreak(d)>=7) grant("streak7");
+  if((d.digested||0)>=10) grant("digested10");
+  if(d.history.length && new Set(d.history.map(function(x){return x.bucket;})).size>=6) grant("allbuckets");
+  if(d.total>=50) grant("total50");
+  drawSave(d);
+
+  DRAW_CUR = {bucket:b.bucket, icon:b.icon, note:note};
+  var box = document.getElementById("drawCardBox"); if(box) box.style.display = "";
+  var bt = document.getElementById("drawCardBucket"); if(bt) bt.textContent = (b.icon||"") + " " + b.bucket + (reshuffled ? " · 本桶已抽完，重新洗牌续上" : "");
+  var gen = d.cards[note.id].gen;
+  var raw = document.getElementById("drawRaw"); if(raw){ raw.style.display="none"; raw.textContent = note.excerpt; }
+  var card = document.getElementById("drawCard");
+  if(card) card.innerHTML = gen ? drawCardHTML(gen, note) : '<div class="draw-placeholder"><div class="dp-emo">📜</div><div class="dp-title">' + esc(note.title) + '</div><div class="dp-desc">这张卡还没生成引导。点上面「✨ AI 生成引导卡」，把它回炉成四段式卡片 + 一道自测题。</div></div>';
+  var gb = document.getElementById("drawGenBtn"); if(gb) gb.textContent = gen ? "🔄 重新生成" : "✨ AI 生成引导卡";
+  var tip = document.getElementById("drawTip");
+  if(tip) tip.textContent = (gained.length ? "🎉 解锁徽章：" + gained.map(function(id){ var g=DRAW_BADGES.find(function(x){return x.id===id;}); return g?g.em+g.name:id; }).join("、") : "");
+  drawRenderAll();
+  box && box.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function drawCardHTML(gen, note){
+  var q = gen.quiz ? String(gen.quiz) : "";
+  var a = gen.answer ? String(gen.answer) : "";
+  return '<div class="draw-note-title">📖 ' + esc(note.title) + '</div>'
+    + '<div class="draw-four">'
+    + drawSeg("当时记了啥", gen.recall || gen.past || "")
+    + drawSeg("现在还认不认", gen.now || "")
+    + drawSeg("一个小回想", gen.thought || "")
+    + drawSeg("顺手连一下", gen.link || "")
+    + '</div>'
+    + (q ? '<div class="draw-quiz"><div class="dq-q">❓ 自测题：' + esc(q) + '</div>'
+        + '<button class="btn-ghost" onclick="drawShowAnswer()">👀 看参考</button>'
+        + '<div class="dq-a" id="drawAnswer" style="display:none">' + esc(a) + '</div>'
+        + '<button class="btn-primary" onclick="drawDigest()">✅ 标记已消化</button></div>' : '');
+}
+function drawSeg(label, text){
+  return '<div class="draw-seg"><div class="ds-label">' + esc(label) + '</div><div class="ds-text">' + esc(text || "（AI 未返回内容）").replace(/\n/g,"<br>") + '</div></div>';
+}
+
+function drawShowAnswer(){
+  var a = document.getElementById("drawAnswer"); if(a) a.style.display = "";
+}
+function drawDigest(){
+  if(!DRAW_CUR) return;
+  var d = drawLoad();
+  var id = DRAW_CUR.note.id;
+  if(d.cards[id] && !d.cards[id].digested){
+    d.cards[id].digested = true;
+    d.digested = (d.digested||0)+1;
+    (d.history||[]).forEach(function(x){ if(x.id===id) x.digested = true; });
+    if(d.digested>=10 && (d.badges||[]).indexOf("digested10")<0){
+      d.badges.push("digested10");
+      var tip=document.getElementById("drawTip"); if(tip) tip.textContent="🎉 解锁徽章：✅ 消化十题";
+    }
+    drawSave(d); drawRenderAll();
+    var btn=event && event.target; if(btn) btn.textContent="✅ 已消化";
+  }
+}
+function drawReveal(){
+  var raw=document.getElementById("drawRaw"); if(!raw) return;
+  raw.style.display = raw.style.display==="none" ? "" : "none";
+}
+function drawNext(){
+  if(!DRAW_POOL || !DRAW_POOL.buckets) return;
+  // 随机挑一个主题包，优先本周期尚未抽过的桶
+  var d=drawLoad();
+  var buckets=DRAW_POOL.buckets;
+  var fresh=buckets.filter(function(b){ return (b.notes||[]).some(function(n){ return !d.used || !d.used[n.id]; }); });
+  var pool=fresh.length?fresh:buckets;
+  drawPick(buckets.indexOf(pool[Math.floor(Math.random()*pool.length)]));
+}
+
+function drawGenerate(){
+  if(!DRAW_CUR){ toast("请先抽一张卡"); return; }
+  var c=loadAIConfig();
+  if(!(c && c.key && c.base && c.model)){ toast("请先在设置页配置 AI"); return; }
+  var note=DRAW_CUR.note, b=DRAW_CUR.bucket;
+  var tip=document.getElementById("drawTip"); if(tip) tip.textContent="AI 生成中…（十几秒，别关页面）";
+  var gb=document.getElementById("drawGenBtn"); if(gb){ gb.disabled=true; gb.textContent="⏳ 生成中…"; }
+  var sys="你是知识回炉教练。严格按原文回炉，不编造、不夸大、不替作者下结论；语气生活化，像自己跟自己聊，不写工作报告。只输出合法 JSON。";
+  var user="这是知识库里的一篇旧笔记节选，请生成回炉引导卡。\n"
+    +"主题："+b+"\n标题："+note.title+"\n原文节选：\n"+note.excerpt.slice(0,1600)
+    +"\n\n按四段式回炉，每段 2~4 句：\n"
+    +"1) 当时记了啥：只复述笔记原文的核心内容，不替作者下结论；\n"
+    +"2) 现在还认不认：现在还成立吗、哪些已经变了；\n"
+    +"3) 一个小回想：一个能接回自己经历的小问题；\n"
+    +"4) 顺手连一下：建议补哪条库内关联或下一步动作。\n"
+    +"再出一道开放自测题（quiz）和它的参考要点（answer），用来检验有没有真读懂。\n"
+    +"只输出 JSON，不要解释：{\"recall\":\"\",\"now\":\"\",\"thought\":\"\",\"link\":\"\",\"quiz\":\"\",\"answer\":\"\"}";
+  aiChat(c, [{role:"system",content:sys},{role:"user",content:user}], 90)
+    .then(function(res){
+      var o=parseAIJSON(res.content);
+      if(!o || !(o.recall||o.now||o.thought||o.link)) throw new Error("empty");
+      var d=drawLoad();
+      d.cards[note.id]=d.cards[note.id]||{bucket:b,at:drawToday()};
+      d.cards[note.id].gen={recall:String(o.recall||""),now:String(o.now||""),thought:String(o.thought||""),link:String(o.link||""),quiz:String(o.quiz||""),answer:String(o.answer||"")};
+      drawSave(d);
+      var card=document.getElementById("drawCard"); if(card) card.innerHTML=drawCardHTML(d.cards[note.id].gen, note);
+      if(tip) tip.textContent="✅ 生成完成，先自己做自测题再看参考";
+      if(gb){ gb.disabled=false; gb.textContent="🔄 重新生成"; }
+    })
+    .catch(function(e){
+      if(gb){ gb.disabled=false; gb.textContent="✨ AI 生成引导卡"; }
+      var hint = /Failed to fetch|CORS/i.test(String(e&&e.message)) ? "接口连不上（模型不支持浏览器直连？请在设置页换 DeepSeek/通义/OpenRouter）" : "AI 没给出有效内容，再试一次";
+      if(tip) tip.textContent="⚠️ "+hint+"；不影响抽卡，可点「看原文节选」自己回炉";
+    });
+}
+
+function drawRenderAlbum(){
+  var box=document.getElementById("drawAlbum"); if(!box) return;
+  var d=drawLoad(); var h=d.history||[];
+  if(!h.length){ box.innerHTML='<div class="draw-empty">还没抽过卡。选一个主题包开始吧 ✨</div>'; return; }
+  box.innerHTML=h.slice(0,40).map(function(x){
+    var gen=d.cards[x.id]&&d.cards[x.id].gen;
+    return '<div class="draw-album-item" onclick="drawOpenCard(\''+esc(x.id).replace(/'/g,"\\'")+'\')">'
+      + '<span class="dai-em">'+(x.digested?"✅":"📜")+'</span>'
+      + '<span class="dai-title">'+esc(x.title)+'</span>'
+      + '<span class="dai-meta">'+esc(x.bucket)+' · '+esc(x.at)+(gen?" · 已生成":"")+'</span></div>';
+  }).join("");
+}
+function drawOpenCard(id){
+  if(!DRAW_POOL) return;
+  var d=drawLoad(); var meta=d.cards[id]; if(!meta) return;
+  var note=null;
+  for(var i=0;i<DRAW_POOL.buckets.length;i++){
+    note=(DRAW_POOL.buckets[i].notes||[]).find(function(n){return n.id===id;});
+    if(note) break;
+  }
+  if(!note) return;
+  DRAW_CUR={bucket:meta.bucket, icon:"🃏", note:note};
+  var box=document.getElementById("drawCardBox"); if(box) box.style.display="";
+  var card=document.getElementById("drawCard");
+  if(card) card.innerHTML = meta.gen ? drawCardHTML(meta.gen,note)
+    : '<div class="draw-placeholder"><div class="dp-emo">📜</div><div class="dp-title">'+esc(note.title)+'</div><div class="dp-desc">这张卡未生成引导，可点「AI 生成引导卡」或看原文节选。</div></div>';
+  var raw=document.getElementById("drawRaw"); if(raw){ raw.style.display="none"; raw.textContent=note.excerpt; }
+  var bt=document.getElementById("drawCardBucket"); if(bt) bt.textContent="🗂️ 卡册 · "+meta.bucket;
+  box && box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function drawRenderBadges(){
+  var box=document.getElementById("drawBadgeWall"); if(!box) return;
+  var d=drawLoad(); var got=d.badges||[];
+  box.innerHTML=DRAW_BADGES.map(function(g){
+    var on=got.indexOf(g.id)>=0;
+    return '<div class="draw-badge'+(on?' got':'')+'" title="'+esc(g.desc)+'"><span>'+g.em+'</span><div>'+esc(g.name)+'</div><small>'+esc(g.desc)+'</small></div>';
+  }).join("");
+}
+
 /* ===== 灵犀智库底栏子模块导航 ===== */
 function initBaichuanSubTabs(){
   var tabs = document.querySelectorAll('#module-baichuan .sub-tab');
@@ -7734,13 +7923,15 @@ function initBaichuanSubTabs(){
     tab.addEventListener('click', function(){
       var sub = this.getAttribute('data-sub');
       switchBaichuanSub(sub);
+      if(sub === 'draw') drawRenderAll();
     });
   });
   // 渲染所有分类
   renderWikiCategory("wikiAreasGrid", WIKI_AREAS, ["wikiAreasCount","wikiAreasJobCount","wikiAreasCareerCount","wikiAreasEngCount"]);
   renderWikiCategory("wikiConceptsGrid", WIKI_CONCEPTS, ["wikiConceptsModelCount","wikiConceptsCodeCount"]);
   renderWikiCategory("wikiResourcesGrid", WIKI_RESOURCES, ["wikiResEcoCount","wikiResAiCount"]);
-  renderWikiCategory("dailySysGrid", DAILY_SYS, ["sysDailyCount","sysWeeklyCount","sysRotateCount","sysRulesCount"]);
+  renderWikiCategory("dailySysGrid", DAILY_SYS, ["sysDailyCount","sysWeeklyCount","sysRulesCount"]);
+  drawInit();
 }
 
 function switchBaichuanSub(sub){

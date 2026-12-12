@@ -1021,8 +1021,8 @@ def _walk_sys_dir(path, limit=12):
 _SYS_META = [
     ("日导读", "📅", "每日读书导读：概念、金句、落地动作"),
     ("周复盘", "📊", "每周复盘：进度、问题、下周计划"),
-    ("主题轮转复习", "🔄", "按主题轮转的复习卡与要点"),
 ]
+# 主题轮转已迁移到灵犀智库「🃏 回炉抽卡」：抽原始笔记 + 工作台 AI 现场生成，不再展示旧卡
 
 def scan_daily_system():
     items = []
@@ -1048,6 +1048,84 @@ def scan_daily_system():
                   "desc": "知识库说明、AI 提示词、交互偏好、交接与职责地图、各类记录",
                   "cls": "", "groups": [{"title": "", "notes": rules}]})
     return items
+
+# ========== 回炉抽卡池（原始笔记，六大主题桶） ==========
+# 沿用主题轮转复习的主题日历，只取知识层目录；项目产物层不进池。
+_DRAW_BUCKETS = [
+    ("求职与职场方法论", "🎯", [
+        "02-Areas/求职方法论", "02-Areas/职场成长",
+        "01-Projects/SCM-Career/05_供应链知识库",
+    ]),
+    ("AI与工具", "🤖", [
+        "03-Resources/02-AI科技", "05-Skills/百川智库",
+    ]),
+    ("认知与成长", "🧠", [
+        "02-Areas/个人认知", "06-Wiki",
+    ]),
+    ("英语学习", "🌐", [
+        "02-Areas/英语学习",
+    ]),
+    ("方法·SOP·工作台", "🛠️", [
+        "05-Skills/工作SOP",
+    ]),
+    ("拓视野", "🔭", [
+        "03-Resources/01-经济商业", "03-Resources/03-认知与政治",
+        "03-Resources/04-健康", "02-Areas/个人理财",
+    ]),
+]
+_DRAW_EXCLUDE = ("AGENTS", "索引", "导航", "规范", "入库技能说明", "优化日志",
+                 "欢迎", "模板", "跳过记录", "学习池", "项目成果记录")
+_DRAW_TRIM = 1800   # 每篇正文节选字符数（token 成本 ↔ 卡片质量）
+
+def _draw_plain(text):
+    """节选用纯文本：去 frontmatter / 双链括号 / 图片，压缩空行。"""
+    body = strip_fm(text)
+    body = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", body)
+    body = re.sub(r"\[\[([^\]|]+)(?:\|[^\]]+)?\]\]", r"\1", body)
+    body = re.sub(r"\n{3,}", "\n\n", body)
+    return body.strip()
+
+def scan_draw_pool():
+    """扫描原始笔记生成抽卡池：六桶分层，按路径去重，正文取节选。"""
+    seen, pool = set(), []
+    for bucket, icon, dirs in _DRAW_BUCKETS:
+        notes = []
+        for rel in dirs:
+            root = os.path.join(BRAIN_ROOT, *rel.split("/"))
+            if not os.path.isdir(root):
+                continue
+            for dp, dn, fn in os.walk(root):
+                dn[:] = [d for d in dn if not d.startswith(".") and d != ".git"]
+                for name in sorted(fn, key=_natkey):
+                    if not name.endswith(".md"):
+                        continue
+                    if any(k in name for k in _DRAW_EXCLUDE):
+                        continue
+                    fp = os.path.join(dp, name)
+                    try:
+                        if os.path.getsize(fp) > _SYS_SKIP_BYTES:
+                            continue
+                        raw = read(fp)
+                    except (OSError, UnicodeDecodeError):
+                        continue
+                    body = _draw_plain(raw)
+                    if len(body) < 120:      # 太短的残篇不进池
+                        continue
+                    key = os.path.relpath(fp, BRAIN_ROOT).replace("\\", "/")
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    fm = parse_fm(raw)
+                    title = fm.get("title") or os.path.splitext(name)[0]
+                    notes.append({
+                        "id": key, "title": title, "path": key,
+                        "excerpt": body[:_DRAW_TRIM],
+                        "len": len(body),
+                    })
+        notes.sort(key=lambda x: x["title"])
+        pool.append({"bucket": bucket, "icon": icon, "notes": notes})
+        print("   🃏 抽卡桶", bucket, len(notes), "篇")
+    return pool
 
 # 取知识库最近一次改动时间（保证只有真的改过才更新时间，避免自动提交刷屏）
 _SKIP_DIRS = {".git", ".obsidian", ".trash", "Templates", ".agents", ".codex", "docs"}
@@ -1241,6 +1319,10 @@ def build():
     wikiConceptsKb = scan_wiki_concepts()
     wikiResourcesKb = scan_wiki_resources()
     dailySysKb = scan_daily_system()
+    drawPool = scan_draw_pool()
+    # 抽卡池单独外挂，避免把三十多万字节节选塞进 index.html（已 16MB+）
+    with open(os.path.join(OUT, "pool.json"), "w", encoding="utf-8") as f:
+        json.dump({"buckets": drawPool}, f, ensure_ascii=False)
     stats = {
         "jobs": len(jobs),
         "rec": sum(1 for j in jobs if j.get("status") == "rec"),

@@ -1314,9 +1314,9 @@
 
               <div class="stat-card p2"><div class="em">📊</div><div class="lab">周复盘</div><div class="num" id="sysWeeklyCount">0</div></div>
 
-              <div class="stat-card p3"><div class="em">🔄</div><div class="lab">主题轮转</div><div class="num" id="sysRotateCount">0</div></div>
+              <div class="stat-card p4" onclick="switchBaichuanSub('draw')" style="cursor:pointer"><div class="em">🃏</div><div class="lab">回炉抽卡</div><div class="num" id="drawPoolCount">0</div></div>
 
-              <div class="stat-card p4"><div class="em">⚙️</div><div class="lab">规则说明</div><div class="num" id="sysRulesCount">0</div></div>
+              <div class="stat-card p3"><div class="em">⚙️</div><div class="lab">规则说明</div><div class="num" id="sysRulesCount">0</div></div>
 
             </div>
 
@@ -1328,6 +1328,56 @@
 
             </div>
 
+          </div>
+
+          <!-- 回炉抽卡 -->
+          <div class="baichuan-sub" id="baichuan-sub-draw" style="display:none">
+            <div class="draw-hero">
+              <div class="draw-hero-left">
+                <div class="draw-title">🃏 回炉抽卡</div>
+                <div class="draw-sub">从知识库旧笔记里抽一张，AI 现场帮你回炉 —— 想起来才抽，不为凑数天天生成</div>
+              </div>
+              <div class="draw-hero-right">
+                <div class="draw-lv"><span id="drawLevel">Lv.1</span> <span id="drawTitle">见习回炉师</span></div>
+                <div class="draw-xp-bar"><i id="drawXpFill"></i></div>
+                <div class="draw-meta"><span id="drawXpTxt">0/100 XP</span> · 连续 <b id="drawStreak">0</b> 天 · 已抽 <b id="drawTotal">0</b> 张</div>
+              </div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-card p1"><div class="em">🎯</div><div class="lab">本周期</div><div class="num" id="drawCycleNum">1/6</div></div>
+              <div class="stat-card p2"><div class="em">📚</div><div class="lab">卡池</div><div class="num" id="drawPoolCount2">0</div></div>
+              <div class="stat-card p3"><div class="em">✅</div><div class="lab">已消化</div><div class="num" id="drawDigested">0</div></div>
+              <div class="stat-card p4"><div class="em">🏅</div><div class="lab">徽章</div><div class="num" id="drawBadges">0</div></div>
+            </div>
+
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-head">🎁 选一个主题包 <small>每周期六桶各一张，主题不重复；桶空自动重洗</small></div>
+              <div class="draw-buckets" id="drawBuckets"></div>
+            </div>
+
+            <div class="card" id="drawCardBox" style="display:none">
+              <div class="card-head">✨ 今日回炉卡 <small id="drawCardBucket"></small></div>
+              <div class="draw-card" id="drawCard"></div>
+              <div class="draw-actions">
+                <button class="btn-primary" id="drawGenBtn" onclick="drawGenerate()">✨ AI 生成引导卡</button>
+                <button class="btn-ghost" onclick="drawReveal()">👀 看原文节选</button>
+                <button class="btn-ghost" onclick="drawNext()">🎲 再抽一张</button>
+              </div>
+              <div id="drawTip" class="draw-tip"></div>
+              <div id="drawRaw" class="draw-raw" style="display:none"></div>
+            </div>
+
+            <div class="two-col">
+              <div class="card">
+                <div class="card-head">🗂️ 我的卡册 <small id="drawAlbumTip">抽过的卡都在这儿</small></div>
+                <div class="draw-album" id="drawAlbum"></div>
+              </div>
+              <div class="card">
+                <div class="card-head">🏅 成就墙</div>
+                <div class="draw-badges" id="drawBadgeWall"></div>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -1345,6 +1395,8 @@
           <div class="sub-tab" data-sub="resources">📦 资源 Resources</div>
 
 <div class="sub-tab" data-sub="daily">🧭 日常系统</div>
+
+          <div class="sub-tab" data-sub="draw">🃏 回炉抽卡</div>
 
         </div>
 
@@ -1386,7 +1438,7 @@
 
             <div class="stat-grid" style="margin-top:8px">
 
-              <div class="stat-card p1" onclick="switchCareerSub('jobs')" style="cursor:pointer"><div class="em">📮</div><div class="lab">待投递</div><div class="num" id="jobPendingCount">0</div></div>
+              <div class="stat-card p1" onclick="switchCareerSub('jobs');filterJobs('pending')" style="cursor:pointer"><div class="em">📮</div><div class="lab">待投递</div><div class="num" id="jobPendingCount">0</div></div>
 
               <div class="stat-card p2" onclick="switchCareerSub('jobs')" style="cursor:pointer"><div class="em">📤</div><div class="lab">已投递</div><div class="num" id="jobAppliedCount">0</div></div>
 
