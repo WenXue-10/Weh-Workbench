@@ -1200,7 +1200,8 @@ a{color:var(--pink-deep);text-decoration:none}
   justify-content:center;
   gap:4px;
   z-index:100;
-  max-width:680px;
+  width:max-content;
+  max-width:calc(100vw - 292px);
   margin:0 auto;
 }
 body.career-active .sub-tab-bar,
@@ -1301,6 +1302,7 @@ body.workplace-active .sub-tab-bar{display:flex}
     overflow-x:auto;
     justify-content:flex-start;
     max-width:none;
+    width:auto;
   }
   .sub-tab{padding:6px 12px;font-size:11.5px;flex-shrink:0}
   .sub-tab.active::after{display:none}
@@ -7603,7 +7605,7 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 
 <script>
 window.SITE_DATA = {
- "updated": "2026-12-12 23:47",
+ "updated": "2026-12-13 01:16",
  "stats": {
   "jobs": 79,
   "rec": 0,
