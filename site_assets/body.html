@@ -1358,19 +1358,51 @@
 
             <div class="card" id="drawCardBox" style="display:none">
               <div class="card-head">✨ 今日回炉卡 <small id="drawCardBucket"></small></div>
-              <div class="draw-card" id="drawCard"></div>
+              <div class="draw-recall-panel" id="drawRecallPanel" style="display:none">
+              <div class="drp-head">✍️ 先写下你的回想 <small>写一句也行，再看对照效果翻倍</small></div>
+              <textarea id="drawRecallText" class="drp-input" rows="3" placeholder="这篇笔记讲了什么？放到现在还有用吗？和你的经历有什么关系…"></textarea>
+              <div class="drp-actions">
+                <button class="btn-primary" onclick="drawRecallCommit()">🔍 写好了，看对照</button>
+                <button class="btn-ghost" onclick="drawRecallCommit(true)">⏭️ 跳过直接看</button>
+                <button class="btn-ghost" id="drawShowBtn" onclick="drawGenerate()" style="display:none">✨ AI 生成引导卡</button>
+              </div>
+            </div>
+            <div class="draw-card" id="drawCard" style="display:none"></div>
               <div class="draw-actions">
                 <button class="btn-primary" id="drawGenBtn" onclick="drawGenerate()">✨ AI 生成引导卡</button>
-                <button class="btn-ghost" onclick="drawReveal()">👀 看原文节选</button>
+                <button class="btn-ghost" onclick="drawReveal()">📖 看全文</button>
+                <button class="btn-ghost" onclick="drawUndo()">↩️ 撤回这次</button>
+                <button class="btn-ghost" onclick="drawSwap()">🔁 换一张</button>
                 <button class="btn-ghost" onclick="drawNext()">🎲 再抽一张</button>
+                <label class="draw-style-pick">🎨 <select id="drawStyle" onchange="drawSetStyle()"><option>口语</option><option>教练</option><option>严谨</option></select></label>
               </div>
               <div id="drawTip" class="draw-tip"></div>
               <div id="drawRaw" class="draw-raw" style="display:none"></div>
             </div>
 
+            <div class="draw-reader" id="drawReader" style="display:none" onclick="if(event.target===this)drawCloseReader()">
+              <div class="draw-reader-head">
+                <div><div class="dr-title" id="drawReaderTitle"></div><div class="dr-sub" id="drawReaderTip">知识库原文 · 阅读模式</div></div>
+                <div class="dr-tools">
+                  <button class="btn-ghost" onclick="drawReaderFont(-1)">A-</button>
+                  <button class="btn-ghost" onclick="drawReaderFont(1)">A+</button>
+                  <button class="btn-ghost" onclick="drawCloseReader()">✕ 关闭</button>
+                </div>
+              </div>
+              <div class="draw-reader-body" id="drawReaderBody"></div>
+            </div>
+
             <div class="two-col">
               <div class="card">
                 <div class="card-head">🗂️ 我的卡册 <small id="drawAlbumTip">抽过的卡都在这儿</small></div>
+                <div class="draw-album-tools">
+                  <input id="drawAlbumSearch" class="das-search" placeholder="🔎 搜标题 / 主题" oninput="drawRenderAlbum()">
+                  <select id="drawAlbumFilter" class="das-select" onchange="drawRenderAlbum()">
+                    <option value="all">全部</option>
+                    <option value="digested">✅ 已消化</option>
+                    <option value="revisit">🔁 重逢过的</option>
+                  </select>
+                </div>
                 <div class="draw-album" id="drawAlbum"></div>
               </div>
               <div class="card">

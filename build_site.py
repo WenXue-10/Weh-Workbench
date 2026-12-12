@@ -1076,6 +1076,7 @@ _DRAW_BUCKETS = [
 _DRAW_EXCLUDE = ("AGENTS", "索引", "导航", "规范", "入库技能说明", "优化日志",
                  "欢迎", "模板", "跳过记录", "学习池", "项目成果记录")
 _DRAW_TRIM = 1800   # 每篇正文节选字符数（token 成本 ↔ 卡片质量）
+_DRAW_FULL = {}      # 全文映射，单独输出 pool_full.json，点开阅读模式才加载
 
 def _draw_plain(text):
     """节选用纯文本：去 frontmatter / 双链括号 / 图片，压缩空行。"""
@@ -1088,6 +1089,7 @@ def _draw_plain(text):
 def scan_draw_pool():
     """扫描原始笔记生成抽卡池：六桶分层，按路径去重，正文取节选。"""
     seen, pool = set(), []
+    _DRAW_FULL.clear()
     for bucket, icon, dirs in _DRAW_BUCKETS:
         notes = []
         for rel in dirs:
@@ -1122,6 +1124,7 @@ def scan_draw_pool():
                         "excerpt": body[:_DRAW_TRIM],
                         "len": len(body),
                     })
+                    _DRAW_FULL[key] = body
         notes.sort(key=lambda x: x["title"])
         pool.append({"bucket": bucket, "icon": icon, "notes": notes})
         print("   🃏 抽卡桶", bucket, len(notes), "篇")
@@ -1323,6 +1326,9 @@ def build():
     # 抽卡池单独外挂，避免把三十多万字节节选塞进 index.html（已 16MB+）
     with open(os.path.join(OUT, "pool.json"), "w", encoding="utf-8") as f:
         json.dump({"buckets": drawPool}, f, ensure_ascii=False)
+    # 全文单独外挂：只有点「看全文」才拉取，避免节选池体积翻倍
+    with open(os.path.join(OUT, "pool_full.json"), "w", encoding="utf-8") as f:
+        json.dump({"notes": _DRAW_FULL}, f, ensure_ascii=False)
     stats = {
         "jobs": len(jobs),
         "rec": sum(1 for j in jobs if j.get("status") == "rec"),

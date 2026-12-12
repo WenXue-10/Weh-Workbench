@@ -4168,7 +4168,8 @@ var DATA_KEYS = {
   selflog: SELFLOG_KEY,
   engScene: ENG_SCENE_KEY,
   engLong: ENG_LONG_KEY,
-  workplace: "weh_workplace_data_v1"
+  workplace: "weh_workplace_data_v1",
+  draw: "weh_draw_v1"
 };
 
 function loadSettings(){
@@ -4758,10 +4759,11 @@ var SYNC_LIST_FIELDS = {
   engScene: ["cards"],
   engLong: ["vocab", "quotes", "notes", "journals"],
   /* 职场学院：全是按 id 合并的数组字段（daily 是对象，刻意不列进来，保持本机） */
-  workplace: ["cards", "plan", "streakDays", "history"]
+  workplace: ["cards", "plan", "streakDays", "history"],
+  draw: ["history"]
 };
 /* 对象/映射型字段：按键级并集合并 */
-var SYNC_MAP_FIELDS = { manifest: ["freq", "freqDone"] };
+var SYNC_MAP_FIELDS = { manifest: ["freq", "freqDone"], draw: ["cards", "used"] };
 var SYNC_FORCE_LOCAL = { daily: { date: true } };
 var SYNC_BASE_KEY = "weh_sync_base_v1";
 var _syncMergeRemoved = 0;
@@ -4965,6 +4967,7 @@ function _refreshAfterSync(){
   try{ if(typeof renderCompanies === "function") renderCompanies(); }catch(e){}
   try{ if(typeof renderBooks === "function") renderBooks(); }catch(e){}
   try{ if(typeof renderWp === "function") renderWp(); }catch(e){}
+  try{ if(typeof drawRenderAll === "function") drawRenderAll(); }catch(e){}
 }
 
 function syncNow(action, silent){
@@ -7666,7 +7669,106 @@ function drawLoad(){
 }
 function drawSave(d){ markLocalChange(); localStorage.setItem(DRAW_KEY, JSON.stringify(d)); }
 function drawToday(){ return todayStr(); }
+var DRAW_INTERVALS = [7, 15];            // 重逢第 1/2 次之后的间隔
+var DRAW_FIRST_INTERVALS = {1:1, 3:3, 7:7}; // 首次评级：没看懂/有点模糊/会了
+var DRAW_UNDO = null;                   // 仅保留最近一次抽取的快照
+var DRAW_FULL = null;                   // pool_full.json 全文缓存
+function drawAddDays(ds, n){ var d=new Date(ds+"T00:00:00"); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function drawDiffDays(a, b){ if(!a) return 0; return Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/86400000); }
+function drawIsDue(d, n){ var c=d.cards && d.cards[n.id]; return !!(c && c.digested && c.due && c.due <= drawToday()); }
 
+function drawSnap(d){
+  return JSON.parse(JSON.stringify({used:d.used||{}, history:d.history||[], total:d.total||0,
+    cycle:d.cycle||1, cyclePicks:(d.cyclePicks||[]).slice(), days:(d.days||[]).slice(),
+    digested:d.digested||0, badges:(d.badges||[]).slice(), cards:d.cards||{}}));
+}
+function drawUndo(){
+  if(!DRAW_UNDO){ toast("没有可撤回的抽取"); return; }
+  var d=drawLoad(), s=DRAW_UNDO.snap;
+  d.used=s.used; d.history=s.history; d.total=s.total; d.cycle=s.cycle;
+  d.cyclePicks=s.cyclePicks; d.days=s.days; d.digested=s.digested; d.badges=s.badges; d.cards=s.cards;
+  drawSave(d); DRAW_UNDO=null; DRAW_CUR=null;
+  var box=document.getElementById("drawCardBox"); if(box) box.style.display="none";
+  var rc=document.getElementById("drawRecallPanel"); if(rc) rc.style.display="none";
+  var raw=document.getElementById("drawRaw"); if(raw){ raw.style.display="none"; raw.textContent=""; }
+  var tip=document.getElementById("drawTip"); if(tip) tip.textContent="↩️ 已撤回这次抽取，计数与徽章一并还原";
+  drawRenderAll();
+}
+function drawSwap(){
+  if(!DRAW_UNDO){ toast("没有可更换的卡"); return; }
+  var bi=DRAW_UNDO.bi, nid=(DRAW_CUR && DRAW_CUR.note) ? DRAW_CUR.note.id : null;
+  drawUndo();
+  if(nid) drawPick(bi, nid);
+}
+function drawMdInline(s){
+  s=esc(s);
+  return s.replace(/`([^`]+)`/g,"<code>$1</code>")
+          .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+          .replace(/(^|[^*])\*([^*]+)\*/g,"$1<em>$2</em>");
+}
+function drawMdToHtml(md){
+  var lines=String(md||"").split(/\r?\n/), out=[], i=0, para=[];
+  function flush(){ if(para.length){ out.push("<p>"+drawMdInline(para.join(" "))+"</p>"); para=[]; } }
+  while(i<lines.length){
+    var ln=lines[i];
+    if(/^```/.test(ln)){
+      flush(); var code=[]; i++;
+      while(i<lines.length && !/^```/.test(lines[i])){ code.push(lines[i]); i++; } i++;
+      out.push("<pre><code>"+esc(code.join("\n"))+"</code></pre>"); continue;
+    }
+    if(/^\s*\|.*\|\s*$/.test(ln) && i+1<lines.length && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i+1])){
+      flush();
+      var head=ln.split("|").slice(1,-1).map(function(x){return x.trim();});
+      var rows=[], j=i+2;
+      while(j<lines.length && /^\s*\|.*\|\s*$/.test(lines[j])){
+        rows.push(lines[j].split("|").slice(1,-1).map(function(x){return x.trim();})); j++;
+      }
+      out.push("<table><thead><tr>"+head.map(function(x){return "<th>"+drawMdInline(x)+"</th>";}).join("")
+        +"</tr></thead><tbody>"+rows.map(function(r){return "<tr>"+r.map(function(x){return "<td>"+drawMdInline(x)+"</td>";}).join("")+"</tr>";}).join("")+"</tbody></table>");
+      i=j; continue;
+    }
+    if(/^\s*$/.test(ln)){ flush(); i++; continue; }
+    var h=ln.match(/^(#{1,6})\s+(.*)$/);
+    if(h){ flush(); var lv=Math.min(6,h[1].length+1); out.push("<h"+lv+">"+drawMdInline(h[2])+"</h"+lv+">"); i++; continue; }
+    if(/^\s*(---+|\*\*\*+)\s*$/.test(ln)){ flush(); out.push("<hr>"); i++; continue; }
+    if(/^\s*>\s?/.test(ln)){
+      flush(); var q=[];
+      while(i<lines.length && /^\s*>\s?/.test(lines[i])){ q.push(lines[i].replace(/^\s*>\s?/,"")); i++; }
+      out.push("<blockquote>"+q.map(drawMdInline).join("<br>")+"</blockquote>"); continue;
+    }
+    if(/^\s*[-*+]\s+/.test(ln) || /^\s*\d+\.\s+/.test(ln)){
+      flush(); var ordered=/^\s*\d+\.\s+/.test(ln), items=[];
+      while(i<lines.length && (/^\s*[-*+]\s+/.test(lines[i]) || /^\s*\d+\.\s+/.test(lines[i]))){
+        items.push(lines[i].replace(/^\s*(?:[-*+]|\d+\.)\s+/,"")); i++;
+      }
+      var tag=ordered?"ol":"ul";
+      out.push("<"+tag+">"+items.map(function(x){return "<li>"+drawMdInline(x)+"</li>";}).join("")+"</"+tag+">"); continue;
+    }
+    para.push(ln); i++;
+  }
+  flush(); return out.join("");
+}
+function drawOpenReader(){
+  if(!DRAW_CUR || !DRAW_CUR.note){ toast("请先抽一张卡"); return; }
+  var id=DRAW_CUR.note.id;
+  var rd=document.getElementById("drawReader"); if(!rd) return;
+  var body=document.getElementById("drawReaderBody");
+  var title=document.getElementById("drawReaderTitle"); if(title) title.textContent=DRAW_CUR.note.title;
+  var tip=document.getElementById("drawReaderTip"); if(tip) tip.textContent="";
+  if(body) body.innerHTML="<div class=\"draw-reader-loading\">正在加载全文…</div>";
+  rd.style.display="flex";
+  function show(txt){ if(body){ body.innerHTML=drawMdToHtml(txt || "（全文为空）"); body.scrollTop=0; } }
+  if(DRAW_FULL && DRAW_FULL[id]){ show(DRAW_FULL[id]); return; }
+  fetch("pool_full.json").then(function(r){ if(!r.ok) throw new Error("pool_full.json "+r.status); return r.json(); })
+    .then(function(j){ DRAW_FULL=j.notes||{}; show(DRAW_FULL[id] || DRAW_CUR.note.excerpt || "（全文未收录）"); })
+    .catch(function(){ show(DRAW_CUR.note.excerpt || ""); if(tip) tip.textContent="全文加载失败，当前显示节选"; });
+}
+function drawCloseReader(){ var rd=document.getElementById("drawReader"); if(rd) rd.style.display="none"; }
+function drawReaderFont(delta){
+  var b=document.getElementById("drawReaderBody"); if(!b) return;
+  var n=parseInt(b.style.fontSize||"15",10)+delta;
+  b.style.fontSize=Math.max(12,Math.min(22,n))+"px";
+}
 function drawInit(){
   // 统计卡入口
   var pc = document.getElementById("drawPoolCount");
@@ -7702,6 +7804,7 @@ function drawRenderAll(){
   var cy = document.getElementById("drawCycleNum"); if(cy) cy.textContent = (d.cyclePicks||[]).length + "/6";
   var dg = document.getElementById("drawDigested"); if(dg) dg.textContent = d.digested;
   var bd = document.getElementById("drawBadges"); if(bd) bd.textContent = (d.badges||[]).length;
+  var sel=document.getElementById("drawStyle"); if(sel) sel.value=d.style||"口语";
   drawRenderBuckets();
   drawRenderAlbum();
   drawRenderBadges();
@@ -7727,23 +7830,25 @@ function drawRenderBuckets(){
   var d = drawLoad();
   box.innerHTML = (DRAW_POOL.buckets||[]).map(function(b, i){
     var usedN = (b.notes||[]).filter(function(n){ return d.used && d.used[n.id]; }).length;
+    var dueN = (b.notes||[]).filter(function(n){ return drawIsDue(d, n); }).length;
     var total = (b.notes||[]).length;
-    var left = Math.max(0, total - usedN);
+    var left = Math.max(0, total - usedN) + dueN;
     return '<div class="draw-bucket" onclick="drawPick(' + i + ')">'
       + '<div class="db-ico">' + (b.icon||"🃏") + '</div>'
       + '<div class="db-name">' + esc(b.bucket) + '</div>'
-      + '<div class="db-count">本周期剩 <b>' + left + '</b> / ' + total + '</div>'
+      + '<div class="db-count">本周期剩 <b>' + left + '</b> / ' + total + (dueN ? ' · 🔁待重逢 '+dueN : '') + '</div>'
       + '<div class="db-bar"><i style="width:' + (total ? Math.round(usedN/total*100) : 0) + '%"></i></div>'
       + '</div>';
   }).join("");
 }
 
-function drawPick(bi){
+function drawPick(bi, excludeId){
   if(!DRAW_POOL) return;
   var b = DRAW_POOL.buckets[bi]; if(!b || !(b.notes||[]).length) return;
   var d = drawLoad();
+  DRAW_UNDO = {bi:bi, snap:drawSnap(d)};
   d.used = d.used || {};
-  var avail = b.notes.filter(function(n){ return !d.used[n.id]; });
+  var avail = b.notes.filter(function(n){ return (n.id!==excludeId) && (!d.used[n.id] || drawIsDue(d, n)); });
   var reshuffled = false;
   if(!avail.length){                       // 桶空：本周期重新洗牌，允许重逢
     b.notes.forEach(function(n){ delete d.used[n.id]; });
@@ -7751,6 +7856,17 @@ function drawPick(bi){
     reshuffled = true;
   }
   var note = avail[Math.floor(Math.random()*avail.length)];
+  var revisit = drawIsDue(d, note);
+  var cardMeta = d.cards[note.id];
+  var revisitInfo = null;
+  if(revisit && cardMeta){
+    var daysAgo = drawDiffDays(cardMeta.digestedAt || cardMeta.at, drawToday());
+    var st = (cardMeta.reviewStage||0) + 1;
+    cardMeta.reviewStage = st;
+    cardMeta.lastReviewAt = drawToday();
+    cardMeta.due = (st-1) < DRAW_INTERVALS.length ? drawAddDays(drawToday(), DRAW_INTERVALS[st-1]) : null;
+    revisitInfo = {stage: st, daysAgo: daysAgo, graduated: !cardMeta.due};
+  }
   d.used[note.id] = true;
   d.total = (d.total||0)+1;
   d.cyclePicks = d.cyclePicks || [];
@@ -7762,7 +7878,7 @@ function drawPick(bi){
   d.history = d.history || [];
   if(!d.cards) d.cards = {};
   if(!d.cards[note.id]) d.cards[note.id] = {bucket:b.bucket, at:today};
-  d.history.unshift({id:note.id, title:note.title, bucket:b.bucket, at:today, digested:!!(d.cards[note.id].digested)});
+  d.history.unshift({id:note.id+"@"+Date.now(), noteId:note.id, title:note.title, bucket:b.bucket, at:today, digested:!!(d.cards[note.id].digested), revisit: revisitInfo?revisitInfo.stage:0});
   // 徽章
   var gained = [];
   function grant(id){ if((d.badges||[]).indexOf(id)<0){ d.badges=d.badges||[]; d.badges.push(id); gained.push(id); } }
@@ -7774,35 +7890,87 @@ function drawPick(bi){
   if(d.total>=50) grant("total50");
   drawSave(d);
 
-  DRAW_CUR = {bucket:b.bucket, icon:b.icon, note:note};
+  DRAW_CUR = {bucket:b.bucket, icon:b.icon, note:note, revisit:revisitInfo};
   var box = document.getElementById("drawCardBox"); if(box) box.style.display = "";
   var bt = document.getElementById("drawCardBucket"); if(bt) bt.textContent = (b.icon||"") + " " + b.bucket + (reshuffled ? " · 本桶已抽完，重新洗牌续上" : "");
   var gen = d.cards[note.id].gen;
+  var badgeTip = (gained.length ? "🎉 解锁徽章：" + gained.map(function(id){ var g=DRAW_BADGES.find(function(x){return x.id===id;}); return g?g.em+g.name:id; }).join("、") : "");
+  drawPresent(gen, note, revisitInfo, badgeTip);
+}
+
+function drawPresent(gen, note, revisit, badgeTip){
+  DRAW_CUR = DRAW_CUR || {};
+  DRAW_CUR.pending = {gen: gen, note: note, revisit: revisit};
+  var box = document.getElementById("drawCardBox"); if(box) box.style.display = "";
+  var bt = document.getElementById("drawCardBucket"); if(bt) bt.textContent = (DRAW_CUR.icon||"") + " " + (DRAW_CUR.bucket||"") + (revisit ? " · 🔁 第"+revisit.stage+"次重逢 · 上次消化 "+revisit.daysAgo+" 天前" : "");
   var raw = document.getElementById("drawRaw"); if(raw){ raw.style.display="none"; raw.textContent = note.excerpt; }
-  var card = document.getElementById("drawCard");
-  if(card) card.innerHTML = gen ? drawCardHTML(gen, note) : '<div class="draw-placeholder"><div class="dp-emo">📜</div><div class="dp-title">' + esc(note.title) + '</div><div class="dp-desc">这张卡还没生成引导。点上面「✨ AI 生成引导卡」，把它回炉成四段式卡片 + 一道自测题。</div></div>';
+  var card = document.getElementById("drawCard"); if(card){ card.innerHTML = ""; card.style.display="none"; }
+  var rc = document.getElementById("drawRecallPanel"); if(rc) rc.style.display="";
+  var rt = document.getElementById("drawRecallText"); if(rt){ rt.value=""; }
   var gb = document.getElementById("drawGenBtn"); if(gb) gb.textContent = gen ? "🔄 重新生成" : "✨ AI 生成引导卡";
+  var sb = document.getElementById("drawShowBtn"); if(sb) sb.style.display = gen ? "" : "none";
   var tip = document.getElementById("drawTip");
-  if(tip) tip.textContent = (gained.length ? "🎉 解锁徽章：" + gained.map(function(id){ var g=DRAW_BADGES.find(function(x){return x.id===id;}); return g?g.em+g.name:id; }).join("、") : "");
+  if(tip) tip.textContent = badgeTip || (revisit ? "🔁 这张 "+revisit.daysAgo+" 天前消化过，先自己想一遍，再看对照" : "✍️ 先写下你的回想，再看 AI 的回炉对照");
+  var sel=document.getElementById("drawStyle"); if(sel) sel.value=drawLoad().style||"口语";
   drawRenderAll();
   box && box.scrollIntoView({behavior:"smooth", block:"nearest"});
 }
-
+function drawRecallCommit(force){
+  if(!DRAW_CUR || !DRAW_CUR.pending) return;
+  var pend = DRAW_CUR.pending;
+  var rt = document.getElementById("drawRecallText");
+  var txt = rt ? rt.value.trim() : "";
+  if(!txt && !force){ var tip=document.getElementById("drawTip"); if(tip) tip.textContent="✍️ 哪怕写一句也行——先自己想，再看对照效果最好"; if(rt) rt.focus(); return; }
+  var d = drawLoad();
+  if(!d.cards[pend.note.id]) d.cards[pend.note.id] = {bucket:DRAW_CUR.bucket, at:drawToday()};
+  if(txt) d.cards[pend.note.id].myRecall = txt;
+  DRAW_UNDO = null;
+  drawSave(d);
+  var card = document.getElementById("drawCard");
+  if(card){
+    card.innerHTML = drawRecallHTML(txt) + drawDueHTML(pend.note) + (pend.gen ? drawCardHTML(pend.gen, pend.note) : drawPlaceholder(pend.note));
+    card.style.display="";
+  }
+  var rc = document.getElementById("drawRecallPanel"); if(rc) rc.style.display="none";
+  var tip = document.getElementById("drawTip"); if(tip) tip.textContent = pend.gen ? "✅ 先想过了，再对照下面 AI 的回炉" : "📜 原文在下面，可点「看原文节选」自己回炉";
+  return true;
+}
+function drawRecallHTML(txt){
+  return '<div class="draw-myrecall"><div class="dmr-label">✍️ 我的回想</div><div class="dmr-text">' + esc(txt || "（这次没写，直接看了对照）") + '</div></div>';
+}
+function drawDueHTML(note){
+  var meta=(drawLoad().cards||{})[note.id]||{};
+  if(!meta.digested) return "";
+  var label={1:"没看懂",3:"有点模糊",7:"会了"}[meta.result]||"已消化";
+  var txt=meta.due ? ("📅 下次重逢："+esc(meta.due)+" · 第"+((meta.reviewStage||0)+1)+"/3 轮 · 当时评了「"+label+"」") : "🎓 三轮重逢完成，这张卡毕业了";
+  return '<div class="draw-due">'+txt+'</div>';
+}
+function drawPlaceholder(note){
+  return '<div class="draw-placeholder"><div class="dp-emo">📜</div><div class="dp-title">' + esc(note.title) + '</div><div class="dp-desc">这张卡还没生成引导。点上面「✨ AI 生成引导卡」，把它回炉成四段式卡片 + 一道自测题。</div></div>';
+}
 function drawCardHTML(gen, note){
+  gen = gen || {};
+  var g = {summary:gen.summary||gen.recall||"", relevance:gen.relevance||gen.now||"",
+           action:gen.action||gen.thought||"", caveat:gen.caveat||gen.link||""};
   var q = gen.quiz ? String(gen.quiz) : "";
   var a = gen.answer ? String(gen.answer) : "";
-  return '<div class="draw-note-title">📖 ' + esc(note.title) + '</div>'
+  return '<div class="draw-note-title">📖 '+esc(note.title)+'</div>'
+    + (gen.oneLine ? '<div class="draw-oneline"><span>一句话</span>'+esc(gen.oneLine)+'</div>' : '')
     + '<div class="draw-four">'
-    + drawSeg("当时记了啥", gen.recall || gen.past || "")
-    + drawSeg("现在还认不认", gen.now || "")
-    + drawSeg("一个小回想", gen.thought || "")
-    + drawSeg("顺手连一下", gen.link || "")
+    + drawSeg("这篇说了啥", g.summary)
+    + drawSeg("跟我现在有什么关系", g.relevance)
+    + drawSeg("我能怎么用", g.action)
+    + drawSeg("有没有前提或坑", g.caveat)
     + '</div>'
-    + (q ? '<div class="draw-quiz"><div class="dq-q">❓ 自测题：' + esc(q) + '</div>'
+    + (q ? '<div class="draw-quiz"><div class="dq-q">❓ 自测题：'+esc(q)+'</div>'
         + '<button class="btn-ghost" onclick="drawShowAnswer()">👀 看参考</button>'
-        + '<div class="dq-a" id="drawAnswer" style="display:none">' + esc(a) + '</div>'
-        + '<button class="btn-primary" onclick="drawDigest()">✅ 标记已消化</button></div>' : '');
+        + '<div class="dq-a" id="drawAnswer" style="display:none">'+esc(a)+'</div></div>' : '')
+    + '<div class="draw-rate"><span>这张算：</span>'
+    + '<button class="btn-ghost" onclick="drawRate(1)">😵 没看懂 · 1 天后再见</button>'
+    + '<button class="btn-ghost" onclick="drawRate(3)">🤔 有点模糊 · 3 天后</button>'
+    + '<button class="btn-primary" onclick="drawRate(7)">😌 会了 · 7 天后</button></div>';
 }
+
 function drawSeg(label, text){
   return '<div class="draw-seg"><div class="ds-label">' + esc(label) + '</div><div class="ds-text">' + esc(text || "（AI 未返回内容）").replace(/\n/g,"<br>") + '</div></div>';
 }
@@ -7810,26 +7978,35 @@ function drawSeg(label, text){
 function drawShowAnswer(){
   var a = document.getElementById("drawAnswer"); if(a) a.style.display = "";
 }
-function drawDigest(){
-  if(!DRAW_CUR) return;
-  var d = drawLoad();
-  var id = DRAW_CUR.note.id;
-  if(d.cards[id] && !d.cards[id].digested){
-    d.cards[id].digested = true;
-    d.digested = (d.digested||0)+1;
-    (d.history||[]).forEach(function(x){ if(x.id===id) x.digested = true; });
-    if(d.digested>=10 && (d.badges||[]).indexOf("digested10")<0){
-      d.badges.push("digested10");
-      var tip=document.getElementById("drawTip"); if(tip) tip.textContent="🎉 解锁徽章：✅ 消化十题";
+function drawRate(level){
+  if(!DRAW_CUR || !DRAW_CUR.note) return;
+  if(!DRAW_FIRST_INTERVALS[level]) level=3;
+  var d=drawLoad(), id=DRAW_CUR.note.id;
+  if(!d.cards[id]) d.cards[id]={bucket:DRAW_CUR.bucket, at:drawToday()};
+  var c=d.cards[id], first=!c.digested;
+  c.digested=true; c.result=level; c.digestedAt=c.digestedAt||drawToday();
+  c.reviewStage=0; c.due=drawAddDays(drawToday(), DRAW_FIRST_INTERVALS[level]);
+  if(first) d.digested=(d.digested||0)+1;
+  (d.history||[]).forEach(function(x){ if((x.noteId||x.id)===id){ x.digested=true; x.result=level; } });
+  if((d.digested||0)>=10 && (d.badges||[]).indexOf("digested10")<0) d.badges.push("digested10");
+  DRAW_UNDO=null;
+  drawSave(d); drawRenderAll();
+  var label={1:"没看懂",3:"有点模糊",7:"会了"}[level];
+  var tip=document.getElementById("drawTip"); if(tip) tip.textContent="✅ 已记下「"+label+"」，"+DRAW_FIRST_INTERVALS[level]+" 天后重逢";
+  var pend=DRAW_CUR.pending;
+  if(pend){
+    var rt=document.getElementById("drawRecallText");
+    var mine=(rt && rt.value.trim()) || c.myRecall || "";
+    var card=document.getElementById("drawCard");
+    if(card){
+      card.innerHTML=drawRecallHTML(mine)+drawDueHTML(pend.note)+(pend.gen ? drawCardHTML(pend.gen, pend.note) : drawPlaceholder(pend.note));
+      card.style.display="";
     }
-    drawSave(d); drawRenderAll();
-    var btn=event && event.target; if(btn) btn.textContent="✅ 已消化";
   }
 }
-function drawReveal(){
-  var raw=document.getElementById("drawRaw"); if(!raw) return;
-  raw.style.display = raw.style.display==="none" ? "" : "none";
-}
+function drawDigest(){ drawRate(3); }   // 兼容旧入口
+
+function drawReveal(){ drawOpenReader(); }
 function drawNext(){
   if(!DRAW_POOL || !DRAW_POOL.buckets) return;
   // 随机挑一个主题包，优先本周期尚未抽过的桶
@@ -7840,6 +8017,11 @@ function drawNext(){
   drawPick(buckets.indexOf(pool[Math.floor(Math.random()*pool.length)]));
 }
 
+function drawSetStyle(){
+  var s=document.getElementById("drawStyle"); if(!s) return;
+  var d=drawLoad(); d.style=s.value; drawSave(d);
+  var tip=document.getElementById("drawTip"); if(tip) tip.textContent="🎨 卡片风格已切换为「"+s.value+"」，下次生成生效";
+}
 function drawGenerate(){
   if(!DRAW_CUR){ toast("请先抽一张卡"); return; }
   var c=loadAIConfig();
@@ -7847,26 +8029,31 @@ function drawGenerate(){
   var note=DRAW_CUR.note, b=DRAW_CUR.bucket;
   var tip=document.getElementById("drawTip"); if(tip) tip.textContent="AI 生成中…（十几秒，别关页面）";
   var gb=document.getElementById("drawGenBtn"); if(gb){ gb.disabled=true; gb.textContent="⏳ 生成中…"; }
-  var sys="你是知识回炉教练。严格按原文回炉，不编造、不夸大、不替作者下结论；语气生活化，像自己跟自己聊，不写工作报告。只输出合法 JSON。";
+  var d0=drawLoad(), style=d0.style||"口语";
+  var STYLE_TIPS={口语:"短句、大白话、像自己跟自己聊，不要项目符号堆砌",教练:"多用追问和反问，先不给结论，逼用户自己想清楚",严谨:"严格照原文，区分事实与推测，不确定直接写不确定"};
+  var sys="你是知识回炉教练。严格按原文回炉，不编造、不夸大、不替作者下结论；风格："+(STYLE_TIPS[style]||STYLE_TIPS.口语)+"。只输出合法 JSON。";
   var user="这是知识库里的一篇旧笔记节选，请生成回炉引导卡。\n"
     +"主题："+b+"\n标题："+note.title+"\n原文节选：\n"+note.excerpt.slice(0,1600)
-    +"\n\n按四段式回炉，每段 2~4 句：\n"
-    +"1) 当时记了啥：只复述笔记原文的核心内容，不替作者下结论；\n"
-    +"2) 现在还认不认：现在还成立吗、哪些已经变了；\n"
-    +"3) 一个小回想：一个能接回自己经历的小问题；\n"
-    +"4) 顺手连一下：建议补哪条库内关联或下一步动作。\n"
-    +"再出一道开放自测题（quiz）和它的参考要点（answer），用来检验有没有真读懂。\n"
-    +"只输出 JSON，不要解释：{\"recall\":\"\",\"now\":\"\",\"thought\":\"\",\"link\":\"\",\"quiz\":\"\",\"answer\":\"\"}";
+    +"\n\n按四段回炉，每段 1~3 句，标题要像人话：\n"
+    +"1) summary（这篇说了啥）：只复述原文核心，不替作者下结论；\n"
+    +"2) relevance（跟我现在有什么关系）：放到当下还成不成立、哪些前提变了；不确定就说不确定；\n"
+    +"3) action（我能怎么用）：一个具体到下周能做的动作；\n"
+    +"4) caveat（有没有前提或坑）：原文的条件、边界、反例或容易照搬错的地方。\n"
+    +"再给 oneLine（30 字内大白话一句话版本）、quiz（开放自测题）、answer（参考要点）。\n"
+    +"只输出 JSON，不要解释：{\"summary\":\"\",\"relevance\":\"\",\"action\":\"\",\"caveat\":\"\",\"oneLine\":\"\",\"quiz\":\"\",\"answer\":\"\"}";
   aiChat(c, [{role:"system",content:sys},{role:"user",content:user}], 90)
     .then(function(res){
       var o=parseAIJSON(res.content);
-      if(!o || !(o.recall||o.now||o.thought||o.link)) throw new Error("empty");
+      if(!o || !(o.summary||o.relevance||o.action||o.caveat||o.recall||o.now||o.thought||o.link)) throw new Error("empty");
       var d=drawLoad();
       d.cards[note.id]=d.cards[note.id]||{bucket:b,at:drawToday()};
-      d.cards[note.id].gen={recall:String(o.recall||""),now:String(o.now||""),thought:String(o.thought||""),link:String(o.link||""),quiz:String(o.quiz||""),answer:String(o.answer||"")};
+      d.cards[note.id].gen={summary:String(o.summary||o.recall||""),relevance:String(o.relevance||o.now||""),action:String(o.action||o.thought||""),caveat:String(o.caveat||o.link||""),oneLine:String(o.oneLine||""),quiz:String(o.quiz||""),answer:String(o.answer||"")};
       drawSave(d);
-      var card=document.getElementById("drawCard"); if(card) card.innerHTML=drawCardHTML(d.cards[note.id].gen, note);
-      if(tip) tip.textContent="✅ 生成完成，先自己做自测题再看参考";
+      DRAW_UNDO=null;
+      if(DRAW_CUR) DRAW_CUR.pending = {gen:d.cards[note.id].gen, note:note, revisit:DRAW_CUR.revisit};
+      var card=document.getElementById("drawCard"); if(card){ card.innerHTML=""; card.style.display="none"; }
+      var rc=document.getElementById("drawRecallPanel"); if(rc) rc.style.display="";
+      if(tip) tip.textContent="✅ 生成完成，先写下回想再看对照";
       if(gb){ gb.disabled=false; gb.textContent="🔄 重新生成"; }
     })
     .catch(function(e){
@@ -7879,15 +8066,20 @@ function drawGenerate(){
 function drawRenderAlbum(){
   var box=document.getElementById("drawAlbum"); if(!box) return;
   var d=drawLoad(); var h=d.history||[];
-  if(!h.length){ box.innerHTML='<div class="draw-empty">还没抽过卡。选一个主题包开始吧 ✨</div>'; return; }
-  box.innerHTML=h.slice(0,40).map(function(x){
-    var gen=d.cards[x.id]&&d.cards[x.id].gen;
-    return '<div class="draw-album-item" onclick="drawOpenCard(\''+esc(x.id).replace(/'/g,"\\'")+'\')">'
-      + '<span class="dai-em">'+(x.digested?"✅":"📜")+'</span>'
+  var kw=(document.getElementById("drawAlbumSearch")||{}).value || "";
+  var f=(document.getElementById("drawAlbumFilter")||{}).value || "all";
+  if(kw) h=h.filter(function(x){ return (String(x.title||"")+String(x.noteId||x.id||"")+String(x.bucket||"")).indexOf(kw)>=0; });
+  if(f!=="all") h=h.filter(function(x){ return f==="digested" ? !!x.digested : (f==="revisit" ? !!x.revisit : x.bucket===f); });
+  if(!h.length){ box.innerHTML='<div class="draw-empty">没有符合条件的卡</div>'; return; }
+  box.innerHTML=h.slice(0,60).map(function(x){
+    var nid=x.noteId||x.id; var gen=d.cards[nid]&&d.cards[nid].gen;
+    return '<div class="draw-album-item" onclick="drawOpenCard(\''+esc(nid).replace(/\'/g,"\\\'")+'\')">'
+      + '<span class="dai-em">'+(x.digested?"✅":(x.revisit?"🔁":"📜"))+'</span>'
       + '<span class="dai-title">'+esc(x.title)+'</span>'
-      + '<span class="dai-meta">'+esc(x.bucket)+' · '+esc(x.at)+(gen?" · 已生成":"")+'</span></div>';
+      + '<span class="dai-meta">'+esc(x.bucket)+' · '+esc(x.at)+(x.revisit?" · 🔁"+x.revisit+"轮":"")+(gen?" · 已生成":"")+'</span></div>';
   }).join("");
 }
+
 function drawOpenCard(id){
   if(!DRAW_POOL) return;
   var d=drawLoad(); var meta=d.cards[id]; if(!meta) return;
@@ -7900,8 +8092,8 @@ function drawOpenCard(id){
   DRAW_CUR={bucket:meta.bucket, icon:"🃏", note:note};
   var box=document.getElementById("drawCardBox"); if(box) box.style.display="";
   var card=document.getElementById("drawCard");
-  if(card) card.innerHTML = meta.gen ? drawCardHTML(meta.gen,note)
-    : '<div class="draw-placeholder"><div class="dp-emo">📜</div><div class="dp-title">'+esc(note.title)+'</div><div class="dp-desc">这张卡未生成引导，可点「AI 生成引导卡」或看原文节选。</div></div>';
+  if(card) card.innerHTML = drawRecallHTML(meta.myRecall) + drawDueHTML(note) + (meta.gen ? drawCardHTML(meta.gen,note)
+    : '<div class="draw-placeholder"><div class="dp-emo">📜</div><div class="dp-title">'+esc(note.title)+'</div><div class="dp-desc">这张卡未生成引导，可点「AI 生成引导卡」或看原文节选。</div></div>');
   var raw=document.getElementById("drawRaw"); if(raw){ raw.style.display="none"; raw.textContent=note.excerpt; }
   var bt=document.getElementById("drawCardBucket"); if(bt) bt.textContent="🗂️ 卡册 · "+meta.bucket;
   box && box.scrollIntoView({behavior:"smooth",block:"nearest"});
