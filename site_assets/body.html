@@ -1398,6 +1398,19 @@
 
             <div class="card draw-thoughtbook-card" id="drawThoughtBookCard">
               <div class="card-head">💭 我的想法本 <small id="drawThoughtBookTip">对每篇资料写下的看法、延伸与指导</small></div>
+              <div class="dtbk-tools">
+                <select class="dtbk-sel" id="dtbkBucket" onchange="drawRenderThoughtBook()" title="按主题筛选"><option value="all">全部主题</option></select>
+                <select class="dtbk-sel" id="dtbkStatus" onchange="drawRenderThoughtBook()" title="按灵感状态筛选">
+                  <option value="all">全部状态</option><option value="inspired">已进灵感</option><option value="plain">未进灵感</option>
+                </select>
+                <select class="dtbk-sel" id="dtbkSort" onchange="drawRenderThoughtBook()" title="排序">
+                  <option value="new">最新优先</option><option value="old">最早优先</option>
+                </select>
+                <span class="dtbk-tool-right">
+                  <label class="dtbk-all"><input type="checkbox" id="dtbkAll" onchange="drawThoughtSelectAll(this.checked)"> 全选</label>
+                  <button class="dtbk-btn dtbk-btn-batch" id="dtbkBatchBtn" onclick="drawThoughtBatchInspire()">✨ 批量存灵感</button>
+                </span>
+              </div>
               <div class="dtbk-list" id="drawThoughtBook"></div>
             </div>
 

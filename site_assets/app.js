@@ -8196,11 +8196,11 @@ function drawThoughtToInspire(id){
   toast("已存进灵感库，可去灵感捕捉查看 / 挂 AI 延伸");
 }
 /* 想法 → 灵感捕捉：统一记录结构 */
-function pushThoughtToInspire(id, title, bucket, txt){
+function pushThoughtToInspire(id, title, bucket, txt, suffix){
   var ids=loadInspire();
   ids.records=ids.records||[];
   ids.records.push({
-    id: Date.now(),
+    id: Date.now()+(suffix||0),
     content: "【回炉抽卡·"+bucket+"】"+title+"\n\n"+txt,
     date: drawToday(),
     time: nowTimeStr(),
@@ -8225,28 +8225,132 @@ function drawThoughtEntries(d){
     if(DRAW_POOL) (DRAW_POOL.buckets||[]).some(function(b){
       var m=(b.notes||[]).find(function(n){return n.id===id;}); if(m){title=m.title;return true;} return false;
     });
-    out.push({id:id, title:title, bucket:c.bucket||"", note:c.note, noteAt:c.noteAt||c.at||"", inspired:c.inspired||""});
+    out.push({id:id, title:title, bucket:c.bucket||"", note:c.note, noteAt:c.noteAt||c.at||"", inspired:c.inspired||"", aiFollow:c.aiFollow||"", aiFollowAt:c.aiFollowAt||""});
   }
   out.sort(function(a,b){ return String(b.noteAt||"").localeCompare(String(a.noteAt||"")); });
   return out;
 }
+/* 想法本：工具条筛选 / 批量转灵感 / AI 追问 */
+function drawThoughtClearFilter(){
+  var a=document.getElementById("dtbkBucket"), b=document.getElementById("dtbkStatus");
+  if(a) a.value="all"; if(b) b.value="all";
+  drawRenderThoughtBook();
+}
+function drawThoughtVisibleIds(){
+  var box=document.getElementById("drawThoughtBook"); if(!box) return [];
+  return Array.prototype.slice.call(box.querySelectorAll(".dtbk-cb:checked")).map(function(x){ return x.value; });
+}
+function drawThoughtBatchRefresh(){
+  var n=drawThoughtVisibleIds().length;
+  var b=document.getElementById("dtbkBatchBtn");
+  if(b) b.textContent="✨ 批量存灵感"+(n?" ("+n+")":"");
+  var all=document.getElementById("dtbkAll");
+  var cbs=document.getElementById("drawThoughtBook");
+  if(all && cbs) all.checked=(cbs.querySelectorAll(".dtbk-cb").length>0 && n===cbs.querySelectorAll(".dtbk-cb").length);
+}
+function drawThoughtSelectAll(on){
+  var box=document.getElementById("drawThoughtBook"); if(!box) return;
+  Array.prototype.slice.call(box.querySelectorAll(".dtbk-cb")).forEach(function(x){ x.checked=!!on; });
+  drawThoughtBatchRefresh();
+}
+function drawThoughtBatchInspire(){
+  var ids=drawThoughtVisibleIds();
+  if(!ids.length){ toast("先勾选几条想法"); return; }
+  var d=drawLoad(), done=0;
+  ids.forEach(function(id,idx){
+    var c=(d.cards||{})[id]; if(!c || c.inspired) return;
+    var title=id, nt=null;
+    if(DRAW_POOL) (DRAW_POOL.buckets||[]).some(function(b){
+      var m=(b.notes||[]).find(function(n){return n.id===id;}); if(m){nt=m;return true;} return false;
+    });
+    if(nt) title=nt.title;
+    pushThoughtToInspire(id, title, c.bucket||"回炉抽卡", c.note, idx+1);
+    c.inspired=drawToday(); done++;
+  });
+  if(!done){ toast("选中的几条都已经进过灵感库"); return; }
+  drawSave(d); drawRenderAll();
+  toast("已把 "+done+" 条想法存进灵感库");
+}
+/* AI 追问：把这条想法当输入，让模型帮忙往下推一步；结果随卡同步 */
+function drawThoughtAI(id, btn){
+  var c=loadAIConfig();
+  if(!(c && c.key && c.base && c.model)){ toast("请先在设置页配置 AI"); return; }
+  var d=drawLoad(), meta=(d.cards||{})[id];
+  if(!meta || !String(meta.note||"").trim()){ toast("这条还没有想法"); return; }
+  var note=null;
+  if(DRAW_POOL) (DRAW_POOL.buckets||[]).some(function(b){
+    var m=(b.notes||[]).find(function(n){return n.id===id;}); if(m){note=m;return true;} return false;
+  });
+  var title=note?note.title:id, bucket=meta.bucket||"回炉抽卡";
+  var item=(btn && btn.closest)?btn.closest(".dtbk-item"):null;
+  var aiBox=item?item.querySelector(".dtbk-ai"):null;
+  if(aiBox){ aiBox.style.display=""; aiBox.innerHTML='<div class="dtbk-ai-loading">🤔 AI 正在帮你想下去…</div>'; }
+  if(btn){ btn.disabled=true; btn.textContent="⏳ 思考中…"; }
+  var sys="你是帮人把零散想法往下推进的思考伙伴。全部用中文，语气像朋友聊天，简洁有力，不灌鸡汤、不复述对方原话。";
+  var user="我读了一篇旧资料并写下了自己的想法，请帮我想下去。\n资料标题："+title+"\n主题："+bucket+"\n我的想法："+meta.note
+    +"\n\n请给出三部分：\n1) 两个能真正推动我继续想的追问（不要泛泛的「你怎么看」）；\n2) 一个我可能没想到的延伸角度；\n3) 一句能马上用于行动或表达的话。\n分点、简短，别复述我的想法。";
+  aiChat(c,[{role:"system",content:sys},{role:"user",content:user}],90).then(function(res){
+    var txt=String((res&&res.content)||"").trim();
+    if(!txt) throw new Error("empty");
+    var d2=drawLoad(); if(!d2.cards[id]) return;
+    d2.cards[id].aiFollow=txt; d2.cards[id].aiFollowAt=drawToday(); drawSave(d2);
+    if(aiBox) aiBox.innerHTML='<div class="dtbk-ai-label">🤖 AI 追问 · '+esc(drawToday())+'</div><div class="dtbk-ai-text">'+esc(txt).replace(/\n/g,"<br>")+'</div>';
+    if(btn){ btn.disabled=false; btn.textContent="🔄 再问一次"; }
+    toast("追问已生成，并随这张卡保存");
+  }).catch(function(e){
+    if(aiBox) aiBox.innerHTML='<div class="dtbk-ai-err">AI 没连上：'+esc(String((e&&e.message)||e).slice(0,80))+'</div>';
+    if(btn){ btn.disabled=false; btn.textContent="🤔 AI 追问"; }
+  });
+}
 function drawRenderThoughtBook(d){
   var box=document.getElementById("drawThoughtBook"); if(!box) return;
-  var list=drawThoughtEntries(d||drawLoad());
-  if(!list.length){
+  var full=drawThoughtEntries(d||drawLoad());
+  /* 主题下拉由数据生成，保留当前选择 */
+  var bs={}; full.forEach(function(e){ if(e.bucket) bs[e.bucket]=1; });
+  var sel=document.getElementById("dtbkBucket");
+  if(sel){
+    var cur=sel.value||"all";
+    sel.innerHTML='<option value="all">全部主题</option>'+Object.keys(bs).sort().map(function(b){
+      return '<option value="'+esc(b)+'">'+esc(b)+'</option>';
+    }).join("");
+    sel.value=(cur==="all"||bs[cur])?cur:"all";
+  }
+  var st=document.getElementById("dtbkStatus"), sv=st?st.value:"all";
+  var so=document.getElementById("dtbkSort"), ov=so?so.value:"new";
+  var tip=document.getElementById("drawThoughtBookTip");
+  if(tip) tip.textContent="共 "+full.length+" 条 · 已进灵感 "+full.filter(function(e){return !!e.inspired;}).length+" 条";
+  if(!full.length){
     box.innerHTML='<div class="dtbk-empty"><div class="dtbk-empty-art">💭</div><div class="dtbk-empty-title">还没有写下想法</div><div class="dtbk-empty-sub">抽一张卡，看完对照后顺手写一笔就好</div></div>';
-    return;
+    drawThoughtBatchRefresh(); return;
+  }
+  var list=full.filter(function(e){
+    if(sv==="inspired" && !e.inspired) return false;
+    if(sv==="plain" && e.inspired) return false;
+    if(sel && sel.value!=="all" && e.bucket!==sel.value) return false;
+    return true;
+  });
+  if(ov==="old") list=list.slice().reverse();
+  if(!list.length){
+    box.innerHTML='<div class="dtbk-empty"><div class="dtbk-empty-art">🔎</div><div class="dtbk-empty-title">这个筛选下没有想法</div><div class="dtbk-empty-sub">换个主题或状态看看</div><button class="dase-btn" onclick="drawThoughtClearFilter()">清除筛选</button></div>';
+    drawThoughtBatchRefresh(); return;
   }
   box.innerHTML=list.map(function(e){
     var q=esc(e.id).replace(/'/g,"\\'");
     var short=String(e.note).length>160 ? String(e.note).slice(0,160)+"…" : e.note;
     short=esc(short).replace(/\n/g,"<br>");
+    var aiHTML=e.aiFollow
+      ? '<div class="dtbk-ai" style="display:"><div class="dtbk-ai-label">🤖 AI 追问 · '+esc(e.aiFollowAt)+'</div><div class="dtbk-ai-text">'+esc(e.aiFollow).replace(/\n/g,"<br>")+'</div></div>'
+      : '<div class="dtbk-ai" style="display:none"></div>';
     return '<div class="dtbk-item">'
-      + '<div class="dtbk-top"><span class="dtbk-title">📄 '+esc(e.title)+'</span><span class="dtbk-bucket">'+esc(e.bucket)+'</span></div>'
+      + '<div class="dtbk-top">'
+      + (e.inspired ? '<span class="dtbk-check-done" title="已进灵感">✨</span>' : '<input type="checkbox" class="dtbk-cb" value="'+esc(e.id)+'" onchange="drawThoughtBatchRefresh()" title="勾选后可批量存灵感">')
+      + '<span class="dtbk-title">📄 '+esc(e.title)+'</span><span class="dtbk-bucket">'+esc(e.bucket)+'</span></div>'
       + '<div class="dtbk-note">'+short+'</div>'
+      + aiHTML
       + '<div class="dtbk-ops"><button class="dtbk-btn" onclick="drawEditThought(\''+q+'\')">✏️ 编辑</button>'
       + '<button class="dtbk-btn" onclick="drawThoughtRead(\''+q+'\')">📖 看原文</button>'
       + '<button class="dtbk-btn" onclick="drawThoughtRevisit(\''+q+'\')">🔄 重新回顾</button>'
+      + '<button class="dtbk-btn" onclick="drawThoughtAI(\''+q+'\',this)">'+(e.aiFollow?'🔄 再问一次':'🤔 AI 追问')+'</button>'
       + (e.inspired
           ? '<button class="dtbk-btn dtbk-btn-done" disabled>✨ 已进灵感</button>'
           : '<button class="dtbk-btn" onclick="drawThoughtToInspire(\''+q+'\')">✨ 存灵感</button>')
@@ -8254,6 +8358,7 @@ function drawRenderThoughtBook(d){
       + '<div class="dtbk-date">'+esc(e.noteAt)+(e.inspired?' · ✨已进灵感':'')+'</div>'
       + '</div>';
   }).join("");
+  drawThoughtBatchRefresh();
 }
 function drawScrollToThoughtBook(){
   var c=document.getElementById("drawThoughtBookCard");
@@ -8281,7 +8386,7 @@ function drawEditThought(id){
 function drawDelThought(id){
   if(!confirm("删掉这条想法？卡片本身和回想会保留。")) return;
   var d=drawLoad(), c=(d.cards||{})[id]; if(!c) return;
-  delete c.note; delete c.noteAt; delete c.inspired;
+  delete c.note; delete c.noteAt; delete c.inspired; delete c.aiFollow; delete c.aiFollowAt;
   (d.history||[]).forEach(function(x){ if((x.noteId||x.id)===id) x.noted=false; });
   drawSave(d); drawRenderAll();
   if(DRAW_CUR && DRAW_CUR.note && DRAW_CUR.note.id===id) drawSetThoughtBox(false);
