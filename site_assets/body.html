@@ -1347,7 +1347,7 @@
               <div class="draw-info-strip">
                 <span>这一轮 <b id="drawCycleNum">1/6</b> <b class="dis-dots" id="drawCycleDots">●●○○○○</b></span>
                 <span>卡池 <b id="drawPoolCount2">0</b> 篇</span>
-                <span>我的想法 <b id="drawThoughtCount">0</b> 条</span>
+                <a class="dis-link" onclick="drawScrollToThoughtBook()" title="查看我写下的所有想法">我的想法 <b id="drawThoughtCount">0</b> 条 →</a>
               </div>
             </div>
 
@@ -1394,6 +1394,11 @@
                 </div>
               </div>
               <div class="draw-reader-body" id="drawReaderBody"></div>
+            </div>
+
+            <div class="card draw-thoughtbook-card" id="drawThoughtBookCard">
+              <div class="card-head">💭 我的想法本 <small id="drawThoughtBookTip">对每篇资料写下的看法、延伸与指导</small></div>
+              <div class="dtbk-list" id="drawThoughtBook"></div>
             </div>
 
             <div class="two-col">

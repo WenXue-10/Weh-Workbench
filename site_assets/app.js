@@ -7821,6 +7821,7 @@ function drawRenderAll(){
   var sel=document.getElementById("drawStyle"); if(sel) sel.value=d.style||"口语";
   drawRenderBuckets();
   drawRenderAlbum();
+  drawRenderThoughtBook(d);
   drawRenderBadges();
 }
 
@@ -7946,6 +7947,7 @@ function drawPresent(gen, note, revisit, badgeTip){
   var card = document.getElementById("drawCard"); if(card){ card.innerHTML = ""; card.style.display="none"; }
   var rc = document.getElementById("drawRecallPanel"); if(rc) rc.style.display="";
   var rt = document.getElementById("drawRecallText"); if(rt){ rt.value=""; }
+  drawSetThoughtBox(false);
   var gb = document.getElementById("drawGenBtn"); if(gb) gb.textContent = gen ? "🔄 重新生成" : "✨ AI 生成引导卡";
   var sb = document.getElementById("drawShowBtn"); if(sb) sb.style.display = gen ? "" : "none";
   var tip = document.getElementById("drawTip");
@@ -7971,6 +7973,7 @@ function drawRecallCommit(force){
     card.style.display="";
   }
   var rc = document.getElementById("drawRecallPanel"); if(rc) rc.style.display="none";
+  drawSetThoughtBox(true, (d.cards[pend.note.id]||{}).note||"");
   var tip = document.getElementById("drawTip"); if(tip) tip.textContent = pend.gen ? "✅ 先想过了，再对照下面 AI 的回炉" : "📜 原文在下面，可点「看原文节选」自己回炉";
   return true;
 }
@@ -8041,6 +8044,7 @@ function drawRate(level){
       card.innerHTML=drawRecallHTML(mine)+drawDueHTML(pend.note)+(pend.gen ? drawCardHTML(pend.gen, pend.note) : drawPlaceholder(pend.note));
       card.style.display="";
     }
+    drawSetThoughtBox(true, c.note||"");
   }
 }
 function drawDigest(){ drawRate(3); }   // 兼容旧入口
@@ -8093,6 +8097,7 @@ function drawGenerate(){
       if(DRAW_CUR) DRAW_CUR.pending = {gen:d.cards[note.id].gen, note:note, revisit:DRAW_CUR.revisit};
       var card=document.getElementById("drawCard"); if(card){ card.innerHTML=""; card.style.display="none"; }
       var rc=document.getElementById("drawRecallPanel"); if(rc) rc.style.display="";
+      drawSetThoughtBox(false);
       if(tip) tip.textContent="✅ 生成完成，先写下回想再看对照";
       if(gb){ gb.disabled=false; gb.textContent="🔄 重新生成"; }
     })
@@ -8168,28 +8173,100 @@ function drawSaveThought(quiet){
   var tip=document.getElementById("drawTip"); if(tip && !quiet) tip.textContent="💭 想法已存到这张卡";
   return true;
 }
-function drawThoughtToInspire(){
+function drawThoughtToInspire(id){
+  /* 传 id：从想法本直接存任意一条；不传：存当前抽到的卡 */
+  if(id){
+    var d0=drawLoad(), c0=(d0.cards||{})[id];
+    if(!c0 || !String(c0.note||"").trim()){ toast("这条还没有想法"); return; }
+    var nt=null;
+    if(DRAW_POOL) (DRAW_POOL.buckets||[]).some(function(b){
+      var m=(b.notes||[]).find(function(n){return n.id===id;}); if(m){nt=m;return true;} return false;
+    });
+    var bucket0=c0.bucket||"回炉抽卡", title0=nt?nt.title:id;
+    pushThoughtToInspire(id, title0, bucket0, c0.note);
+    c0.inspired=drawToday(); drawSave(d0); drawRenderAll();
+    toast("已存进灵感库，可去灵感捕捉查看 / 挂 AI 延伸");
+    return;
+  }
   var cur=drawCurrentNote(); if(!cur) { toast("请先抽一张卡"); return; }
   if(!drawSaveThought(true)){ toast("先写点想法，再存进灵感库"); var ta=document.getElementById("drawThoughtText"); if(ta) ta.focus(); return; }
   var d=drawLoad(); var txt=(d.cards[cur.id]||{}).note||"";
+  pushThoughtToInspire(cur.id, cur.title, cur.bucket, txt);
+  d.cards[cur.id].inspired=drawToday(); drawSave(d); drawRenderAll();
+  toast("已存进灵感库，可去灵感捕捉查看 / 挂 AI 延伸");
+}
+/* 想法 → 灵感捕捉：统一记录结构 */
+function pushThoughtToInspire(id, title, bucket, txt){
   var ids=loadInspire();
   ids.records=ids.records||[];
   ids.records.push({
     id: Date.now(),
-    content: "【回炉抽卡·"+cur.bucket+"】"+cur.title+"\n\n"+txt,
+    content: "【回炉抽卡·"+bucket+"】"+title+"\n\n"+txt,
     date: drawToday(),
     time: nowTimeStr(),
     status: "pending",
     aiExtension: null,
     photoId: null,
     source: "回炉抽卡",
-    noteId: cur.id
+    noteId: id
   });
   saveInspire(ids);
   if(typeof renderInspire==="function") renderInspire();
-  toast("已存进灵感库，可去灵感捕捉查看 / 挂 AI 延伸");
 }
 
+
+/* ===== 想法本：所有写过想法的卡，统一回看 / 编辑 / 转灵感 ===== */
+function drawThoughtEntries(d){
+  var cards=(d&&d.cards)||{}, out=[];
+  for(var id in cards){
+    var c=cards[id];
+    if(!c || !String(c.note||"").trim()) continue;
+    var title=id;
+    if(DRAW_POOL) (DRAW_POOL.buckets||[]).some(function(b){
+      var m=(b.notes||[]).find(function(n){return n.id===id;}); if(m){title=m.title;return true;} return false;
+    });
+    out.push({id:id, title:title, bucket:c.bucket||"", note:c.note, noteAt:c.noteAt||c.at||"", inspired:c.inspired||""});
+  }
+  out.sort(function(a,b){ return String(b.noteAt||"").localeCompare(String(a.noteAt||"")); });
+  return out;
+}
+function drawRenderThoughtBook(d){
+  var box=document.getElementById("drawThoughtBook"); if(!box) return;
+  var list=drawThoughtEntries(d||drawLoad());
+  if(!list.length){
+    box.innerHTML='<div class="dtbk-empty"><div class="dtbk-empty-art">💭</div><div class="dtbk-empty-title">还没有写下想法</div><div class="dtbk-empty-sub">抽一张卡，看完对照后顺手写一笔就好</div></div>';
+    return;
+  }
+  box.innerHTML=list.map(function(e){
+    var q=esc(e.id).replace(/'/g,"\\'");
+    var short=String(e.note).length>160 ? String(e.note).slice(0,160)+"…" : e.note;
+    short=esc(short).replace(/\n/g,"<br>");
+    return '<div class="dtbk-item">'
+      + '<div class="dtbk-top"><span class="dtbk-title">📄 '+esc(e.title)+'</span><span class="dtbk-bucket">'+esc(e.bucket)+'</span></div>'
+      + '<div class="dtbk-note">'+short+'</div>'
+      + '<div class="dtbk-foot"><span class="dtbk-date">'+esc(e.noteAt)+(e.inspired?' · ✨已进灵感':'')+'</span>'
+      + '<span class="dtbk-ops"><a onclick="drawEditThought(\''+q+'\')">✏️ 编辑</a>'
+      + (e.inspired?'':'<a onclick="drawThoughtToInspire(\''+q+'\')">✨ 存灵感</a>')
+      + '<a onclick="drawDelThought(\''+q+'\')">🗑 删想法</a></span></div>'
+      + '</div>';
+  }).join("");
+}
+function drawScrollToThoughtBook(){
+  var c=document.getElementById("drawThoughtBookCard");
+  if(c) c.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function drawEditThought(id){
+  drawOpenCard(id);
+}
+function drawDelThought(id){
+  if(!confirm("删掉这条想法？卡片本身和回想会保留。")) return;
+  var d=drawLoad(), c=(d.cards||{})[id]; if(!c) return;
+  delete c.note; delete c.noteAt; delete c.inspired;
+  (d.history||[]).forEach(function(x){ if((x.noteId||x.id)===id) x.noted=false; });
+  drawSave(d); drawRenderAll();
+  if(DRAW_CUR && DRAW_CUR.note && DRAW_CUR.note.id===id) drawSetThoughtBox(false);
+  toast("已删掉这条想法");
+}
 function drawOpenCard(id){
   if(!DRAW_POOL) return;
   var d=drawLoad(); var meta=d.cards[id]; if(!meta) return;
@@ -8207,6 +8284,7 @@ function drawOpenCard(id){
   var raw=document.getElementById("drawRaw"); if(raw){ raw.style.display="none"; raw.textContent=note.excerpt; }
   var bt=document.getElementById("drawCardBucket"); if(bt) bt.textContent="🗂️ 卡册 · "+meta.bucket;
   var dd=document.getElementById("drawDelCardBtn"); if(dd) dd.style.display="";
+  drawSetThoughtBox(true, meta.note||"");
   box && box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function drawToggleManual(){
