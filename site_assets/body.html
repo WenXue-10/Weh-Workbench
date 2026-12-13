@@ -1338,7 +1338,6 @@
               <div class="draw-blind-wrap">
                 <button class="draw-blind-btn" onclick="drawBlindPick()">🎲 抽一张</button>
                 <a class="draw-manual-link" id="drawManualLink" onclick="drawToggleManual()">想自己挑主题？</a>
-                <a class="draw-reset-link draw-reset-top" onclick="drawResetAll()" title="清空全部抽卡数据（含云端），不可撤销">🧹 重置</a>
               </div>
               <div class="draw-manual-box" id="drawManualBox" style="display:none">
                 <div class="draw-manual-tip">想从哪个主题里抽？点一下就抽。</div>
@@ -1348,6 +1347,7 @@
                 <span>这一轮 <b id="drawCycleNum">1/6</b> <b class="dis-dots" id="drawCycleDots">●●○○○○</b></span>
                 <span>卡池 <b id="drawPoolCount2">0</b> 篇</span>
                 <a class="dis-link" onclick="drawScrollToThoughtBook()" title="查看我写下的所有想法">我的想法 <b id="drawThoughtCount">0</b> 条 →</a>
+                <a class="draw-reset-chip" onclick="drawResetAll()" title="清空全部抽卡数据（含云端），不可撤销">🧹 重置</a>
               </div>
             </div>
 

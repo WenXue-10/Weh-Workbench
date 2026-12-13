@@ -8244,16 +8244,36 @@ function drawRenderThoughtBook(d){
     return '<div class="dtbk-item">'
       + '<div class="dtbk-top"><span class="dtbk-title">📄 '+esc(e.title)+'</span><span class="dtbk-bucket">'+esc(e.bucket)+'</span></div>'
       + '<div class="dtbk-note">'+short+'</div>'
-      + '<div class="dtbk-foot"><span class="dtbk-date">'+esc(e.noteAt)+(e.inspired?' · ✨已进灵感':'')+'</span>'
-      + '<span class="dtbk-ops"><a onclick="drawEditThought(\''+q+'\')">✏️ 编辑</a>'
-      + (e.inspired?'':'<a onclick="drawThoughtToInspire(\''+q+'\')">✨ 存灵感</a>')
-      + '<a onclick="drawDelThought(\''+q+'\')">🗑 删想法</a></span></div>'
+      + '<div class="dtbk-ops"><button class="dtbk-btn" onclick="drawEditThought(\''+q+'\')">✏️ 编辑</button>'
+      + '<button class="dtbk-btn" onclick="drawThoughtRead(\''+q+'\')">📖 看原文</button>'
+      + '<button class="dtbk-btn" onclick="drawThoughtRevisit(\''+q+'\')">🔄 重新回顾</button>'
+      + (e.inspired
+          ? '<button class="dtbk-btn dtbk-btn-done" disabled>✨ 已进灵感</button>'
+          : '<button class="dtbk-btn" onclick="drawThoughtToInspire(\''+q+'\')">✨ 存灵感</button>')
+      + '<button class="dtbk-btn dtbk-btn-del" onclick="drawDelThought(\''+q+'\')">🗑 删想法</button></div>'
+      + '<div class="dtbk-date">'+esc(e.noteAt)+(e.inspired?' · ✨已进灵感':'')+'</div>'
       + '</div>';
   }).join("");
 }
 function drawScrollToThoughtBook(){
   var c=document.getElementById("drawThoughtBookCard");
   if(c) c.scrollIntoView({behavior:"smooth",block:"center"});
+}
+/* 想法本：看原文（按 id 还原 DRAW_CUR 再开阅读器） */
+function drawThoughtRead(id){
+  if(!DRAW_POOL) return;
+  var note=null;
+  (DRAW_POOL.buckets||[]).some(function(b){
+    var m=(b.notes||[]).find(function(n){return n.id===id;}); if(m){note=m;return true;} return false;
+  });
+  if(!note){ toast("这篇资料已不在卡池"); return; }
+  var meta=(drawLoad().cards||{})[id]||{};
+  DRAW_CUR={bucket:meta.bucket||"回炉抽卡", icon:"📖", note:note};
+  drawOpenReader();
+}
+/* 想法本：重新回顾（复用卡册打开流程，回到这张卡的回想+对照+想法） */
+function drawThoughtRevisit(id){
+  drawOpenCard(id);
 }
 function drawEditThought(id){
   drawOpenCard(id);
