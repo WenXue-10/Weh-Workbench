@@ -1351,9 +1351,17 @@
               <div class="stat-card p4"><div class="em">🏅</div><div class="lab">徽章</div><div class="num" id="drawBadges">0</div></div>
             </div>
 
-            <div class="card" style="margin-bottom:16px">
-              <div class="card-head">🎁 选一个主题包 <small>每周期六桶各一张，主题不重复；桶空自动重洗</small></div>
+            <div class="card draw-pick-zone" style="margin-bottom:16px">
+              <div class="card-head">🎲 回炉抽卡 <small>想起来才抽，抽到哪张看缘分</small></div>
+              <div class="draw-blind-wrap">
+                <button class="draw-blind-btn" onclick="drawBlindPick()">🎲 抽一张</button>
+                <a class="draw-manual-link" id="drawManualLink" onclick="drawToggleManual()">想自己挑主题？</a>
+              </div>
               <div class="draw-buckets" id="drawBuckets"></div>
+              <div class="draw-manual-box" id="drawManualBox" style="display:none">
+                <div class="draw-manual-tip">点一个主题包，从里面抽：</div>
+                <div class="draw-buckets" id="drawManualBuckets"></div>
+              </div>
             </div>
 
             <div class="card" id="drawCardBox" style="display:none">
@@ -1373,7 +1381,8 @@
                 <button class="btn-ghost" onclick="drawReveal()">📖 看全文</button>
                 <button class="btn-ghost" onclick="drawUndo()">↩️ 撤回这次</button>
                 <button class="btn-ghost" onclick="drawSwap()">🔁 换一张</button>
-                <button class="btn-ghost" onclick="drawNext()">🎲 再抽一张</button>
+                <button class="btn-ghost" onclick="drawBlindPick()">🎲 再抽一张</button>
+                <button class="btn-ghost" id="drawDelCardBtn" onclick="drawDeleteCard()" style="display:none">🗑 彻底删除这张卡</button>
                 <label class="draw-style-pick">🎨 <select id="drawStyle" onchange="drawSetStyle()"><option>口语</option><option>教练</option><option>严谨</option></select></label>
               </div>
               <div id="drawTip" class="draw-tip"></div>

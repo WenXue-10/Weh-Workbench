@@ -7806,6 +7806,7 @@ function drawRenderAll(){
   var bd = document.getElementById("drawBadges"); if(bd) bd.textContent = (d.badges||[]).length;
   var sel=document.getElementById("drawStyle"); if(sel) sel.value=d.style||"口语";
   drawRenderBuckets();
+  drawRenderBuckets(true);
   drawRenderAlbum();
   drawRenderBadges();
 }
@@ -7825,15 +7826,15 @@ function drawStreak(d){
   return n;
 }
 
-function drawRenderBuckets(){
-  var box = document.getElementById("drawBuckets"); if(!box || !DRAW_POOL) return;
+function drawRenderBuckets(manual){
+  var box = document.getElementById(manual ? "drawManualBuckets" : "drawBuckets"); if(!box || !DRAW_POOL) return;
   var d = drawLoad();
   box.innerHTML = (DRAW_POOL.buckets||[]).map(function(b, i){
     var usedN = (b.notes||[]).filter(function(n){ return d.used && d.used[n.id]; }).length;
     var dueN = (b.notes||[]).filter(function(n){ return drawIsDue(d, n); }).length;
     var total = (b.notes||[]).length;
     var left = Math.max(0, total - usedN) + dueN;
-    return '<div class="draw-bucket" onclick="drawPick(' + i + ')">'
+    return '<div class="draw-bucket"'+(manual ? ' onclick="drawPick(' + i + ')"' : '')+'>'
       + '<div class="db-ico">' + (b.icon||"🃏") + '</div>'
       + '<div class="db-name">' + esc(b.bucket) + '</div>'
       + '<div class="db-count">本周期剩 <b>' + left + '</b> / ' + total + (dueN ? ' · 🔁待重逢 '+dueN : '') + '</div>'
@@ -7842,7 +7843,7 @@ function drawRenderBuckets(){
   }).join("");
 }
 
-function drawPick(bi, excludeId){
+function drawPick(bi, excludeId, blind){
   if(!DRAW_POOL) return;
   var b = DRAW_POOL.buckets[bi]; if(!b || !(b.notes||[]).length) return;
   var d = drawLoad();
@@ -7855,7 +7856,18 @@ function drawPick(bi, excludeId){
     avail = b.notes.slice();
     reshuffled = true;
   }
-  var note = avail[Math.floor(Math.random()*avail.length)];
+  var pickPool = avail;
+  if(blind){                          // 后台暗中加权：久未见面的卡多一次机会，前台不显示
+    var weighted=[];
+    avail.forEach(function(n){
+      weighted.push(n);
+      var m=d.cards[n.id];
+      var last=m && (m.lastReviewAt || m.digestedAt);
+      if(last && drawDiffDays(last, drawToday())>=7) weighted.push(n);
+    });
+    pickPool=weighted;
+  }
+  var note = pickPool[Math.floor(Math.random()*pickPool.length)];
   var revisit = drawIsDue(d, note);
   var cardMeta = d.cards[note.id];
   var revisitInfo = null;
@@ -7892,6 +7904,7 @@ function drawPick(bi, excludeId){
 
   DRAW_CUR = {bucket:b.bucket, icon:b.icon, note:note, revisit:revisitInfo};
   var box = document.getElementById("drawCardBox"); if(box) box.style.display = "";
+  var delBtn = document.getElementById("drawDelCardBtn"); if(delBtn) delBtn.style.display="none";
   var bt = document.getElementById("drawCardBucket"); if(bt) bt.textContent = (b.icon||"") + " " + b.bucket + (reshuffled ? " · 本桶已抽完，重新洗牌续上" : "");
   var gen = d.cards[note.id].gen;
   var badgeTip = (gained.length ? "🎉 解锁徽章：" + gained.map(function(id){ var g=DRAW_BADGES.find(function(x){return x.id===id;}); return g?g.em+g.name:id; }).join("、") : "");
@@ -7902,7 +7915,7 @@ function drawPresent(gen, note, revisit, badgeTip){
   DRAW_CUR = DRAW_CUR || {};
   DRAW_CUR.pending = {gen: gen, note: note, revisit: revisit};
   var box = document.getElementById("drawCardBox"); if(box) box.style.display = "";
-  var bt = document.getElementById("drawCardBucket"); if(bt) bt.textContent = (DRAW_CUR.icon||"") + " " + (DRAW_CUR.bucket||"") + (revisit ? " · 🔁 第"+revisit.stage+"次重逢 · 上次消化 "+revisit.daysAgo+" 天前" : "");
+  var bt = document.getElementById("drawCardBucket"); if(bt) bt.textContent = (DRAW_CUR.icon||"") + " " + (DRAW_CUR.bucket||"") + (revisit ? " · 以前抽到过 · "+revisit.daysAgo+" 天前" : "");
   var raw = document.getElementById("drawRaw"); if(raw){ raw.style.display="none"; raw.textContent = note.excerpt; }
   var card = document.getElementById("drawCard"); if(card){ card.innerHTML = ""; card.style.display="none"; }
   var rc = document.getElementById("drawRecallPanel"); if(rc) rc.style.display="";
@@ -7910,7 +7923,7 @@ function drawPresent(gen, note, revisit, badgeTip){
   var gb = document.getElementById("drawGenBtn"); if(gb) gb.textContent = gen ? "🔄 重新生成" : "✨ AI 生成引导卡";
   var sb = document.getElementById("drawShowBtn"); if(sb) sb.style.display = gen ? "" : "none";
   var tip = document.getElementById("drawTip");
-  if(tip) tip.textContent = badgeTip || (revisit ? "🔁 这张 "+revisit.daysAgo+" 天前消化过，先自己想一遍，再看对照" : "✍️ 先写下你的回想，再看 AI 的回炉对照");
+  if(tip) tip.textContent = badgeTip || (revisit ? "🕰 这张 "+revisit.daysAgo+" 天前见过，先自己想一遍，再看对照" : "✍️ 先写下你的回想，再看 AI 的回炉对照");
   var sel=document.getElementById("drawStyle"); if(sel) sel.value=drawLoad().style||"口语";
   drawRenderAll();
   box && box.scrollIntoView({behavior:"smooth", block:"nearest"});
@@ -7941,9 +7954,9 @@ function drawRecallHTML(txt){
 function drawDueHTML(note){
   var meta=(drawLoad().cards||{})[note.id]||{};
   if(!meta.digested) return "";
-  var label={1:"没看懂",3:"有点模糊",7:"会了"}[meta.result]||"已消化";
-  var txt=meta.due ? ("📅 下次重逢："+esc(meta.due)+" · 第"+((meta.reviewStage||0)+1)+"/3 轮 · 当时评了「"+label+"」") : "🎓 三轮重逢完成，这张卡毕业了";
-  return '<div class="draw-due">'+txt+'</div>';
+  var last=meta.lastReviewAt || meta.digestedAt;
+  var days=last ? drawDiffDays(last, drawToday()) : 0;
+  return '<div class="draw-due">🕰 '+(days>0 ? ("上次见面是 "+days+" 天前") : "今天刚见过")+'</div>';
 }
 function drawPlaceholder(note){
   return '<div class="draw-placeholder"><div class="dp-emo">📜</div><div class="dp-title">' + esc(note.title) + '</div><div class="dp-desc">这张卡还没生成引导。点上面「✨ AI 生成引导卡」，把它回炉成四段式卡片 + 一道自测题。</div></div>';
@@ -7965,10 +7978,10 @@ function drawCardHTML(gen, note){
     + (q ? '<div class="draw-quiz"><div class="dq-q">❓ 自测题：'+esc(q)+'</div>'
         + '<button class="btn-ghost" onclick="drawShowAnswer()">👀 看参考</button>'
         + '<div class="dq-a" id="drawAnswer" style="display:none">'+esc(a)+'</div></div>' : '')
-    + '<div class="draw-rate"><span>这张算：</span>'
-    + '<button class="btn-ghost" onclick="drawRate(1)">😵 没看懂 · 1 天后再见</button>'
-    + '<button class="btn-ghost" onclick="drawRate(3)">🤔 有点模糊 · 3 天后</button>'
-    + '<button class="btn-primary" onclick="drawRate(7)">😌 会了 · 7 天后</button></div>';
+    + '<div class="draw-rate"><span>这张：</span>'
+    + '<button class="btn-ghost" onclick="drawRate(1)">😵 没看懂</button>'
+    + '<button class="btn-ghost" onclick="drawRate(3)">🤔 有点模糊</button>'
+    + '<button class="btn-primary" onclick="drawRate(7)">😌 会了</button></div>';
 }
 
 function drawSeg(label, text){
@@ -7992,7 +8005,7 @@ function drawRate(level){
   DRAW_UNDO=null;
   drawSave(d); drawRenderAll();
   var label={1:"没看懂",3:"有点模糊",7:"会了"}[level];
-  var tip=document.getElementById("drawTip"); if(tip) tip.textContent="✅ 已记下「"+label+"」，"+DRAW_FIRST_INTERVALS[level]+" 天后重逢";
+  var tip=document.getElementById("drawTip"); if(tip) tip.textContent="✅ 记下了「"+label+"」";
   var pend=DRAW_CUR.pending;
   if(pend){
     var rt=document.getElementById("drawRecallText");
@@ -8007,15 +8020,16 @@ function drawRate(level){
 function drawDigest(){ drawRate(3); }   // 兼容旧入口
 
 function drawReveal(){ drawOpenReader(); }
-function drawNext(){
+function drawBlindPick(){
   if(!DRAW_POOL || !DRAW_POOL.buckets) return;
-  // 随机挑一个主题包，优先本周期尚未抽过的桶
   var d=drawLoad();
   var buckets=DRAW_POOL.buckets;
+  // 优先本周期尚未抽过的桶，保持主题均衡；桶内由 drawPick 暗中加权
   var fresh=buckets.filter(function(b){ return (b.notes||[]).some(function(n){ return !d.used || !d.used[n.id]; }); });
   var pool=fresh.length?fresh:buckets;
-  drawPick(buckets.indexOf(pool[Math.floor(Math.random()*pool.length)]));
+  drawPick(buckets.indexOf(pool[Math.floor(Math.random()*pool.length)]), null, true);
 }
+function drawNext(){ drawBlindPick(); }   // 兼容旧入口
 
 function drawSetStyle(){
   var s=document.getElementById("drawStyle"); if(!s) return;
@@ -8076,7 +8090,8 @@ function drawRenderAlbum(){
     return '<div class="draw-album-item" onclick="drawOpenCard(\''+esc(nid).replace(/\'/g,"\\\'")+'\')">'
       + '<span class="dai-em">'+(x.digested?"✅":(x.revisit?"🔁":"📜"))+'</span>'
       + '<span class="dai-title">'+esc(x.title)+'</span>'
-      + '<span class="dai-meta">'+esc(x.bucket)+' · '+esc(x.at)+(x.revisit?" · 🔁"+x.revisit+"轮":"")+(gen?" · 已生成":"")+'</span></div>';
+      + '<span class="dai-meta">'+esc(x.bucket)+' · '+esc(x.at)+(gen?" · 已生成":"")+'</span>'
+      + '<span class="dai-del" title="删掉这条记录" onclick="event.stopPropagation();drawDelHistoryEntry('+(d.history||[]).indexOf(x)+')">✕</span></div>';
   }).join("");
 }
 
@@ -8096,7 +8111,35 @@ function drawOpenCard(id){
     : '<div class="draw-placeholder"><div class="dp-emo">📜</div><div class="dp-title">'+esc(note.title)+'</div><div class="dp-desc">这张卡未生成引导，可点「AI 生成引导卡」或看原文节选。</div></div>');
   var raw=document.getElementById("drawRaw"); if(raw){ raw.style.display="none"; raw.textContent=note.excerpt; }
   var bt=document.getElementById("drawCardBucket"); if(bt) bt.textContent="🗂️ 卡册 · "+meta.bucket;
+  var dd=document.getElementById("drawDelCardBtn"); if(dd) dd.style.display="";
   box && box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function drawToggleManual(){
+  var m=document.getElementById("drawManualBox"); if(!m) return;
+  var open=m.style.display==="none";
+  m.style.display=open?"":"none";
+  var l=document.getElementById("drawManualLink"); if(l) l.textContent=open?"收起主题选择":"想自己挑主题？";
+}
+function drawDelHistoryEntry(idx){
+  if(!(idx>=0)) return;
+  var d=drawLoad(); if(!d.history || !d.history[idx]) return;
+  d.history.splice(idx,1);
+  drawSave(d); drawRenderAll(); toast("已删掉这条记录");
+}
+function drawDeleteCard(){
+  if(!DRAW_CUR || !DRAW_CUR.note) return;
+  var id=DRAW_CUR.note.id, name=DRAW_CUR.note.title;
+  if(!confirm("彻底删除「"+name+"」？这张卡的所有记录、回想和引导都会清掉。")) return;
+  var d=drawLoad();
+  var had=!!(d.cards && d.cards[id] && d.cards[id].digested);
+  if(d.cards) delete d.cards[id];
+  if(d.used) delete d.used[id];
+  d.history=(d.history||[]).filter(function(x){ return (x.noteId||x.id)!==id; });
+  if(had && (d.digested||0)>0) d.digested=d.digested-1;
+  drawSave(d);
+  DRAW_UNDO=null; DRAW_CUR=null;
+  var box=document.getElementById("drawCardBox"); if(box) box.style.display="none";
+  drawRenderAll(); toast("已彻底删除这张卡");
 }
 function drawRenderBadges(){
   var box=document.getElementById("drawBadgeWall"); if(!box) return;
