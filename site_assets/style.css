@@ -2414,6 +2414,24 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 .rt-item:hover{ background:var(--pink-soft,#fce4f0); color:var(--pink-deep,#a33b78); }
 
 /* ===== 回炉抽卡（灵犀智库） ===== */
+.draw-pick-zone{padding:20px 24px}
+.draw-quote{font-size:19px;font-weight:800;line-height:1.5;color:var(--text);letter-spacing:.5px}
+.draw-quote-meta{font-size:11.5px;color:var(--muted);margin-top:6px}
+.draw-quote-meta b{color:var(--pink-deep)}
+.draw-info-strip{display:flex;gap:20px;flex-wrap:wrap;align-items:center;border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;font-size:11.5px;color:var(--muted)}
+.draw-info-strip b{color:var(--text);font-weight:800}
+.draw-info-strip .dis-dots{letter-spacing:2px;color:var(--pink-deep);font-size:11px}
+.das-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 16px;color:var(--muted)}
+.dase-art{font-size:34px;line-height:1;margin-bottom:10px;opacity:.75}
+.dase-title{font-size:13.5px;font-weight:700;color:var(--text)}
+.dase-sub{font-size:11.5px;margin-top:5px;opacity:.85}
+.dase-btn{margin-top:12px;border:1px solid var(--line);background:var(--card-bg);color:var(--pink-deep);font-family:inherit;font-size:12px;padding:7px 14px;border-radius:10px;cursor:pointer;transition:.18s}
+.dase-btn:hover{border-color:var(--pink-deep);transform:translateY(-1px)}
+.draw-thought-box{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px dashed var(--pink-deep);background:rgba(255,190,214,.08)}
+.dtb-head{font-size:13px;font-weight:800;color:var(--text);margin-bottom:8px}
+.dtb-head small{font-size:11px;color:var(--muted);font-weight:400;margin-left:6px}
+.dtb-input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--card-bg);color:var(--text);font-family:inherit;font-size:12.5px;line-height:1.6;resize:vertical}
+.dtb-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .draw-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;margin-bottom:18px;border-radius:22px;background:linear-gradient(135deg,var(--pink-soft),var(--lav-soft));border:1px solid var(--line);box-shadow:var(--shadow-sm)}
 .draw-hero-left{min-width:0}
 .draw-title{font-size:22px;font-weight:900;letter-spacing:.5px;background:linear-gradient(135deg,var(--pink-deep),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -2440,7 +2458,7 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 .draw-manual-box .db-count{font-size:11px;margin:0;color:var(--muted)}
 .draw-reset-row{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:4px}
 .draw-reset-link{font-size:12px;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
-.draw-reset-top{opacity:.62;text-decoration:none;border-bottom:1px dashed var(--line);padding-bottom:1px}
+.draw-reset-top{opacity:.62;text-decoration:none;border-bottom:1px dashed var(--line);padding-bottom:1px;margin-left:auto}
 .draw-reset-top:hover{opacity:1;color:var(--pink,#e88)}
 .draw-reset-link:hover{color:#d1495b}
 .draw-reset-row small{font-size:11px;color:var(--muted);opacity:.8}

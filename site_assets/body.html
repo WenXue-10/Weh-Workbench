@@ -1332,27 +1332,9 @@
 
           <!-- 回炉抽卡 -->
           <div class="baichuan-sub" id="baichuan-sub-draw" style="display:none">
-            <div class="draw-hero">
-              <div class="draw-hero-left">
-                <div class="draw-title">🃏 回炉抽卡</div>
-                <div class="draw-sub">从知识库旧笔记里抽一张，AI 现场帮你回炉 —— 想起来才抽，不为凑数天天生成</div>
-              </div>
-              <div class="draw-hero-right">
-                <div class="draw-lv"><span id="drawLevel">Lv.1</span> <span id="drawTitle">见习回炉师</span></div>
-                <div class="draw-xp-bar"><i id="drawXpFill"></i></div>
-                <div class="draw-meta"><span id="drawXpTxt">0/100 XP</span> · 连续 <b id="drawStreak">0</b> 天 · 已抽 <b id="drawTotal">0</b> 张</div>
-              </div>
-            </div>
-
-            <div class="stat-grid">
-              <div class="stat-card p1"><div class="em">🎯</div><div class="lab">本周期</div><div class="num" id="drawCycleNum">1/6</div></div>
-              <div class="stat-card p2"><div class="em">📚</div><div class="lab">卡池</div><div class="num" id="drawPoolCount2">0</div></div>
-              <div class="stat-card p3"><div class="em">✅</div><div class="lab">已消化</div><div class="num" id="drawDigested">0</div></div>
-              <div class="stat-card p4"><div class="em">🏅</div><div class="lab">徽章</div><div class="num" id="drawBadges">0</div></div>
-            </div>
-
             <div class="card draw-pick-zone" style="margin-bottom:16px">
-              <div class="card-head">🎲 回炉抽卡 <small>想起来才抽，抽到哪张看缘分</small></div>
+              <div class="draw-quote" id="drawDailyQuote">「有些笔记，值得再遇见一次。」</div>
+              <div class="draw-quote-meta"><span id="drawLevel">Lv.1</span> <span id="drawTitle">见习回炉师</span> · 已抽 <b id="drawTotal">0</b> 张 · 连续 <b id="drawStreak">0</b> 天</div>
               <div class="draw-blind-wrap">
                 <button class="draw-blind-btn" onclick="drawBlindPick()">🎲 抽一张</button>
                 <a class="draw-manual-link" id="drawManualLink" onclick="drawToggleManual()">想自己挑主题？</a>
@@ -1361,6 +1343,11 @@
               <div class="draw-manual-box" id="drawManualBox" style="display:none">
                 <div class="draw-manual-tip">想从哪个主题里抽？点一下就抽。</div>
                 <div class="draw-buckets" id="drawManualBuckets"></div>
+              </div>
+              <div class="draw-info-strip">
+                <span>这一轮 <b id="drawCycleNum">1/6</b> <b class="dis-dots" id="drawCycleDots">●●○○○○</b></span>
+                <span>卡池 <b id="drawPoolCount2">0</b> 篇</span>
+                <span>我的想法 <b id="drawThoughtCount">0</b> 条</span>
               </div>
             </div>
 
@@ -1384,6 +1371,14 @@
                 <button class="btn-ghost" onclick="drawBlindPick()">🎲 再抽一张</button>
                 <button class="btn-ghost" id="drawDelCardBtn" onclick="drawDeleteCard()" style="display:none">🗑 彻底删除这张卡</button>
                 <label class="draw-style-pick">🎨 <select id="drawStyle" onchange="drawSetStyle()"><option>口语</option><option>教练</option><option>严谨</option></select></label>
+              </div>
+              <div class="draw-thought-box" id="drawThoughtBox" style="display:none">
+                <div class="dtb-head">💭 我的想法 <small>看法、延伸、对你的指导、疑问……什么都行</small></div>
+                <textarea id="drawThoughtText" class="dtb-input" rows="3" placeholder="这篇笔记让你想到什么？能用在什么地方？"></textarea>
+                <div class="dtb-actions">
+                  <button class="btn-primary" onclick="drawSaveThought()">💾 存到这张卡</button>
+                  <button class="btn-ghost" onclick="drawThoughtToInspire()">✨ 存进灵感库</button>
+                </div>
               </div>
               <div id="drawTip" class="draw-tip"></div>
               <div id="drawRaw" class="draw-raw" style="display:none"></div>
@@ -1410,6 +1405,7 @@
                     <option value="all">全部</option>
                     <option value="digested">✅ 已消化</option>
                     <option value="revisit">🔁 重逢过的</option>
+                    <option value="noted">💭 有想法的</option>
                   </select>
                 </div>
                 <div class="draw-album" id="drawAlbum"></div>
