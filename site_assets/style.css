@@ -2430,10 +2430,14 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 .draw-blind-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px var(--grad-shadow)}
 .draw-manual-link{font-size:12px;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .draw-manual-link:hover{color:var(--pink-deep)}
-.draw-manual-box{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.draw-manual-box{margin-top:10px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line);background:rgba(255,255,255,.35)}
 .draw-manual-tip{font-size:12px;color:var(--muted);margin-bottom:10px}
-.draw-manual-box .draw-bucket{cursor:pointer}
-.draw-manual-box .draw-bucket:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--pink-deep)}
+.draw-manual-box .draw-buckets{display:flex;flex-wrap:wrap;gap:8px}
+.draw-manual-box .draw-bucket{display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px}
+.draw-manual-box .draw-bucket:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:var(--pink-deep)}
+.draw-manual-box .db-ico{font-size:17px;margin:0}
+.draw-manual-box .db-name{font-size:13px}
+.draw-manual-box .db-count{font-size:11px;margin:0;color:var(--muted)}
 .draw-reset-row{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:4px}
 .draw-reset-link{font-size:12px;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
 .draw-reset-top{opacity:.62;text-decoration:none;border-bottom:1px dashed var(--line);padding-bottom:1px}

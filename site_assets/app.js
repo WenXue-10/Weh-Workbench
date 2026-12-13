@@ -7807,7 +7807,6 @@ function drawRenderAll(){
   var bd = document.getElementById("drawBadges"); if(bd) bd.textContent = (d.badges||[]).length;
   var sel=document.getElementById("drawStyle"); if(sel) sel.value=d.style||"口语";
   drawRenderBuckets();
-  drawRenderBuckets(true);
   drawRenderAlbum();
   drawRenderBadges();
 }
@@ -7827,19 +7826,18 @@ function drawStreak(d){
   return n;
 }
 
-function drawRenderBuckets(manual){
-  var box = document.getElementById(manual ? "drawManualBuckets" : "drawBuckets"); if(!box || !DRAW_POOL) return;
+function drawRenderBuckets(){
+  var box = document.getElementById("drawManualBuckets"); if(!box || !DRAW_POOL) return;
   var d = drawLoad();
   box.innerHTML = (DRAW_POOL.buckets||[]).map(function(b, i){
     var usedN = (b.notes||[]).filter(function(n){ return d.used && d.used[n.id]; }).length;
     var dueN = (b.notes||[]).filter(function(n){ return drawIsDue(d, n); }).length;
     var total = (b.notes||[]).length;
     var left = Math.max(0, total - usedN) + dueN;
-    return '<div class="draw-bucket"'+(manual ? ' onclick="drawPick(' + i + ')"' : '')+'>'
+    return '<div class="draw-bucket" onclick="drawPick(' + i + ')">'
       + '<div class="db-ico">' + (b.icon||"🃏") + '</div>'
       + '<div class="db-name">' + esc(b.bucket) + '</div>'
-      + '<div class="db-count">本周期剩 <b>' + left + '</b> / ' + total + (dueN ? ' · 🔁待重逢 '+dueN : '') + '</div>'
-      + '<div class="db-bar"><i style="width:' + (total ? Math.round(usedN/total*100) : 0) + '%"></i></div>'
+      + '<div class="db-count">可抽 <b>' + left + '</b> 张</div>'
       + '</div>';
   }).join("");
 }
@@ -7902,6 +7900,7 @@ function drawPick(bi, excludeId, blind){
   if(d.history.length && new Set(d.history.map(function(x){return x.bucket;})).size>=6) grant("allbuckets");
   if(d.total>=50) grant("total50");
   drawSave(d);
+  drawCloseManual();
 
   DRAW_CUR = {bucket:b.bucket, icon:b.icon, note:note, revisit:revisitInfo};
   var box = document.getElementById("drawCardBox"); if(box) box.style.display = "";
@@ -8132,6 +8131,10 @@ function drawToggleManual(){
   var open=m.style.display==="none";
   m.style.display=open?"":"none";
   var l=document.getElementById("drawManualLink"); if(l) l.textContent=open?"收起主题选择":"想自己挑主题？";
+}
+function drawCloseManual(){
+  var m=document.getElementById("drawManualBox"); if(m) m.style.display="none";
+  var l=document.getElementById("drawManualLink"); if(l) l.textContent="想自己挑主题？";
 }
 function drawDelHistoryEntry(idx){
   if(!(idx>=0)) return;
