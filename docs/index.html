@@ -2424,6 +2424,24 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 .rt-item:hover{ background:var(--pink-soft,#fce4f0); color:var(--pink-deep,#a33b78); }
 
 /* ===== 回炉抽卡（灵犀智库） ===== */
+.draw-pick-zone{padding:20px 24px}
+.draw-quote{font-size:19px;font-weight:800;line-height:1.5;color:var(--text);letter-spacing:.5px}
+.draw-quote-meta{font-size:11.5px;color:var(--muted);margin-top:6px}
+.draw-quote-meta b{color:var(--pink-deep)}
+.draw-info-strip{display:flex;gap:20px;flex-wrap:wrap;align-items:center;border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;font-size:11.5px;color:var(--muted)}
+.draw-info-strip b{color:var(--text);font-weight:800}
+.draw-info-strip .dis-dots{letter-spacing:2px;color:var(--pink-deep);font-size:11px}
+.das-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 16px;color:var(--muted)}
+.dase-art{font-size:34px;line-height:1;margin-bottom:10px;opacity:.75}
+.dase-title{font-size:13.5px;font-weight:700;color:var(--text)}
+.dase-sub{font-size:11.5px;margin-top:5px;opacity:.85}
+.dase-btn{margin-top:12px;border:1px solid var(--line);background:var(--card-bg);color:var(--pink-deep);font-family:inherit;font-size:12px;padding:7px 14px;border-radius:10px;cursor:pointer;transition:.18s}
+.dase-btn:hover{border-color:var(--pink-deep);transform:translateY(-1px)}
+.draw-thought-box{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px dashed var(--pink-deep);background:rgba(255,190,214,.08)}
+.dtb-head{font-size:13px;font-weight:800;color:var(--text);margin-bottom:8px}
+.dtb-head small{font-size:11px;color:var(--muted);font-weight:400;margin-left:6px}
+.dtb-input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--card-bg);color:var(--text);font-family:inherit;font-size:12.5px;line-height:1.6;resize:vertical}
+.dtb-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .draw-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;margin-bottom:18px;border-radius:22px;background:linear-gradient(135deg,var(--pink-soft),var(--lav-soft));border:1px solid var(--line);box-shadow:var(--shadow-sm)}
 .draw-hero-left{min-width:0}
 .draw-title{font-size:22px;font-weight:900;letter-spacing:.5px;background:linear-gradient(135deg,var(--pink-deep),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -2450,7 +2468,7 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 .draw-manual-box .db-count{font-size:11px;margin:0;color:var(--muted)}
 .draw-reset-row{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:4px}
 .draw-reset-link{font-size:12px;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
-.draw-reset-top{opacity:.62;text-decoration:none;border-bottom:1px dashed var(--line);padding-bottom:1px}
+.draw-reset-top{opacity:.62;text-decoration:none;border-bottom:1px dashed var(--line);padding-bottom:1px;margin-left:auto}
 .draw-reset-top:hover{opacity:1;color:var(--pink,#e88)}
 .draw-reset-link:hover{color:#d1495b}
 .draw-reset-row small{font-size:11px;color:var(--muted);opacity:.8}
@@ -3881,27 +3899,9 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 
           <!-- 回炉抽卡 -->
           <div class="baichuan-sub" id="baichuan-sub-draw" style="display:none">
-            <div class="draw-hero">
-              <div class="draw-hero-left">
-                <div class="draw-title">🃏 回炉抽卡</div>
-                <div class="draw-sub">从知识库旧笔记里抽一张，AI 现场帮你回炉 —— 想起来才抽，不为凑数天天生成</div>
-              </div>
-              <div class="draw-hero-right">
-                <div class="draw-lv"><span id="drawLevel">Lv.1</span> <span id="drawTitle">见习回炉师</span></div>
-                <div class="draw-xp-bar"><i id="drawXpFill"></i></div>
-                <div class="draw-meta"><span id="drawXpTxt">0/100 XP</span> · 连续 <b id="drawStreak">0</b> 天 · 已抽 <b id="drawTotal">0</b> 张</div>
-              </div>
-            </div>
-
-            <div class="stat-grid">
-              <div class="stat-card p1"><div class="em">🎯</div><div class="lab">本周期</div><div class="num" id="drawCycleNum">1/6</div></div>
-              <div class="stat-card p2"><div class="em">📚</div><div class="lab">卡池</div><div class="num" id="drawPoolCount2">0</div></div>
-              <div class="stat-card p3"><div class="em">✅</div><div class="lab">已消化</div><div class="num" id="drawDigested">0</div></div>
-              <div class="stat-card p4"><div class="em">🏅</div><div class="lab">徽章</div><div class="num" id="drawBadges">0</div></div>
-            </div>
-
             <div class="card draw-pick-zone" style="margin-bottom:16px">
-              <div class="card-head">🎲 回炉抽卡 <small>想起来才抽，抽到哪张看缘分</small></div>
+              <div class="draw-quote" id="drawDailyQuote">「有些笔记，值得再遇见一次。」</div>
+              <div class="draw-quote-meta"><span id="drawLevel">Lv.1</span> <span id="drawTitle">见习回炉师</span> · 已抽 <b id="drawTotal">0</b> 张 · 连续 <b id="drawStreak">0</b> 天</div>
               <div class="draw-blind-wrap">
                 <button class="draw-blind-btn" onclick="drawBlindPick()">🎲 抽一张</button>
                 <a class="draw-manual-link" id="drawManualLink" onclick="drawToggleManual()">想自己挑主题？</a>
@@ -3910,6 +3910,11 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
               <div class="draw-manual-box" id="drawManualBox" style="display:none">
                 <div class="draw-manual-tip">想从哪个主题里抽？点一下就抽。</div>
                 <div class="draw-buckets" id="drawManualBuckets"></div>
+              </div>
+              <div class="draw-info-strip">
+                <span>这一轮 <b id="drawCycleNum">1/6</b> <b class="dis-dots" id="drawCycleDots">●●○○○○</b></span>
+                <span>卡池 <b id="drawPoolCount2">0</b> 篇</span>
+                <span>我的想法 <b id="drawThoughtCount">0</b> 条</span>
               </div>
             </div>
 
@@ -3933,6 +3938,14 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
                 <button class="btn-ghost" onclick="drawBlindPick()">🎲 再抽一张</button>
                 <button class="btn-ghost" id="drawDelCardBtn" onclick="drawDeleteCard()" style="display:none">🗑 彻底删除这张卡</button>
                 <label class="draw-style-pick">🎨 <select id="drawStyle" onchange="drawSetStyle()"><option>口语</option><option>教练</option><option>严谨</option></select></label>
+              </div>
+              <div class="draw-thought-box" id="drawThoughtBox" style="display:none">
+                <div class="dtb-head">💭 我的想法 <small>看法、延伸、对你的指导、疑问……什么都行</small></div>
+                <textarea id="drawThoughtText" class="dtb-input" rows="3" placeholder="这篇笔记让你想到什么？能用在什么地方？"></textarea>
+                <div class="dtb-actions">
+                  <button class="btn-primary" onclick="drawSaveThought()">💾 存到这张卡</button>
+                  <button class="btn-ghost" onclick="drawThoughtToInspire()">✨ 存进灵感库</button>
+                </div>
               </div>
               <div id="drawTip" class="draw-tip"></div>
               <div id="drawRaw" class="draw-raw" style="display:none"></div>
@@ -3959,6 +3972,7 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
                     <option value="all">全部</option>
                     <option value="digested">✅ 已消化</option>
                     <option value="revisit">🔁 重逢过的</option>
+                    <option value="noted">💭 有想法的</option>
                   </select>
                 </div>
                 <div class="draw-album" id="drawAlbum"></div>
@@ -7715,7 +7729,7 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 
 <script>
 window.SITE_DATA = {
- "updated": "2026-12-13 18:47",
+ "updated": "2026-12-13 19:18",
  "stats": {
   "jobs": 79,
   "rec": 0,
@@ -47324,6 +47338,16 @@ var DRAW_BADGES = [
   {id:"total50", em:"🏆", name:"回炉大师", desc:"累计抽卡 50 张"}
 ];
 var DRAW_TITLES = ["见习回炉师","回炉学徒","回炉工匠","回炉讲师","回炉大师","回炉宗师"];
+/* 每日一言：按日期取模轮换，让每次打开有一点点不同的温度 */
+var DRAW_QUOTES = [
+  "有些笔记，值得再遇见一次。",
+  "旧笔记里藏着当时的自己。",
+  "不用天天抽，想起来就抽一张。",
+  "知识不怕忘，怕的是再也不想起。",
+  "今天抽到的，也许正是现在需要的。",
+  "每一次重逢，都会多看懂一点。",
+  "写给未来的自己，也写给现在的你。"
+];
 
 function drawLoad(){
   try{
@@ -47358,6 +47382,7 @@ function drawUndo(){
   var rc=document.getElementById("drawRecallPanel"); if(rc) rc.style.display="none";
   var raw=document.getElementById("drawRaw"); if(raw){ raw.style.display="none"; raw.textContent=""; }
   var tip=document.getElementById("drawTip"); if(tip) tip.textContent="↩️ 已撤回这次抽取，计数与徽章一并还原";
+  drawSetThoughtBox(false);
   drawRenderAll();
 }
 function drawSwap(){
@@ -47463,19 +47488,34 @@ function drawRenderAll(){
   var lv = Math.min(DRAW_TITLES.length, Math.floor(xp/100)+1);
   var le = document.getElementById("drawLevel"); if(le) le.textContent = "Lv." + lv;
   var ti = document.getElementById("drawTitle"); if(ti) ti.textContent = DRAW_TITLES[lv-1];
-  var xf = document.getElementById("drawXpFill"); if(xf) xf.style.width = (xp%100) + "%";
-  var xt = document.getElementById("drawXpTxt"); if(xt) xt.textContent = (xp%100) + "/100 XP";
   var st = document.getElementById("drawStreak"); if(st) st.textContent = drawStreak(d);
   var tt = document.getElementById("drawTotal"); if(tt) tt.textContent = d.total;
   var cy = document.getElementById("drawCycleNum"); if(cy) cy.textContent = (d.cyclePicks||[]).length + "/6";
-  var dg = document.getElementById("drawDigested"); if(dg) dg.textContent = d.digested;
-  var bd = document.getElementById("drawBadges"); if(bd) bd.textContent = (d.badges||[]).length;
+  var dots = document.getElementById("drawCycleDots");
+  if(dots){ var cn=(d.cyclePicks||[]).length; dots.textContent="●".repeat(Math.min(6,cn))+"○".repeat(Math.max(0,6-cn)); }
+  var pc = document.getElementById("drawPoolCount2"); if(pc) pc.textContent = drawPoolLeft();
+  var tc = document.getElementById("drawThoughtCount"); if(tc) tc.textContent = drawThoughtCount(d);
+  var dq = document.getElementById("drawDailyQuote");
+  if(dq){ var seed=drawToday().split("-"); dq.textContent="「"+DRAW_QUOTES[(parseInt(seed[0],10)+parseInt(seed[1],10)+parseInt(seed[2],10))%DRAW_QUOTES.length]+"」"; }
   var sel=document.getElementById("drawStyle"); if(sel) sel.value=d.style||"口语";
   drawRenderBuckets();
   drawRenderAlbum();
   drawRenderBadges();
 }
 
+/* 卡池剩余：本周期未抽过的笔记数（与盲抽口径一致） */
+function drawPoolLeft(){
+  if(!DRAW_POOL || !DRAW_POOL.buckets) return 0;
+  var d=drawLoad(), n=0;
+  DRAW_POOL.buckets.forEach(function(b){ (b.notes||[]).forEach(function(x){ if(!d.used || !d.used[x.id]) n++; }); });
+  return n;
+}
+/* 我的想法条数：cards[id].note 非空 */
+function drawThoughtCount(d){
+  var n=0, cards=(d&&d.cards)||{};
+  for(var k in cards){ if(cards[k] && String(cards[k].note||"").trim()) n++; }
+  return n;
+}
 function drawStreak(d){
   var days = (d.days||[]).slice().sort();
   if(!days.length) return 0;
@@ -47751,10 +47791,17 @@ function drawRenderAlbum(){
   if(f!=="all"){
     if(f==="digested") h=h.filter(function(x){ return !!x.digested; });
     else if(f==="revisit") h=h.filter(function(x){ return !!x.revisit; });
+    else if(f==="noted") h=h.filter(function(x){ var m=(d.cards&&d.cards[x.noteId||x.id])||{}; return !!(m.note||x.noted); });
     else if(f.charAt(0)==="r"){ var lv=parseInt(f.slice(1),10); h=h.filter(function(x){ var m=(d.cards&&d.cards[x.noteId||x.id])||{}; return (x.result||m.result||0)===lv; }); }
     else h=h.filter(function(x){ return x.bucket===f; });
   }
-  if(!h.length){ box.innerHTML='<div class="das-empty">这个筛选下还没有记录</div>'; return; }
+  if(!h.length){
+    var allEmpty=!(drawLoad().history||[]).length;
+    box.innerHTML=allEmpty
+      ? '<div class="das-empty"><div class="dase-art">🃏</div><div class="dase-title">卡册还是空的</div><div class="dase-sub">去抽一张，开始你的第一张回炉卡</div><button class="dase-btn" onclick="drawBlindPick()">🎲 抽一张</button></div>'
+      : '<div class="das-empty"><div class="dase-art">🔎</div><div class="dase-title">这个筛选下还没有记录</div><div class="dase-sub">换个关键词，或看看全部</div><button class="dase-btn" onclick="drawClearAlbumFilter()">清除筛选</button></div>';
+    return;
+  }
   var RV={1:"😵 没看懂",3:"🤔 有点模糊",7:"😌 会了"};
   var shown=h.slice(0,DRAW_ALBUM_LIMIT);
   box.innerHTML=shown.map(function(x){
@@ -47771,6 +47818,56 @@ function drawRenderAlbum(){
     + (h.length>DRAW_ALBUM_LIMIT ? '<button class="btn-ghost draw-album-more" onclick="drawAlbumMore()">📄 加载更多（还有 '+(h.length-DRAW_ALBUM_LIMIT)+' 条）</button>' : '');
 }
 function drawAlbumMore(){ DRAW_ALBUM_LIMIT+=60; drawRenderAlbum(); }
+function drawClearAlbumFilter(){
+  var q=document.getElementById("drawAlbumSearch"); if(q) q.value="";
+  var f=document.getElementById("drawAlbumFilter"); if(f) f.value="all";
+  drawRenderAlbum();
+}
+/* ===== 想法回流：把我的想法存进卡片，并可一键流入灵感库 ===== */
+function drawCurrentNote(){
+  if(!DRAW_CUR || !DRAW_CUR.note) return null;
+  return {id:DRAW_CUR.note.id, title:DRAW_CUR.note.title, bucket:DRAW_CUR.bucket};
+}
+function drawSetThoughtBox(show, text){
+  var box=document.getElementById("drawThoughtBox"); if(!box) return;
+  box.style.display=show?"":"none";
+  if(show){ var ta=document.getElementById("drawThoughtText"); if(ta && text!==undefined) ta.value=text||""; }
+}
+function drawSaveThought(quiet){
+  var cur=drawCurrentNote(); if(!cur) return false;
+  var ta=document.getElementById("drawThoughtText");
+  var txt=ta?ta.value.trim():"";
+  if(!txt){ if(!quiet) toast("先写点什么再存吧"); return false; }
+  var d=drawLoad();
+  d.cards[cur.id]=d.cards[cur.id]||{bucket:cur.bucket, at:drawToday()};
+  d.cards[cur.id].note=txt;
+  d.cards[cur.id].noteAt=drawToday();
+  (d.history||[]).forEach(function(x){ if((x.noteId||x.id)===cur.id) x.noted=true; });
+  drawSave(d); drawRenderAll(); drawRenderAlbum();
+  var tip=document.getElementById("drawTip"); if(tip && !quiet) tip.textContent="💭 想法已存到这张卡";
+  return true;
+}
+function drawThoughtToInspire(){
+  var cur=drawCurrentNote(); if(!cur) { toast("请先抽一张卡"); return; }
+  if(!drawSaveThought(true)){ toast("先写点想法，再存进灵感库"); var ta=document.getElementById("drawThoughtText"); if(ta) ta.focus(); return; }
+  var d=drawLoad(); var txt=(d.cards[cur.id]||{}).note||"";
+  var ids=loadInspire();
+  ids.records=ids.records||[];
+  ids.records.push({
+    id: Date.now(),
+    content: "【回炉抽卡·"+cur.bucket+"】"+cur.title+"\n\n"+txt,
+    date: drawToday(),
+    time: nowTimeStr(),
+    status: "pending",
+    aiExtension: null,
+    photoId: null,
+    source: "回炉抽卡",
+    noteId: cur.id
+  });
+  saveInspire(ids);
+  if(typeof renderInspire==="function") renderInspire();
+  toast("已存进灵感库，可去灵感捕捉查看 / 挂 AI 延伸");
+}
 
 function drawOpenCard(id){
   if(!DRAW_POOL) return;
@@ -47820,6 +47917,7 @@ function drawDeleteCard(){
   drawSave(d);
   DRAW_UNDO=null; DRAW_CUR=null;
   var box=document.getElementById("drawCardBox"); if(box) box.style.display="none";
+  drawSetThoughtBox(false);
   drawRenderAll(); toast("已彻底删除这张卡");
 }
 function drawResetAll(){
