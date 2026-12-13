@@ -536,7 +536,7 @@ function renderBcKb(){
     total += cnt;
     if(k.name.indexOf("技能") >= 0) skill = cnt;
     if(k.name.indexOf("工具") >= 0) tool = cnt;
-    if(k.name.indexOf("灵感") >= 0) idea = cnt;
+    if(k.name.indexOf("04-灵感") >= 0) idea = cnt;
   });
   if(document.getElementById("bcKbCount")) document.getElementById("bcKbCount").textContent = total;
   if(document.getElementById("bcSkillCount")) document.getElementById("bcSkillCount").textContent = skill;
@@ -8095,11 +8095,12 @@ function drawRenderAlbum(){
   var shown=h.slice(0,DRAW_ALBUM_LIMIT);
   box.innerHTML=shown.map(function(x){
     var nid=x.noteId||x.id; var meta=(d.cards&&d.cards[nid])||{}; var gen=meta.gen;
-    var r=x.result||meta.result; var rTxt=r?(RV[r]||""):"";
+    var r=x.result||meta.result; var em=r?(RV[r]||""):"📜";
+    /* RV 存的是「😵 没看懂 / 🤔 有点模糊 / 😌 会了」，左侧只取前面的 emoji */
+    em = String(em).split(" ")[0];
     return '<div class="draw-album-item" onclick="drawOpenCard(\''+esc(nid).replace(/\'/g,"\\\'")+'\')">'
-      + '<span class="dai-em">'+(x.digested?"✅":(x.revisit?"🔁":"📜"))+'</span>'
+      + '<span class="dai-em">'+em+'</span>'
       + '<span class="dai-title">'+esc(x.title)+'</span>'
-      + (rTxt?'<span class="dai-rate">'+rTxt+'</span>':'')
       + '<span class="dai-meta">'+esc(x.bucket||"")+' · '+esc(x.at||"")+(gen?" · 已生成":"")+'</span>'
       + '<span class="dai-del" title="删掉这条记录" onclick="event.stopPropagation();drawDelHistoryEntry('+(d.history||[]).indexOf(x)+')">✕</span></div>';
   }).join("")

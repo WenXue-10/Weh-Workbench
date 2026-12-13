@@ -2436,6 +2436,8 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 .draw-manual-box .draw-bucket:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--pink-deep)}
 .draw-reset-row{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:4px}
 .draw-reset-link{font-size:12px;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+.draw-reset-top{opacity:.62;text-decoration:none;border-bottom:1px dashed var(--line);padding-bottom:1px}
+.draw-reset-top:hover{opacity:1;color:var(--pink,#e88)}
 .draw-reset-link:hover{color:#d1495b}
 .draw-reset-row small{font-size:11px;color:var(--muted);opacity:.8}
 .draw-buckets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
