@@ -7957,12 +7957,14 @@ function drawPresent(gen, note, revisit, badgeTip){
   box && box.scrollIntoView({behavior:"smooth", block:"nearest"});
 }
 function drawRecallCommit(force){
-  if(!DRAW_CUR || !DRAW_CUR.pending) return;
+  var d = drawLoad();
+  if(!DRAW_CUR || !DRAW_CUR.note){ toast("请先抽一张卡"); return; }
+  /* 卡册/想法本打开旧卡会覆盖 DRAW_CUR 且不带 pending：按当前卡现场重建，避免按钮静默失效 */
+  if(!DRAW_CUR.pending) DRAW_CUR.pending = {gen:(d.cards[DRAW_CUR.note.id]||{}).gen, note:DRAW_CUR.note, revisit:null};
   var pend = DRAW_CUR.pending;
   var rt = document.getElementById("drawRecallText");
   var txt = rt ? rt.value.trim() : "";
   if(!txt && !force){ var tip=document.getElementById("drawTip"); if(tip) tip.textContent="✍️ 哪怕写一句也行——先自己想，再看对照效果最好"; if(rt) rt.focus(); return; }
-  var d = drawLoad();
   if(!d.cards[pend.note.id]) d.cards[pend.note.id] = {bucket:DRAW_CUR.bucket, at:drawToday()};
   if(txt) d.cards[pend.note.id].myRecall = txt;
   DRAW_UNDO = null;
@@ -8373,7 +8375,7 @@ function drawThoughtRead(id){
   });
   if(!note){ toast("这篇资料已不在卡池"); return; }
   var meta=(drawLoad().cards||{})[id]||{};
-  DRAW_CUR={bucket:meta.bucket||"回炉抽卡", icon:"📖", note:note};
+  DRAW_CUR={bucket:meta.bucket||"回炉抽卡", icon:"📖", note:note, pending:{gen:meta.gen, note:note, revisit:null}};
   drawOpenReader();
 }
 /* 想法本：重新回顾（复用卡册打开流程，回到这张卡的回想+对照+想法） */
@@ -8401,7 +8403,7 @@ function drawOpenCard(id){
     if(note) break;
   }
   if(!note) return;
-  DRAW_CUR={bucket:meta.bucket, icon:"🃏", note:note};
+  DRAW_CUR={bucket:meta.bucket, icon:"🃏", note:note, pending:{gen:meta.gen, note:note, revisit:null}};
   var box=document.getElementById("drawCardBox"); if(box) box.style.display="";
   var card=document.getElementById("drawCard");
   if(card) card.innerHTML = drawRecallHTML(meta.myRecall) + drawDueHTML(note) + (meta.gen ? drawCardHTML(meta.gen,note)
