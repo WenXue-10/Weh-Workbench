@@ -7673,6 +7673,7 @@ var DRAW_INTERVALS = [7, 15];            // 重逢第 1/2 次之后的间隔
 var DRAW_FIRST_INTERVALS = {1:1, 3:3, 7:7}; // 首次评级：没看懂/有点模糊/会了
 var DRAW_UNDO = null;                   // 仅保留最近一次抽取的快照
 var DRAW_FULL = null;                   // pool_full.json 全文缓存
+var DRAW_ALBUM_LIMIT = 60;              // 卡册「加载更多」当前显示条数
 function drawAddDays(ds, n){ var d=new Date(ds+"T00:00:00"); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function drawDiffDays(a, b){ if(!a) return 0; return Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/86400000); }
 function drawIsDue(d, n){ var c=d.cards && d.cards[n.id]; return !!(c && c.digested && c.due && c.due <= drawToday()); }
@@ -7977,7 +7978,7 @@ function drawCardHTML(gen, note){
     + '</div>'
     + (q ? '<div class="draw-quiz"><div class="dq-q">❓ 自测题：'+esc(q)+'</div>'
         + '<button class="btn-ghost" onclick="drawShowAnswer()">👀 看参考</button>'
-        + '<div class="dq-a" id="drawAnswer" style="display:none">'+esc(a)+'</div></div>' : '')
+        + '<div class="dq-a" id="drawAnswer" style="display:none">'+drawMdToHtml(a)+'</div></div>' : '')
     + '<div class="draw-rate"><span>这张：</span>'
     + '<button class="btn-ghost" onclick="drawRate(1)">😵 没看懂</button>'
     + '<button class="btn-ghost" onclick="drawRate(3)">🤔 有点模糊</button>'
@@ -8053,7 +8054,7 @@ function drawGenerate(){
     +"2) relevance（跟我现在有什么关系）：放到当下还成不成立、哪些前提变了；不确定就说不确定；\n"
     +"3) action（我能怎么用）：一个具体到下周能做的动作；\n"
     +"4) caveat（有没有前提或坑）：原文的条件、边界、反例或容易照搬错的地方。\n"
-    +"再给 oneLine（30 字内大白话一句话版本）、quiz（开放自测题）、answer（参考要点）。\n"
+    +"再给 oneLine（30 字内大白话一句话版本）、quiz（开放自测题）、answer（参考答案：用 Markdown 无序列表分点展开，3~5 条，每条先给要点、再简短注明原文依据或推理理由，便于对照自己的回想）。\n"
     +"只输出 JSON，不要解释：{\"summary\":\"\",\"relevance\":\"\",\"action\":\"\",\"caveat\":\"\",\"oneLine\":\"\",\"quiz\":\"\",\"answer\":\"\"}";
   aiChat(c, [{role:"system",content:sys},{role:"user",content:user}], 90)
     .then(function(res){
@@ -8083,17 +8084,28 @@ function drawRenderAlbum(){
   var kw=(document.getElementById("drawAlbumSearch")||{}).value || "";
   var f=(document.getElementById("drawAlbumFilter")||{}).value || "all";
   if(kw) h=h.filter(function(x){ return (String(x.title||"")+String(x.noteId||x.id||"")+String(x.bucket||"")).indexOf(kw)>=0; });
-  if(f!=="all") h=h.filter(function(x){ return f==="digested" ? !!x.digested : (f==="revisit" ? !!x.revisit : x.bucket===f); });
-  if(!h.length){ box.innerHTML='<div class="draw-empty">没有符合条件的卡</div>'; return; }
-  box.innerHTML=h.slice(0,60).map(function(x){
-    var nid=x.noteId||x.id; var gen=d.cards[nid]&&d.cards[nid].gen;
+  if(f!=="all"){
+    if(f==="digested") h=h.filter(function(x){ return !!x.digested; });
+    else if(f==="revisit") h=h.filter(function(x){ return !!x.revisit; });
+    else if(f.charAt(0)==="r"){ var lv=parseInt(f.slice(1),10); h=h.filter(function(x){ var m=(d.cards&&d.cards[x.noteId||x.id])||{}; return (x.result||m.result||0)===lv; }); }
+    else h=h.filter(function(x){ return x.bucket===f; });
+  }
+  if(!h.length){ box.innerHTML='<div class="das-empty">这个筛选下还没有记录</div>'; return; }
+  var RV={1:"😵 没看懂",3:"🤔 有点模糊",7:"😌 会了"};
+  var shown=h.slice(0,DRAW_ALBUM_LIMIT);
+  box.innerHTML=shown.map(function(x){
+    var nid=x.noteId||x.id; var meta=(d.cards&&d.cards[nid])||{}; var gen=meta.gen;
+    var r=x.result||meta.result; var rTxt=r?(RV[r]||""):"";
     return '<div class="draw-album-item" onclick="drawOpenCard(\''+esc(nid).replace(/\'/g,"\\\'")+'\')">'
       + '<span class="dai-em">'+(x.digested?"✅":(x.revisit?"🔁":"📜"))+'</span>'
       + '<span class="dai-title">'+esc(x.title)+'</span>'
-      + '<span class="dai-meta">'+esc(x.bucket)+' · '+esc(x.at)+(gen?" · 已生成":"")+'</span>'
+      + (rTxt?'<span class="dai-rate">'+rTxt+'</span>':'')
+      + '<span class="dai-meta">'+esc(x.bucket||"")+' · '+esc(x.at||"")+(gen?" · 已生成":"")+'</span>'
       + '<span class="dai-del" title="删掉这条记录" onclick="event.stopPropagation();drawDelHistoryEntry('+(d.history||[]).indexOf(x)+')">✕</span></div>';
-  }).join("");
+  }).join("")
+    + (h.length>DRAW_ALBUM_LIMIT ? '<button class="btn-ghost draw-album-more" onclick="drawAlbumMore()">📄 加载更多（还有 '+(h.length-DRAW_ALBUM_LIMIT)+' 条）</button>' : '');
 }
+function drawAlbumMore(){ DRAW_ALBUM_LIMIT+=60; drawRenderAlbum(); }
 
 function drawOpenCard(id){
   if(!DRAW_POOL) return;
@@ -8140,6 +8152,23 @@ function drawDeleteCard(){
   DRAW_UNDO=null; DRAW_CUR=null;
   var box=document.getElementById("drawCardBox"); if(box) box.style.display="none";
   drawRenderAll(); toast("已彻底删除这张卡");
+}
+function drawResetAll(){
+  if(!confirm("重置全部抽卡数据？卡册记录、徽章、回想、引导与进度都会清空，并覆盖云端同步数据。此操作不可撤销。")) return;
+  var prev=drawLoad();
+  var empty={used:{},cycle:1,cyclePicks:[],total:0,digested:0,days:[],badges:[],history:[],cards:{},style:prev.style||"口语"};
+  /* cards/used 是键级并集(map)：仅写空对象删不掉云端旧键，用 null 墓碑让上传/下载都覆盖为空 */
+  Object.keys(prev.used||{}).forEach(function(k){ empty.used[k]=null; });
+  Object.keys(prev.cards||{}).forEach(function(k){ empty.cards[k]=null; });
+  localStorage.setItem(DRAW_KEY, JSON.stringify(empty));
+  DRAW_UNDO=null; DRAW_CUR=null; DRAW_ALBUM_LIMIT=60;
+  ["drawCardBox","drawRecallPanel","drawRaw","drawReader"].forEach(function(id){
+    var e=document.getElementById(id); if(e) e.style.display="none";
+  });
+  var del=document.getElementById("drawDelCardBtn"); if(del) del.style.display="none";
+  drawRenderAll();
+  markLocalChange();   /* 3 秒后自动上传：history 按基准判删、cards/used 被墓碑覆盖 */
+  toast("🧹 已重置抽卡数据");
 }
 function drawRenderBadges(){
   var box=document.getElementById("drawBadgeWall"); if(!box) return;

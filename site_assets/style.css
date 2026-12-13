@@ -2434,6 +2434,10 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 .draw-manual-tip{font-size:12px;color:var(--muted);margin-bottom:10px}
 .draw-manual-box .draw-bucket{cursor:pointer}
 .draw-manual-box .draw-bucket:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--pink-deep)}
+.draw-reset-row{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:4px}
+.draw-reset-link{font-size:12px;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+.draw-reset-link:hover{color:#d1495b}
+.draw-reset-row small{font-size:11px;color:var(--muted);opacity:.8}
 .draw-buckets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .draw-bucket{padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--card-bg);cursor:default;transition:.2s;backdrop-filter:blur(var(--blur-radius)) saturate(1.2);-webkit-backdrop-filter:blur(var(--blur-radius)) saturate(1.2)}
 .db-ico{font-size:26px;margin-bottom:6px}
@@ -2515,6 +2519,8 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 .dai-meta{font-size:11px;color:var(--muted);white-space:nowrap}
 .dai-del{flex:0 0 auto;width:20px;height:20px;line-height:18px;text-align:center;border-radius:8px;border:1px solid var(--line);font-size:12px;color:var(--muted);opacity:.6;transition:.15s}
 .dai-del:hover{opacity:1;color:var(--pink-deep);border-color:var(--pink-deep);background:var(--pink-soft)}
+.dai-rate{flex:0 0 auto;font-size:11px;padding:2px 7px;border-radius:8px;background:rgba(255,255,255,.7);border:1px solid var(--line);white-space:nowrap}
+.draw-album-more{flex:0 0 auto;width:100%;margin-top:4px;font-size:12px;padding:8px}
 .draw-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .draw-badge{text-align:center;padding:14px 8px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.4);opacity:.45;filter:grayscale(1)}
 .draw-badge.got{opacity:1;filter:none;background:linear-gradient(135deg,var(--pink-soft),rgba(255,255,255,.7));border-color:var(--pink-deep)}
