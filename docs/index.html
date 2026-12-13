@@ -2440,12 +2440,18 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 .draw-blind-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px var(--grad-shadow)}
 .draw-manual-link{font-size:12px;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .draw-manual-link:hover{color:var(--pink-deep)}
-.draw-manual-box{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.draw-manual-box{margin-top:10px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line);background:rgba(255,255,255,.35)}
 .draw-manual-tip{font-size:12px;color:var(--muted);margin-bottom:10px}
-.draw-manual-box .draw-bucket{cursor:pointer}
-.draw-manual-box .draw-bucket:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--pink-deep)}
+.draw-manual-box .draw-buckets{display:flex;flex-wrap:wrap;gap:8px}
+.draw-manual-box .draw-bucket{display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px}
+.draw-manual-box .draw-bucket:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:var(--pink-deep)}
+.draw-manual-box .db-ico{font-size:17px;margin:0}
+.draw-manual-box .db-name{font-size:13px}
+.draw-manual-box .db-count{font-size:11px;margin:0;color:var(--muted)}
 .draw-reset-row{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:4px}
 .draw-reset-link{font-size:12px;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+.draw-reset-top{opacity:.62;text-decoration:none;border-bottom:1px dashed var(--line);padding-bottom:1px}
+.draw-reset-top:hover{opacity:1;color:var(--pink,#e88)}
 .draw-reset-link:hover{color:#d1495b}
 .draw-reset-row small{font-size:11px;color:var(--muted);opacity:.8}
 .draw-buckets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -3763,7 +3769,7 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 
               <div class="stat-card p3"><div class="em">🔧</div><div class="lab">工具方法</div><div class="num" id="bcToolCount">0</div></div>
 
-              <div class="stat-card p4"><div class="em">💡</div><div class="lab">灵感碎片</div><div class="num" id="bcIdeaCount">0</div></div>
+              <div class="stat-card p4"><div class="em">💡</div><div class="lab">灵感提炼</div><div class="num" id="bcIdeaCount">0</div></div>
 
             </div>
 
@@ -3899,12 +3905,11 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
               <div class="draw-blind-wrap">
                 <button class="draw-blind-btn" onclick="drawBlindPick()">🎲 抽一张</button>
                 <a class="draw-manual-link" id="drawManualLink" onclick="drawToggleManual()">想自己挑主题？</a>
+                <a class="draw-reset-link draw-reset-top" onclick="drawResetAll()" title="清空全部抽卡数据（含云端），不可撤销">🧹 重置</a>
               </div>
-              <div class="draw-buckets" id="drawBuckets"></div>
               <div class="draw-manual-box" id="drawManualBox" style="display:none">
-                <div class="draw-manual-tip">点一个主题包，从里面抽：</div>
+                <div class="draw-manual-tip">想从哪个主题里抽？点一下就抽。</div>
                 <div class="draw-buckets" id="drawManualBuckets"></div>
-                <div class="draw-reset-row"><a class="draw-reset-link" onclick="drawResetAll()">🧹 重置抽卡数据</a><small>清空全部记录、徽章与回想（含云端）</small></div>
               </div>
             </div>
 
@@ -3954,9 +3959,6 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
                     <option value="all">全部</option>
                     <option value="digested">✅ 已消化</option>
                     <option value="revisit">🔁 重逢过的</option>
-                    <option value="r1">😵 没看懂</option>
-                    <option value="r3">🤔 有点模糊</option>
-                    <option value="r7">😌 会了</option>
                   </select>
                 </div>
                 <div class="draw-album" id="drawAlbum"></div>
@@ -7713,7 +7715,7 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 
 <script>
 window.SITE_DATA = {
- "updated": "2026-12-13 17:32",
+ "updated": "2026-12-13 18:27",
  "stats": {
   "jobs": 79,
   "rec": 0,
@@ -36046,13 +36048,47 @@ window.SITE_DATA = {
   },
   {
    "icon": "💡",
-   "name": "04-灵感碎片",
-   "desc": "碎片化灵感与想法记录",
+   "name": "04-灵感提炼",
+   "desc": "提炼后的灵感与洞见记录",
    "cls": "",
    "groups": [
     {
      "title": "",
-     "notes": []
+     "notes": [
+      {
+       "title": "AI知识库与RAG观点汇总_2026-09-29",
+       "icon": "📄",
+       "html": "<h1>AI知识库与RAG观点汇总</h1>\n<blockquote>\n<p>本篇由「知识库问答对话」调用层综合库内 6 篇相关笔记而成，属 B 类分析笔记。\n引用处标注 <code>笔记名</code> + 路径；<code>&gt; 💭 补充（知识库问答对话）：</code> 为本对话调用层的补正，与六篇原文区分。</p>\n</blockquote>\n<h2>⚡ 速读</h2>\n<p>库内关于 AI 知识库 / RAG 的观点可归为 5 条主线：① 知识库是「给 AI 用」的，人只负责查看；② RAG＝检索增强生成，「已死」是伪命题，坑在多检索优化；③ LLM Wiki 把计算前置到录入时，与 RAG 互补而非取代；④ 自进化＝获取 → 摄入 → 调用 → 体检四环节闭环；⑤ 落地靠 PARA + AGENTS.md「宪法」。Weh-Brain 本身即这些观点的落地样本。文末标出两处库内张力，含一处需校准的旧反思（\"判断/底线区空白\"实为误判）。</p>\n<h2>一、结论先行：5 条主线</h2>\n<ol>\n<li><strong>知识库是「给 AI 用」的，Obsidian 只是视图</strong>——AI 建、存、纠错，人别当\"路由器\"。</li>\n<li><strong>RAG＝检索增强生成，\"已死\"是伪命题</strong>——上下文变长不等于不需要 RAG，坑在分片 / 混合检索 / rerank 等精细化优化。</li>\n<li><strong>LLM Wiki 与 RAG 互补</strong>——前者把计算前置到录入时，后者在提问时临时检索，按资料类型混用而非取代。</li>\n<li><strong>自进化靠四环节闭环</strong>——获取素材 → 摄入信息 → 调用知识 → 知识库体检。</li>\n<li><strong>落地结构 = PARA + AGENTS.md「宪法」</strong>——目录本质是告诉 AI\"什么是你的、什么是外借的、什么待处理\"。</li>\n</ol>\n<blockquote>\n<p>💭 补充（知识库问答对话）：你的 Weh-Brain 本身就是这 5 条主线的落地样本——<code>weh-brain-inbox</code> 入库即结构化提炼（速读/反思/行动项 + frontmatter + 双链），已带 LLM Wiki 式前置归纳；<code>weh_weekly_stats.py</code> + <code>weh_build_index.py</code> 把\"可被算出的事\"下沉为脚本输出，未上向量库是合理取舍。</p>\n</blockquote>\n<h2>二、各主题观点（标注来源）</h2>\n<h3>2.1 知识库的本质：第二大脑还是货柜</h3>\n<ul>\n<li><strong>核心一句</strong>：知识库是给 AI 用的，人只负责一件事——查看；让 AI 建、存、纠错，人不当\"路由器\"。〔知识库真的是第二大脑吗_2026-09-26｜<code>03-Resources/02-AI科技</code>〕</li>\n<li><strong>照人脑四区建，而非文件夹归档</strong>：存 / 取 / 判断 / 改。最值钱的是「判断力」而非流水账；错了要入档、改了要留痕——\"一个错误判断往往比十个正确答案更值钱\"。〔同上〕</li>\n<li><strong>三种\"第二大脑\"方向都只解决\"记得住\"</strong>：Karpathy LLM Wiki / gBrain / Sutton OAK+，都没解决\"你怎么想\"（判断/底线/踩坑）。〔同上〕</li>\n<li><strong>Obsidian 是查看的屏幕，AI 才是操作主体</strong>：把各目录用途告诉 AI，它自动去对应目录找文件。〔AI+知识库工作台搭建方法_2026-09-06｜<code>06-Wiki</code>〕</li>\n<li><strong>知识不是用来存的，是用来查自己的</strong>。〔同上，引姜胡说〕</li>\n</ul>\n<blockquote>\n<p>💭 补充（知识库问答对话）：你的库用刻意设计的 00/01/02/03/05/06/99 多级目录（PARA 扩展），<code>AI+知识库工作台搭建方法</code> 也明确说\"这不同于作者批判的混乱文件夹\"——所以\"照文件夹思路建\"这条批判对你<strong>不成立</strong>，你的目录是领域分类而非堆货柜。</p>\n</blockquote>\n<h3>2.2 RAG 是什么，以及「RAG 已死」之争</h3>\n<ul>\n<li><strong>定义</strong>：RAG＝检索增强生成，\"先检索，再生成\"，给模型配一个\"会查资料的外挂大脑\"，不是让模型变聪明。〔AI知识库别乱搭RAG向量库实战讲透_2026-08-30｜<code>05-Skills/百川智库/03-工具方法/01-软件工具</code>〕〔RAG已死_8分钟讲透RAG_原理GraphRAG争议回应_2026-09-10｜<code>03-Resources/02-AI科技</code>〕</li>\n<li><strong>\"RAG 已死\"不成立</strong>：上下文变长 ≠ 不需要 RAG——有<strong>效率</strong>（大模型算得慢）和<strong>成本</strong>（token 计费）两道坎；传统 RAG 效果差是因为没精细化优化，GraphRAG 是演进版。〔RAG已死…〕</li>\n<li><strong>RAG 三大优化点</strong>：分片<strong>不要切断语义</strong>（不同场景分片逻辑不同）、向量算法要在数据集验证、检索严谨/宽松按场景定制。〔RAG已死…〕〔AI知识库别乱搭…〕</li>\n<li><strong>必须混合检索 + rerank</strong>：向量擅长语义相似、不擅长版本号/日期/部门等精确条件 → 向量+关键词+元数据过滤；检索后重排序，\"不是资料越多越好，冲突内容会让模型迷路\"。〔AI知识库别乱搭…〕</li>\n<li><strong>企业知识库核心指标</strong>：不是答得多漂亮，而是\"答得能不能被验证\"——必须有引用来源。〔AI知识库别乱搭…〕</li>\n<li><strong>个人知识库 ≈ RAG 雏形</strong>：300+ 篇笔记＝外部知识库，Grep＝检索，AI 基于结果生成＝增强生成。〔RAG已死…反思〕</li>\n</ul>\n<h3>2.3 LLM Wiki vs RAG（与你的架构直接相关）</h3>\n<ul>\n<li><strong>核心思想</strong>：将计算重心从提问时前置到录入时——大模型在文档录入时当\"图书管理员和编辑\"，深度阅读、总结、构建持久互链的知识图谱，而非每次提问临时检索。〔RAG与LLMWiki的区别_2026-09-23｜<code>03-Resources/02-AI科技</code>〕</li>\n<li><strong>三层架构</strong>：① 原始素材层（不可改，事实唯一来源）② 维基展现层（LLM 接管，建互链页面）③ 模式约定层（提示词配置结构/冲突处理）。〔同上〕</li>\n<li><strong>适用边界（矛盾点，两边都列）</strong>：</li>\n<li>LLM Wiki 适合\"知识相对稳定、强调可读与沉淀\"——个人第二大脑、团队知识库、矛盾分析。</li>\n<li>RAG 适合\"实时性要求高、文档极不稳定\"的场景。</li>\n<li>二者<strong>按资料类型混用，并非取代关系</strong>。〔同上反思〕</li>\n</ul>\n<blockquote>\n<p>💭 补充（知识库问答对话）：笔记自身反思已判定——Weh-Brain 的 <code>weh-brain-inbox</code> 入库（录入即结构化提炼）<strong>已带 LLM Wiki 式前置归纳</strong>；但底层仍是文件，未生成\"持久互链知识图谱页面\"，冲突靠人工核对。这正好对应 <code>12-知识库问答对话方案</code> 的设计：索引层（<code>00_全库索引.md</code>）+ 调用层（本对话）= 补上\"调用即检索\"这一环，而非上向量库。</p>\n</blockquote>\n<h3>2.4 自进化 / 自生长知识库：四环节闭环</h3>\n<ul>\n<li><strong>四环节</strong>：获取素材 → 摄入信息 → 调用知识 → 知识库体检。传统知识库存完吃灰，加 AI 后知识会自己长。〔用Obsidian打造自进化知识系统开启AI第二大脑_2026-09-29｜<code>03-Resources/02-AI科技</code>〕</li>\n<li><strong>摄入是关键步</strong>：AI 自动提取概念/实体、建立双向链接（\"知识活起来的关键动作，手动建链会回到资料堆老路\"）、生成摘要与综述（能发现人工难发现的矛盾）。〔同上〕</li>\n<li><strong>AGENTS.md＝给 AI 的\"宪法\"</strong>：规定目录/命名/页面约定/必须遵守条款，AI 每次操作前读它。〔用Obsidian打造自进化知识系统…〕〔AI+知识库工作台搭建方法…〕</li>\n<li><strong>自动化闭环</strong>：周六收素材 / 周日摄入 / 周日体检，\"让 AI 帮你处理知识而非替代思考\"。〔同上〕</li>\n</ul>\n<h3>2.5 落地结构：PARA + 先检索后生成</h3>\n<ul>\n<li><strong>PARA 扩展</strong>：项目 / 资产 / 资源 / 归档 + 灵感库 / Skills；分类本质是告诉 AI\"什么是你的、什么是外借的、什么待处理\"。〔AI+知识库工作台搭建方法…〕</li>\n<li><strong>处理知识三步</strong>：丢进系统 → AI 自动与已有知识建连接 → 反问系统\"我的版本是不是太低了\"，AI 建议变成代办项（\"主动权在自己\"）。〔同上〕</li>\n<li><strong>上下文三不混</strong>：即时上下文 / 检索上下文 / 系统规则，别一股脑塞给模型（\"给三页精准资料，别丢三百页\"）。〔AI知识库别乱搭…〕</li>\n</ul>\n<h2>三、库内张力与校准（按规则两边都列）</h2>\n<h3>张力 1：要不要上向量库</h3>\n<ul>\n<li><code>AI知识库别乱搭…</code> 把 RAG 当\"核心但坑多\"的硬工程（切块/混合检索/rerank/评测集）。</li>\n<li><code>RAG已死…</code> 的反思却说\"我的知识库用标签+目录+双链就够了，不需要上复杂向量检索\"。</li>\n<li><strong>判断（本对话）</strong>：两篇并不冲突——前者面向企业级 RAG 系统，后者针对个人知识库规模；Weh-Brain 已用脚本下沉\"可被算出的事\"，未上向量库是合理取舍。</li>\n</ul>\n<h3>张力 2（⚠️ 需校准）：「判断/底线区几乎空白」是误判</h3>\n<ul>\n<li>来源：<code>知识库真的是第二大脑吗…</code> 反思第 3 点，称\"目前没有一份用户红线/原则沉淀（零散在交互偏好.md、各 AGENTS.md）\"。</li>\n<li><strong>事实校准</strong>：<code>99-系统与规则/交互偏好.md</code> 第四节「AI 不盲目顺从（courage hook）」+ <code>AGENTS.md</code> 第 12 条「AI 不盲目顺从」已是成体系的\"判断/底线区\"。</li>\n<li><strong>结论</strong>：该笔记反思<strong>低估了现有基础设施</strong>。若要补，应是把它从\"零散\"整合成一份 <code>06-Wiki/用户红线与判断原则.md</code>（该笔记行动项 P1 也已提出），而非从零建设。未来读到该反思勿直接采信\"空白\"结论。</li>\n</ul>\n<h2>关联笔记</h2>\n<ul>\n<li>知识库真的是第二大脑吗_2026-09-26</li>\n<li>RAG与LLMWiki的区别_2026-09-23</li>\n<li>RAG已死_8分钟讲透RAG_原理GraphRAG争议回应_2026-09-10</li>\n<li>用Obsidian打造自进化知识系统开启AI第二大脑_2026-09-29</li>\n<li>AI知识库别乱搭RAG向量库实战讲透_2026-08-30</li>\n<li>AI+知识库工作台搭建方法_2026-09-06</li>\n<li>12-知识库问答对话方案（本对话设计依据）</li>\n<li>卡帕西知识库升级AI加Obsidian第二大脑_2026-10-08（03-Resources/02-AI科技：Karpathy 三层结构 = 本汇总 2.3 LLM Wiki\"计算前置\"实例；萌芽升级版目录 = 2.4 自进化四环节的结构落地）</li>\n</ul>",
+       "fm": {
+        "title": "AI知识库与RAG观点汇总",
+        "source": "库内 6 篇相关笔记综合提炼（知识库问答对话·第 5 对话首次回写）",
+        "date": "2026-09-29",
+        "tags": ""
+       }
+      },
+      {
+       "title": "工作台可加入点_姜胡说方法论映射_2026-10-10",
+       "icon": "📄",
+       "html": "<h1>工作台可加入点_姜胡说方法论映射</h1>\n<blockquote>\n<p>⚡ 速读：姜胡说《越废材方法越有效》的骨架是\"低门槛启动＋最小可执行＋公开输出\"的 4 步破冰循环（日推认知→周多模型验证→日微复盘→周公开周记），核心是打脸\"收藏＝学会\"幻觉。对照 Weh Atelier 现有模块（存钱/饮食/汇报/Tasks/灵犀库/SCM/CET-6/设置），最该补的是<strong>每日微复盘（2 句＋录音，复用已做的 Web Speech API）</strong>与<strong>push 式每日认知卡（复用规划中的 AI 灵感延伸）</strong>；周实验周记＋多模型验证依赖真实 AI API 接入（待办 P1）。重要：别新建独立\"姜胡说台\"——微复盘塞进规划的「显化台」做子 tab，认知卡与规划的「读书台」互补，避免模块臃肿。落地须去 Weh Atelier 维护对话。</p>\n</blockquote>\n<h2>一、源方法论骨架（4 步破冰循环）</h2>\n<p>源自 越废材方法越有效_2026-10-10，核心不是教方法，是<strong>对抗\"收藏＝学会\"的幻觉</strong>（没变＝从没行动过）：</p>\n<ol>\n<li><strong>每日碎片时间</strong>：用固定提示词让 AI 推\"反常识认知＋3 个有出处真实案例＋一周内最小可执行方法\"</li>\n<li><strong>每周一</strong>：挑一个\"我靠\"答案，让 4 个 AI 多模型交叉验证（吵一架），产出完整知识框架</li>\n<li><strong>每日微复盘</strong>：两句话（做了什么／感受）＋ 录音说一遍（轻量决策日志）</li>\n<li><strong>第七天公开输出</strong>：拍视频讲\"我做了实验、发现什么\" → 改成<strong>实验周记</strong>（公开承诺＋外部反馈）</li>\n</ol>\n<h2>二、对照工作台现有模块（缺口分析）</h2>\n<p>实查 <code>01-Projects/Weh Atelier</code> 的 <code>01-架构与搭建流程.md</code> <code>02-模块设计规范.md</code> <code>00-待办清单.md</code>：</p>\n<table>\n<thead>\n<tr>\n<th>笔记机制</th>\n<th>工作台现状</th>\n<th>缺口判定</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>每日 2 句＋录音复盘</td>\n<td>无独立日记/复盘模块；但 Web Speech API 语音输入已做（2026-09-08）</td>\n<td><strong>真缺</strong>——轻量决策日志</td>\n</tr>\n<tr>\n<td>固定提示词每日推认知</td>\n<td>有「灵感捕捉」（用户主动存），无 AI 主动推；AI 灵感延伸在待办规划中</td>\n<td>缺口＝push 式\"每日认知卡\"</td>\n</tr>\n<tr>\n<td>每周多模型交叉验证</td>\n<td>AI 能力仍\"本地规则模拟\"，真实 API 未接（待办 P1）</td>\n<td>能力依赖，暂不能做</td>\n</tr>\n<tr>\n<td>第七天公开输出→实验周记</td>\n<td>无周聚合视图</td>\n<td>缺口＝周记聚合</td>\n</tr>\n<tr>\n<td>灵感→行动</td>\n<td>Weh Tasks 已有「灵感一键转任务」</td>\n<td>缺\"收藏了但没做\"的暴露</td>\n</tr>\n</tbody>\n</table>\n<h2>三、推荐 3 个可加入点（按性价比）</h2>\n<p><strong>1. 最该加：「微复盘」tab（零新依赖，成本最低）</strong>\n每天 2 句（今天做了什么／感受）＋ 一键录音转文字（<strong>复用已做好的 Web Speech API 语音输入</strong>），localStorage 存储。全库目前任何模块都没覆盖的\"轻量决策日志\"。\n→ <strong>不新建独立模块</strong>：待办已规划「显化台」（贝拉，目标显化追踪），把微复盘作为显化台子 tab 最省——显化台管\"目标\"，微复盘管\"每日实际动作\"，正好配对。</p>\n<p><strong>2. 很值：「每日认知卡」（push 式 AI 洞察）</strong>\n区别于「灵感捕捉」（用户主动存），这是 AI 每天推一张\"反常识认知＋3 案例＋一周可执行\"卡，<strong>固定提示词直接内置</strong>。复用待办中正在接的「AI 灵感延伸」基建，即延伸功能的\"日更版\"。\n→ 与规划的「读书台」（沉淀行业认知）互补：读书台是\"你读进去\"，认知卡是\"AI 推给你\"。</p>\n<p><strong>3. 待 AI 接入后：「实验周记 + 多模型交叉验证」（跨场景闭环）</strong>\n每周把微复盘＋选中认知卡，挑一个\"我靠\"答案调多模型\"吵一架\"（依赖真实 AI API，待办 P1），产出\"实验周记\"。私人工作台\"公开输出\"＝成果可见可回看，对抗\"收藏＝学会\"。</p>\n<p><strong>附：低成本行为设计点</strong>——给灵犀库/灵感每条加「已读／已试／没动」状态，临期提醒\"这条你收藏 3 周没行动\"，补\"收藏了却没转行动\"的暴露（Weh Tasks 已有灵感转任务，但缺未行动暴露）。</p>\n<h2>四、防重复提醒（别重复造）</h2>\n<p>待办清单已在规划「秋招显化台」＋「读书台」（来源贝拉两篇笔记）。姜胡说这篇与贝拉两篇同属\"个人复盘/提升\"主题：\n- 微复盘 → 塞进规划的<strong>显化台</strong>做子 tab（不单开模块）\n- 认知卡 → 与规划的<strong>读书台</strong>互补\n- <strong>不要</strong>再单开\"姜胡说台\"，否则工作台模块臃肿。</p>\n<h2>五、归属说明</h2>\n<p>本笔记为知识库问答对话（对话 5）的回写产物，只出分析与映射，<strong>不碰工作台代码/文档</strong>。上述点子要落地须去 <strong>Weh Atelier 维护对话</strong>（维护对话：豆包项目\"Weh Atelier\" → \"Weh Atelier 维护与优化\"）。</p>\n<h2>六、关联笔记</h2>\n<ul>\n<li>越废材方法越有效_2026-10-10（源：姜胡说破冰方法论，本笔记的方法论来源）</li>\n<li>用AI记决策拍十几条就够了_2026-10-09（同作者姜胡说：本篇是\"从 0 启动\"的前置，那篇是\"已在做的人\"复盘决策日志，可对照\"微复盘\"轻重两版）</li>\n<li>读书台显化台一次讲完个人复盘工具_2026-09-20（贝拉：工作台规划的显化台/读书台来源，本笔记防重复提醒的依据）</li>\n<li>AI替你打工5个工作台_存钱杠精饮食汇报日计划提示词_2026-09-04（贝拉 EP.1：工作台模块灵感来源）</li>\n<li>Weh Atelier 设计文档：<code>01-Projects/Weh Atelier/01-架构与搭建流程.md</code>、<code>02-模块设计规范.md</code>、<code>00_待办清单.md</code>（缺口对照的实查依据）</li>\n</ul>\n<h2>七、跨场景可迁移价值（超越工作台的通用价值）</h2>\n<p>本笔记虽以工作台为载体，但其底层「姜胡说破冰方法论」是套通用个人成长 / 知识转化系统，以下价值不依赖工作台、可直接迁移：</p>\n<h3>1. 方法论本身：不依赖任何工具即可照做</h3>\n<ul>\n<li><strong>破「收藏＝学会」幻觉</strong>：Weh-Brain 已 300+ 篇，真正风险是「入库＝学会」的自欺；光存不够，须「做＋输出」才算真正转化。</li>\n<li><strong>4 步破冰循环当个人节奏</strong>：日推认知 → 周多模型验证 → 日微复盘（2 句＋录音）→ 周公开周记，哪怕手写也能跑。</li>\n<li><strong>「废材方法越有效」哲学</strong>：最低门槛启动、允许不完美，专治拖延与完美主义，可迁移到写作 / 学英语 / 做项目。</li>\n</ul>\n<h3>2. 迁移到知识库（Weh-Brain）使用方式</h3>\n<ul>\n<li>给灵犀库 / 灵感每条加「已读 / 已试 / 没动」状态＋临期提醒（§三附的行为设计），本质是知识管理原则，可暴露库内「存了没动」的笔记。</li>\n<li>「周公开周记」接进已有的周复盘自动化（周日 20:30），把「对抗收藏幻觉」落成周报一项输出。</li>\n<li>多模型交叉验证：判断岗位 / 论文选题时让多模型「吵一架」，比单一结论稳。</li>\n</ul>\n<h3>3. 迁移到求职场景（可选，非本方法论原意）</h3>\n<ul>\n<li>求职场景只是本方法论的可选应用之一（并非其原意）。7 个 skill 偏搜集 / 评分 / 复盘，缺「每日微复盘＋每周实验周记」的个人执行闭环；若接入，可作求职执行层日 / 周节奏（今天投了什么 / 感受、试了什么策略发现什么）。</li>\n<li>多模型验证岗位策略：JD 判断、薪资谈判让多模型交叉验证。</li>\n</ul>\n<h3>4. 迁移到 CET-6 / 一般学习</h3>\n<ul>\n<li>「每日认知卡（反常识＋3 案例＋一周可执行）」改「每日英语知识点卡」；微复盘改「今日背了什么 / 感受」。低门槛启动最防语言学习半途而废。</li>\n</ul>\n<h3>5. 沉淀为通用方法论（库内复用建议）</h3>\n<ul>\n<li>本篇挂在工作台下是「映射笔记」；底层通用方法论值得独立成篇（建议落点 <code>02-Areas/职场成长</code> 或 <code>03-Resources</code>），让工作台 / SCM / CET 共用，避免每遇一场景重写映射。</li>\n</ul>",
+       "fm": {
+        "title": "工作台可加入点_姜胡说方法论映射",
+        "source": "源自 [[越废材方法越有效_2026-10-10]]（抖音 @姜胡说）的方法论，映射到 Weh Atelier 工作台",
+        "date": "2026-10-10",
+        "tags": "[工作台, Weh Atelier, 方法论, 姜胡说, 复盘, 认知, 产品灵感]"
+       }
+      },
+      {
+       "title": "长对话交接约定_Weh-Brain实操版_2026-09-29",
+       "icon": "📄",
+       "html": "<h2>⚡ 速读</h2>\n<ul>\n<li>抖音口播提的\"常驻交接 Skill\"（自动开新对话+发指令）是 Codex 理想化功能，本系统做不到。</li>\n<li>适配版：长对话出现漂移信号时，AI 主动建议开新对话，并产出\"交接摘要\"（干完什么 / 敲定什么规矩 / 下一步从哪开始），用户贴去新对话当开场白。</li>\n<li>本对话（入库→回写→推送→MEMORY 清理，超长）即实证案例。</li>\n<li>真正的常设归属应在 <code>99-系统与规则/交互偏好.md</code>，本笔记先作可检索沉淀。</li>\n</ul>\n<h2>一、来源与核心思路</h2>\n<p>源笔记 AI Agent越用越乱先划清工作边界_2026-09-29 提出 Agent 四层工作边界（工程 / 对话 / 子 Agent / 工具），其中第二层\"对话\"主张：\n- 常驻「交接 Skill」：该交接时主动提醒换对话；确认后自动整理\"干完什么 / 敲定什么规矩 / 下一步从哪开始\"，并自己开新对话发送指令，无缝续干。\n- 同篇第三层提「网页替身 Skill」：把资料搜索/调研/分析等重活派给网页端独立额度，只把结论带回主工程。</p>\n<h2>二、理想化 vs 本系统现实</h2>\n<table>\n<thead>\n<tr>\n<th>口播描述</th>\n<th>本系统能否做到</th>\n<th>适配做法</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>自动开新对话</td>\n<td>❌ 不支持</td>\n<td>AI 建议用户开新对话</td>\n</tr>\n<tr>\n<td>自动发送指令续干</td>\n<td>❌ 不支持</td>\n<td>AI 产出\"交接摘要\"，用户贴为新对话开场白</td>\n</tr>\n<tr>\n<td>无缝续干不丢上下文</td>\n<td>⚠️ 部分</td>\n<td>交接摘要承载关键上下文，新对话首句即读取</td>\n</tr>\n</tbody>\n</table>\n<p>结论：<strong>照搬会画饼，取\"主动识别交接时机 + 结构化摘要\"即可。</strong></p>\n<h2>三、Weh-Brain 实操版交接约定</h2>\n<p><strong>触发信号（AI 主动提示）</strong>：\n1. 单对话已跨多个子任务、上下文被反复压缩（出现重复确认、误读前文）。\n2. 出现明显漂移（把旧结论当新结论、漏看已完成的信号）。\n3. 用户主动说\"新开一个\"或任务性质切换（如从入库切到规则维护）。</p>\n<p><strong>交接摘要模板</strong>（AI 产出，用户一键粘贴）：</p>\n<pre><code>【交接摘要】\n· 已干完：&lt;列出已交付产物 + commit&gt;\n· 敲定规矩：&lt;本次新确认的约定 / 红线&gt;\n· 下一步：&lt;从哪开始、需注意什么&gt;\n· 相关文件：&lt;路径 / 笔记名&gt;\n</code></pre>\n<p><strong>用户动作</strong>：复制摘要 → 开对应新对话（如\"规则维护\"对话）→ 贴为开场白。AI 据此续干，不必当打字员重述背景。</p>\n<h2>四、今日实证（2026-09-29）</h2>\n<p>本对话路径：读启动提示词 → 汇总 AI 知识库/RAG 观点 → 回写 B 类笔记 → git 推送 → 精简 MEMORY.md。已跨 5 个子任务、接近压缩漂移点，正是\"该交接\"的典型场景。后续若继续做规则维护类改动，宜开新对话并带交接摘要。</p>\n<h2>五、待落地归属</h2>\n<p>本约定最终应写入 <code>99-系统与规则/交互偏好.md</code> 的协作偏好节作为常设规则；本笔记先作可检索沉淀，避免散落单篇口播。</p>\n<h2>关联笔记</h2>\n<ul>\n<li>AI Agent越用越乱先划清工作边界_2026-09-29（源：四层边界 + 交接 Skill + 网页替身）</li>\n<li>AI知识库与RAG观点汇总_2026-09-29（同对话回写产物）</li>\n<li>待补：交互偏好.md 协作偏好节（常设归属，超出本对话权限）</li>\n</ul>",
+       "fm": {
+        "title": "长对话交接约定（Weh-Brain 实操版）",
+        "source": "提炼自 [[AI Agent越用越乱先划清工作边界_2026-09-29]]（抖音口播·作者桌子），结合本工作流实测",
+        "date": "2026-09-29",
+        "tags": "协作约定/长对话/交接/知识库运维"
+       }
+      }
+     ]
     }
    ]
   },
@@ -40162,7 +40198,7 @@ function renderBcKb(){
     total += cnt;
     if(k.name.indexOf("技能") >= 0) skill = cnt;
     if(k.name.indexOf("工具") >= 0) tool = cnt;
-    if(k.name.indexOf("灵感") >= 0) idea = cnt;
+    if(k.name.indexOf("04-灵感") >= 0) idea = cnt;
   });
   if(document.getElementById("bcKbCount")) document.getElementById("bcKbCount").textContent = total;
   if(document.getElementById("bcSkillCount")) document.getElementById("bcSkillCount").textContent = skill;
@@ -47433,7 +47469,6 @@ function drawRenderAll(){
   var bd = document.getElementById("drawBadges"); if(bd) bd.textContent = (d.badges||[]).length;
   var sel=document.getElementById("drawStyle"); if(sel) sel.value=d.style||"口语";
   drawRenderBuckets();
-  drawRenderBuckets(true);
   drawRenderAlbum();
   drawRenderBadges();
 }
@@ -47453,19 +47488,18 @@ function drawStreak(d){
   return n;
 }
 
-function drawRenderBuckets(manual){
-  var box = document.getElementById(manual ? "drawManualBuckets" : "drawBuckets"); if(!box || !DRAW_POOL) return;
+function drawRenderBuckets(){
+  var box = document.getElementById("drawManualBuckets"); if(!box || !DRAW_POOL) return;
   var d = drawLoad();
   box.innerHTML = (DRAW_POOL.buckets||[]).map(function(b, i){
     var usedN = (b.notes||[]).filter(function(n){ return d.used && d.used[n.id]; }).length;
     var dueN = (b.notes||[]).filter(function(n){ return drawIsDue(d, n); }).length;
     var total = (b.notes||[]).length;
     var left = Math.max(0, total - usedN) + dueN;
-    return '<div class="draw-bucket"'+(manual ? ' onclick="drawPick(' + i + ')"' : '')+'>'
+    return '<div class="draw-bucket" onclick="drawPick(' + i + ')">'
       + '<div class="db-ico">' + (b.icon||"🃏") + '</div>'
       + '<div class="db-name">' + esc(b.bucket) + '</div>'
-      + '<div class="db-count">本周期剩 <b>' + left + '</b> / ' + total + (dueN ? ' · 🔁待重逢 '+dueN : '') + '</div>'
-      + '<div class="db-bar"><i style="width:' + (total ? Math.round(usedN/total*100) : 0) + '%"></i></div>'
+      + '<div class="db-count">可抽 <b>' + left + '</b> 张</div>'
       + '</div>';
   }).join("");
 }
@@ -47528,6 +47562,7 @@ function drawPick(bi, excludeId, blind){
   if(d.history.length && new Set(d.history.map(function(x){return x.bucket;})).size>=6) grant("allbuckets");
   if(d.total>=50) grant("total50");
   drawSave(d);
+  drawCloseManual();
 
   DRAW_CUR = {bucket:b.bucket, icon:b.icon, note:note, revisit:revisitInfo};
   var box = document.getElementById("drawCardBox"); if(box) box.style.display = "";
@@ -47721,11 +47756,12 @@ function drawRenderAlbum(){
   var shown=h.slice(0,DRAW_ALBUM_LIMIT);
   box.innerHTML=shown.map(function(x){
     var nid=x.noteId||x.id; var meta=(d.cards&&d.cards[nid])||{}; var gen=meta.gen;
-    var r=x.result||meta.result; var rTxt=r?(RV[r]||""):"";
+    var r=x.result||meta.result; var em=r?(RV[r]||""):"📜";
+    /* RV 存的是「😵 没看懂 / 🤔 有点模糊 / 😌 会了」，左侧只取前面的 emoji */
+    em = String(em).split(" ")[0];
     return '<div class="draw-album-item" onclick="drawOpenCard(\''+esc(nid).replace(/\'/g,"\\\'")+'\')">'
-      + '<span class="dai-em">'+(x.digested?"✅":(x.revisit?"🔁":"📜"))+'</span>'
+      + '<span class="dai-em">'+em+'</span>'
       + '<span class="dai-title">'+esc(x.title)+'</span>'
-      + (rTxt?'<span class="dai-rate">'+rTxt+'</span>':'')
       + '<span class="dai-meta">'+esc(x.bucket||"")+' · '+esc(x.at||"")+(gen?" · 已生成":"")+'</span>'
       + '<span class="dai-del" title="删掉这条记录" onclick="event.stopPropagation();drawDelHistoryEntry('+(d.history||[]).indexOf(x)+')">✕</span></div>';
   }).join("")
@@ -47757,6 +47793,10 @@ function drawToggleManual(){
   var open=m.style.display==="none";
   m.style.display=open?"":"none";
   var l=document.getElementById("drawManualLink"); if(l) l.textContent=open?"收起主题选择":"想自己挑主题？";
+}
+function drawCloseManual(){
+  var m=document.getElementById("drawManualBox"); if(m) m.style.display="none";
+  var l=document.getElementById("drawManualLink"); if(l) l.textContent="想自己挑主题？";
 }
 function drawDelHistoryEntry(idx){
   if(!(idx>=0)) return;
