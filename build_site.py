@@ -951,6 +951,7 @@ WIKI_RESOURCES_ROOT = os.path.join(BRAIN_ROOT, "03-Resources")
 _WIKI_RESOURCES_META = [
     ("01-经济商业", "💰", "经济分析、商业洞察、行业研究"),
     ("02-AI科技", "🤖", "AI技术、科技趋势、前沿动态"),
+    ("09-内容创作与运营", "🎬", "内容创作方法、平台运营机制、短视频变现"),
 ]
 def scan_wiki_resources():
     items = []
@@ -1070,7 +1071,8 @@ _DRAW_BUCKETS = [
     ]),
     ("拓视野", "🔭", [
         "03-Resources/01-经济商业", "03-Resources/03-认知与政治",
-        "03-Resources/04-健康", "02-Areas/个人理财",
+        "03-Resources/09-内容创作与运营", "03-Resources/04-健康",
+        "02-Areas/金钱观与财务决策",
     ]),
 ]
 _DRAW_EXCLUDE = ("AGENTS", "索引", "导航", "规范", "入库技能说明", "优化日志",
