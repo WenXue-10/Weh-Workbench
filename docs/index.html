@@ -7785,7 +7785,7 @@ textarea.ai-input{width:320px;resize:vertical;line-height:1.6}
 
 <script>
 window.SITE_DATA = {
- "updated": "2026-12-18 20:48",
+ "updated": "2026-12-19 17:50",
  "stats": {
   "jobs": 88,
   "rec": 0,
@@ -41965,11 +41965,14 @@ function showPrompt(opts){
   document.getElementById("wehPromptMsg").style.display = "none";
   var fieldsEl = document.getElementById("wehPromptFields");
   fieldsEl.innerHTML = fields.map(function(f,i){
+    var dlId = "wehPromptDL"+i;
+    var hasDL = !!(f.options && f.options.length);
+    var dlHtml = hasDL ? '<datalist id="'+dlId+'">'+f.options.map(function(o){ return '<option value="'+esc(o)+'"></option>'; }).join("")+'</datalist>' : '';
     return '<div class="prompt-field"><label>'+(f.label||"")+'</label>'
       +'<div style="display:flex;gap:8px;align-items:center">'
-      +'<input type="'+(f.type||"text")+'" id="wehPromptInput'+i+'" value="'+esc(f.value||"")+'" placeholder="'+esc(f.placeholder||"")+'" style="flex:1;min-width:0">'
+      +'<input type="'+(f.type||"text")+'" id="wehPromptInput'+i+'"'+(hasDL?' list="'+dlId+'"':'')+' value="'+esc(f.value||"")+'" placeholder="'+esc(f.placeholder||"")+'" style="flex:1;min-width:0">'
       +'<button type="button" class="voice-btn" data-target="wehPromptInput'+i+'" onclick="toggleVoice(\'wehPromptInput'+i+'\')">🎤</button>'
-      +'</div></div>';
+      +'</div>'+dlHtml+'</div>';
   }).join("");
   // 拍照按钮（可选）
   var photoRow = document.getElementById("wehPromptPhotoRow");
@@ -42563,16 +42566,29 @@ var QUICK_CATEGORIES = [
   {name:"买菜", icon:"🥬", amount:30},
   {name:"奶茶", icon:"🧋", amount:15},
   {name:"聚餐", icon:"🍲", amount:80},
-  {name:"直播间", icon:"📱", amount:50},
-  {name:"会员", icon:"💳", amount:20},
+  {name:"洗护", icon:"🧴", amount:58},
+  {name:"话费", icon:"📱", amount:50},
 ];
-var IMPULSE_CATS = {"奶茶":true, "聚餐":true, "直播间":true};
-var DRINK_CATS = {"咖啡":true, "奶茶":true, "含糖饮料":true, "无糖饮料":true, "果汁":true, "养生饮品":true, "奶制品":true};
-var MEAL_CATS = {"外卖轻食":true, "重油外卖":true, "外食聚餐":true, "自己做":true};
+var MONEY_CATEGORY_GROUPS = {
+  "🍚 餐饮": ["早餐","午餐","晚餐","咖啡","外卖","买菜","奶茶","聚餐","烘焙甜点","零食小吃"],
+  "🧺 日用": ["日用杂货","洗护","纸品清洁","服饰","家居"],
+  "📱 通讯数字": ["话费","宽带","会员","软件订阅"],
+  "🚇 出行": ["打车","地铁","公交","充电加油"],
+  "📚 提升娱乐": ["书籍","课程","电影","游戏","直播间"]
+};
+var ALL_MONEY_CATEGORIES = (function(){ var a=[]; for(var g in MONEY_CATEGORY_GROUPS){ MONEY_CATEGORY_GROUPS[g].forEach(function(x){ if(a.indexOf(x)<0) a.push(x); }); } return a; })();
+var CHANNELS = ["网购","线下门店","便利店","外卖平台","直播间","其他"];
+var IMPULSE_CATS = {"奶茶":true, "聚餐":true, "直播间":true, "烘焙甜点":true, "零食小吃":true};
+var DRINK_CATS = {"咖啡":true,"奶茶":true,"含糖饮料":true,"无糖饮料":true,"果汁":true,"养生饮品":true,"奶制品":true,"气泡水":true,"豆浆燕麦奶":true,"椰子水":true};
+var MEAL_CATS = {"外卖轻食":true,"重油外卖":true,"外食聚餐":true,"自己做":true,"烘焙甜点":true,"零食小吃":true,"早餐":true,"便利店速食":true,"食堂工作餐":true};
+function channelChip(r){
+  if(!r.channel) return "";
+  return ' <span style="display:inline-block;font-size:11px;padding:1px 6px;margin-left:4px;border-radius:8px;background:var(--muted);color:var(--muted-foreground)">'+esc(r.channel)+'</span>';
+}
 function isHealthCategory(cat){
   if(!!DRINK_CATS[cat] || !!MEAL_CATS[cat]) return true;
   // 自定义类别关键词判断
-  var keywords = ["咖啡","奶茶","饮料","可乐","气泡水","果汁","牛奶","酸奶","桃胶","红枣","桂圆","红糖","养生","外卖","轻食","餐","饭","三明治","沙拉","便当","便利店","早餐","午餐","晚餐","夜宵","零食","水果"];
+  var keywords = ["咖啡","奶茶","饮料","可乐","气泡水","果汁","牛奶","酸奶","豆浆","燕麦奶","椰子水","桃胶","红枣","桂圆","红糖","养生","外卖","轻食","餐","饭","三明治","沙拉","便当","便利店","早餐","午餐","晚餐","夜宵","零食","甜点","烘焙","小吃","水果"];
   for(var i=0;i<keywords.length;i++){
     if(cat.indexOf(keywords[i]) >= 0) return true;
   }
@@ -42705,7 +42721,7 @@ function openMoneyCycle(key){
     var impTxt = r.impulse ? "⚠️冲动" : "普通";
     return '<div class="exp-item">'
       + '<div class="exp-icon">'+cat.icon+'</div>'
-      + '<div class="exp-info"><div class="exp-cat">'+esc(r.category)+(r.note?' · '+esc(r.note):'')+(r.photoId?' 📷':'')+'</div><div class="exp-date">'+r.date+' '+(r.time||"")+'</div></div>'
+      + '<div class="exp-info"><div class="exp-cat">'+esc(r.category)+channelChip(r)+(r.note?' · '+esc(r.note):'')+(r.photoId?' 📷':'')+'</div><div class="exp-date">'+r.date+' '+(r.time||"")+'</div></div>'
       + '<div class="exp-amount">¥'+r.amount+'</div>'
       + '<div class="exp-impulse'+impCls+'">'+impTxt+'</div>'
       + '<div class="exp-del" onclick="moneyHistoryDel('+r.id+',\''+key+'\')">✕</div>'
@@ -42815,7 +42831,7 @@ function renderMoney(){
       var impTxt = r.impulse ? "⚠️冲动" : "普通";
       return '<div class="exp-item">'
         +'<div class="exp-icon">'+cat.icon+'</div>'
-        +'<div class="exp-info"><div class="exp-cat">'+esc(r.category)+(r.note?' · '+esc(r.note):'')+(r.photoId?' 📷':'')+'</div><div class="exp-date">'+r.date+' '+(r.time||"")+'</div></div>'
+        +'<div class="exp-info"><div class="exp-cat">'+esc(r.category)+channelChip(r)+(r.note?' · '+esc(r.note):'')+(r.photoId?' 📷':'')+'</div><div class="exp-date">'+r.date+' '+(r.time||"")+'</div></div>'
         +'<div class="exp-amount" onclick="editExpAmount('+r.id+')">¥'+r.amount+'</div>'
         +'<div class="exp-impulse'+impCls+'" onclick="toggleImpulse('+r.id+')">'+impTxt+'</div>'
         +'<div class="exp-del" onclick="delExpense('+r.id+')">✕</div>'
@@ -42850,16 +42866,18 @@ async function quickExpense(cat, amount){
     withPhoto: true,
     fields: [
       {label:"日期时间", type:"datetime-local", value:nowDateTime()},
-      {label:"备注", value:"", placeholder:"如：午餐/公司楼下/和朋友"}
+      {label:"备注", value:"", placeholder:"如：洗发水/公司楼下/和朋友"},
+      {label:"渠道（可选）", value:"", placeholder:"网购/线下门店/便利店…", options:CHANNELS}
     ]
   });
   if(!vals) return;
   var dt = parseDateTime(vals[0] || nowDateTime());
   var note = vals[1] || "";
-  var photoId = vals[2] || null;
+  var channel = (vals[2]||"").trim();
+  var photoId = vals[3] || null;
   var data = loadMoney();
   var id = Date.now();
-  data.records.push({id:id, category:cat, amount:amount, date:dt.date, time:dt.time, impulse:!!IMPULSE_CATS[cat], note:note, photoId:photoId});
+  data.records.push({id:id, category:cat, amount:amount, date:dt.date, time:dt.time, impulse:!!IMPULSE_CATS[cat], note:note, channel:channel, photoId:photoId});
   saveMoney(data);
   renderMoney();
   toast(cat+" ¥"+amount+" 已记入");
@@ -42867,7 +42885,7 @@ async function quickExpense(cat, amount){
     try{
       var health = loadHealth();
       if(!health.records.find(function(r){ return r.id===id; })){
-        health.records.push({id:id, type:getHealthType(cat), category:cat, amount:amount, date:dt.date, time:dt.time, note:note, photoId:photoId});
+        health.records.push({id:id, type:getHealthType(cat), category:cat, amount:amount, date:dt.date, time:dt.time, note:note, channel:channel, photoId:photoId});
         saveHealth(health);
       }
     }catch(e){ console.log("同步到饮食台失败:", e.message); }
@@ -42878,10 +42896,11 @@ async function addCustomExpense(){
     title: "记一笔自定义消费",
     withPhoto: true,
     fields: [
-      {label:"消费类别", value:"", placeholder:"如：打车/奶茶/其他"},
+      {label:"消费类别", value:"", placeholder:"如：洗护/话费/其他", options:ALL_MONEY_CATEGORIES},
       {label:"金额", value:"", placeholder:"数字，如 25"},
       {label:"日期时间", type:"datetime-local", value:nowDateTime()},
-      {label:"备注", value:"", placeholder:"可选"}
+      {label:"备注", value:"", placeholder:"如：网购洗发水"},
+      {label:"渠道（可选）", value:"", placeholder:"网购/线下门店/便利店…", options:CHANNELS}
     ]
   });
   if(!vals) return;
@@ -42891,10 +42910,11 @@ async function addCustomExpense(){
   if(!vals[1] || isNaN(amount)) return;
   var dt = parseDateTime(vals[2] || nowDateTime());
   var note = vals[3] || "";
-  var photoId = vals[4] || null;
+  var channel = (vals[4]||"").trim();
+  var photoId = vals[5] || null;
   var data = loadMoney();
   var id = Date.now();
-  data.records.push({id:id, category:cat, amount:amount, date:dt.date, time:dt.time, impulse:false, note:note, photoId:photoId});
+  data.records.push({id:id, category:cat, amount:amount, date:dt.date, time:dt.time, impulse:!!IMPULSE_CATS[cat], note:note, channel:channel, photoId:photoId});
   saveMoney(data);
   renderMoney();
   toast(cat+" ¥"+amount+" 已记入");
@@ -42902,7 +42922,7 @@ async function addCustomExpense(){
     try{
       var health = loadHealth();
       if(!health.records.find(function(r){ return r.id===id; })){
-        health.records.push({id:id, type:getHealthType(cat), category:cat, amount:amount, date:dt.date, time:dt.time, note:note, photoId:photoId});
+        health.records.push({id:id, type:getHealthType(cat), category:cat, amount:amount, date:dt.date, time:dt.time, note:note, channel:channel, photoId:photoId});
         saveHealth(health);
       }
     }catch(e){ console.log("同步到饮食台失败:", e.message); }
@@ -43048,7 +43068,10 @@ function getMoneyContext(){
   var catTotals = {};
   cycleRecords.forEach(function(r){ catTotals[r.category]=(catTotals[r.category]||0)+(Number(r.amount) || 0); });
   var topCats = Object.keys(catTotals).map(function(k){return{k:k,v:catTotals[k]};}).sort(function(a,b){return b.v-a.v;}).slice(0,3);
-  return "【本期消费概览】预算¥"+data.budget+"，固定存款¥"+data.fixedSave+"，已花¥"+spent.toFixed(0)+"，还能花¥"+remain.toFixed(0)+"，还剩"+daysLeft+"天，每天¥"+(remain/daysLeft).toFixed(0)+"。花最多的："+topCats.map(function(c){return c.k+"¥"+c.v.toFixed(0);}).join("、")+"。";
+  var chTotals = {};
+  cycleRecords.forEach(function(r){ var ch=(r.channel||"未标渠道"); chTotals[ch]=(chTotals[ch]||0)+(Number(r.amount)||0); });
+  var topCh = Object.keys(chTotals).map(function(k){return{k:k,v:chTotals[k]};}).sort(function(a,b){return b.v-a.v;}).slice(0,3);
+  return "【本期消费概览】预算¥"+data.budget+"，固定存款¥"+data.fixedSave+"，已花¥"+spent.toFixed(0)+"，还能花¥"+remain.toFixed(0)+"，还剩"+daysLeft+"天，每天¥"+(remain/daysLeft).toFixed(0)+"。花最多的："+topCats.map(function(c){return c.k+"¥"+c.v.toFixed(0);}).join("、")+"。渠道上："+topCh.map(function(c){return c.k+"¥"+c.v.toFixed(0);}).join("、")+"。";
 }
 function sendMoneyChat(){
   var input = document.getElementById("moneyChatInput");
@@ -43083,11 +43106,14 @@ function generateMoneyReply(msg, data){
   if(lower.indexOf("省")>=0 || lower.indexOf("省钱")>=0){
     return "省钱建议：1. 奶茶/咖啡从每天一杯减到每周3杯，一年省¥2000+；2. 直播间下单前等24小时，80%会不想买；3. 外卖改自己做，每月省¥500+。先从最容易的一项开始。";
   }
-  if(lower.indexOf("冲动")>=0){
-    var imp = data.records.filter(function(r){ return inCycle(r.date, data.cycleStart) && r.impulse; });
+  if(lower.indexOf("冲动")>=0 || lower.indexOf("网购")>=0){
+    var imp = data.records.filter(function(r){ return inCycle(r.date, data.cycleStart) && (r.impulse || r.channel==="网购" || r.channel==="直播间"); });
     var impAmt = imp.reduce(function(s,r){ return s+(Number(r.amount) || 0); },0);
-    if(imp.length===0) return "本期还没有冲动消费记录，很棒！继续保持。";
-    return "本期冲动消费"+imp.length+"笔，共¥"+impAmt.toFixed(0)+"。最多的是「"+imp.reduce(function(a,b){return Number(a.amount)>Number(b.amount)?a:b;}).category+"」。下次买之前问自己：不买会怎样？72小时后还想要吗？";
+    if(imp.length===0) return "本期还没有冲动/网购消费记录，很棒！继续保持。";
+    var chBreak = {};
+    imp.forEach(function(r){ var ch=r.channel||"未标"; chBreak[ch]=(chBreak[ch]||0)+(Number(r.amount)||0); });
+    var chTop = Object.keys(chBreak).map(function(k){return{k:k,v:chBreak[k]};}).sort(function(a,b){return b.v-a.v;}).slice(0,3);
+    return "本期冲动/网购共"+imp.length+"笔，¥"+impAmt.toFixed(0)+"，渠道主要是"+chTop.map(function(c){return c.k+"¥"+c.v.toFixed(0);}).join("、")+"。最多的一笔是「"+imp.reduce(function(a,b){return Number(a.amount)>Number(b.amount)?a:b;}).category+"」。下次下单前问自己：不买会怎样？72小时后还想要吗？";
   }
   if(lower.indexOf("预算")>=0 || lower.indexOf("多少钱")>=0){
     return ctx + " 点顶部「本月预算」可以修改，「固定存款」是发工资先划走的钱，「账单日」决定本期从哪天算起。";
@@ -43107,9 +43133,12 @@ var DRINKS = [
   {name:"咖啡", icon:"☕", amount:18},
   {name:"奶茶", icon:"🧋", amount:15},
   {name:"无糖饮料", icon:"🫧", amount:5},
+  {name:"气泡水", icon:"🫧", amount:6},
   {name:"果汁", icon:"🧃", amount:12},
   {name:"养生饮品", icon:"🍵", amount:10},
   {name:"奶制品", icon:"🥛", amount:8},
+  {name:"豆浆燕麦奶", icon:"🥛", amount:9},
+  {name:"椰子水", icon:"🥥", amount:12},
   {name:"含糖饮料", icon:"🥤", amount:6},
 ];
 var MEALS = [
@@ -43117,7 +43146,13 @@ var MEALS = [
   {name:"重油外卖", icon:"🍔", amount:30},
   {name:"外食聚餐", icon:"🍲", amount:80},
   {name:"自己做", icon:"👩‍🍳", amount:15},
+  {name:"烘焙甜点", icon:"🍰", amount:28},
+  {name:"零食小吃", icon:"🍪", amount:15},
+  {name:"早餐", icon:"🥪", amount:12},
+  {name:"便利店速食", icon:"🏪", amount:18},
+  {name:"食堂工作餐", icon:"🍚", amount:16},
 ];
+var INDULGENT_CATS = {"烘焙甜点":true,"零食小吃":true,"重油外卖":true,"外食聚餐":true,"含糖饮料":true};
 
 function nowTimeStr(){
   var d = new Date();
@@ -43269,7 +43304,7 @@ function renderHealth(){
       var amt = "¥"+r.amount;
       return '<div class="exp-item">'
         +'<div class="exp-icon">'+cat.icon+'</div>'
-        +'<div class="exp-info"><div class="exp-cat">'+esc(r.category)+(r.note?' · '+esc(r.note):'')+(r.photoId?' 📷':'')+'</div><div class="exp-date">'+r.date+' '+(r.time||"")+' · '+(r.type==="drink"?"饮品":"吃法")+'</div></div>'
+        +'<div class="exp-info"><div class="exp-cat">'+esc(r.category)+channelChip(r)+(r.note?' · '+esc(r.note):'')+(r.photoId?' 📷':'')+'</div><div class="exp-date">'+r.date+' '+(r.time||"")+' · '+(r.type==="drink"?"饮品":"吃法")+'</div></div>'
         +'<div class="exp-amount" onclick="editHealthAmount('+r.id+')">'+amt+'</div>'
         +'<div class="exp-del" onclick="delHealthRecord('+r.id+')">✕</div>'
         +'</div>';
@@ -43354,7 +43389,7 @@ async function addCustomMeal(){
     withPhoto: true,
     fields: [
       {label:"记录类型", value:"drink", placeholder:"drink=饮品 / meal=吃法"},
-      {label:"类别", value:"", placeholder:"如：咖啡/奶茶/外卖轻食"},
+      {label:"类别", value:"", placeholder:"如：咖啡/奶茶/烘焙甜点", options:DRINKS.concat(MEALS).map(function(x){ return x.name; })},
       {label:"金额", value:"", placeholder:"饮品必填，吃法可留空"},
       {label:"日期时间", type:"datetime-local", value:nowDateTime()},
       {label:"备注", value:"", placeholder:"可选"}
@@ -43477,10 +43512,10 @@ function runHealthTruth(){
   // 吃法建议
   var meals = weekRecords.filter(function(r){ return r.type==="meal"; });
   if(meals.length > 0){
-    var heavy = meals.filter(function(r){ return r.category==="重油外卖" || r.category==="外食聚餐"; }).length;
+    var heavy = meals.filter(function(r){ return !!INDULGENT_CATS[r.category]; }).length;
     var heavyPct = meals.length>0 ? (heavy/meals.length*100) : 0;
     if(heavyPct > 50){
-      truths.push("🍔 本周"+heavyPct.toFixed(0)+"%是重油/外食，肠胃和钱包都在抗议，试试自己做两顿？");
+      truths.push("🍔 本周"+heavyPct.toFixed(0)+"%是重油/外食/甜点零食，肠胃和钱包都在抗议，试试自己做两顿？");
     }
   }
   box.innerHTML = truths.map(function(t){ return '<div style="margin-bottom:8px">'+t+'</div>'; }).join("");
